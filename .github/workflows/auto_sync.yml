@@ -37,6 +37,8 @@ jobs:
           git config user.name "kisan-os-sync-bot"
           git config user.email "sync-bot@kisanos.local"
           git add artifacts/up_daily_prices_latest.parquet \
+                  artifacts/up_daily_prices_history.parquet \
+                  artifacts/daily_unmatched_markets.json \
                   artifacts/live_mandi_cache_manifest.json \
                   artifacts/up_districts_agro_weather_2021_2026.parquet \
                   artifacts/up_mandi_arrivals_primary.parquet

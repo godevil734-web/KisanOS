@@ -4607,7 +4607,7 @@ app.get('/api/ml-forecast', publicSimulationLimiter, async (req, res) => {
 
   try {
     const payload = await pending;
-    if (payload && payload.available === false && payload.reason !== 'NO_HISTORY') {
+    if (payload && payload.available === false && payload.reason !== 'NO_HISTORY' && payload.reason !== 'STALE_DATA') {
       return res.status(503).json({
         success: false,
         error: 'Forecast service is temporarily unavailable.'

@@ -23,6 +23,26 @@ AGRO_WEATHER_PATH = ROOT_DIR / "artifacts" / "up_districts_agro_weather_2021_202
 ARRIVALS_PATH = ROOT_DIR / "artifacts" / "up_mandi_arrivals_primary.parquet"
 MODEL_T7_PATH = ROOT_DIR / "artifacts" / "models" / "kisan_os_t7.joblib"
 MODEL_T30_PATH = ROOT_DIR / "artifacts" / "models" / "kisan_os_t30.joblib"
+BEST_MODEL_PATH = ROOT_DIR / "artifacts" / "kisan_os_best_model.joblib"
+
+UPAG_FEATURE_COLS = [
+    "official_msp",
+    "price_to_msp_ratio",
+    "district_prev_year_production",
+    "district_prev_year_yield",
+    "is_sowing_month",
+    "is_harvest_month",
+    "normalized_arrival_per_market",
+]
+
+ARRIVAL_COMMODITY_MIRRORS = {
+    "Paddy(Dhan)(Common)": ["Paddy(Common)"],
+    "Paddy(Common)": ["Paddy(Dhan)(Common)"],
+    "Lentil (Masur)(Whole)": ["Lentil(Masur)(Whole)"],
+    "Lentil(Masur)(Whole)": ["Lentil (Masur)(Whole)"],
+    "Arhar (Tur/Red Gram)(Whole)": ["Red gram/Arhar/Tur(whole)"],
+    "Red gram/Arhar/Tur(whole)": ["Arhar (Tur/Red Gram)(Whole)"],
+}
 
 EXP_A_FEATURES = [
     "modal_price_per_quintal", "min_price_per_quintal", "max_price_per_quintal",
@@ -147,9 +167,32 @@ def build_agro_weather_table(weather_path: Path = AGRO_WEATHER_PATH) -> pd.DataF
     return wdf[["district", "join_date"] + AGRO_T7_COLS].copy()
 
 
+def _expand_arrival_commodity_aliases(adf: pd.DataFrame) -> pd.DataFrame:
+    """Mirror canonical Agmarknet spelling variants symmetrically without overwriting native rows."""
+    if adf.empty or "commodity" not in adf.columns:
+        return adf
+    mirror_frames = [adf]
+    for src_crop, target_crops in ARRIVAL_COMMODITY_MIRRORS.items():
+        src_sub = adf[adf["commodity"] == src_crop]
+        if src_sub.empty:
+            continue
+        for tc in target_crops:
+            c_sub = src_sub.copy()
+            c_sub["commodity"] = tc
+            mirror_frames.append(c_sub)
+    if len(mirror_frames) == 1:
+        return adf
+    return (
+        pd.concat(mirror_frames, ignore_index=True)
+        .drop_duplicates(subset=["observation_date", "canonical_market", "commodity"], keep="first")
+        .reset_index(drop=True)
+    )
+
+
 def build_arrival_tables(arrivals_path: Path = ARRIVALS_PATH) -> tuple[pd.DataFrame, pd.DataFrame]:
     adf = pd.read_parquet(arrivals_path)
     adf = adf[adf["source_name"] == "agmarknet_dmi_primary"].copy()
+    adf = _expand_arrival_commodity_aliases(adf)
     adf["rep_dt"] = pd.to_datetime(adf["observation_date"])
 
     is_monthly = adf["observation_date"].str.endswith("-01")
@@ -336,13 +379,23 @@ def clip_log_returns(pred_log_t7, pred_log_t30):
     return np.clip(pred_log_t7, lo7, hi7), np.clip(pred_log_t30, lo30, hi30)
 
 
-def load_preloaded_state() -> dict:
-    """Load serialized Exp C models and reference tables once for warm worker serving."""
+def _load_serving_models() -> tuple[dict, dict, str]:
+    """Load promoted Exp D bundle when present, falling back to legacy Exp C artifacts only if absent."""
+    if BEST_MODEL_PATH.exists():
+        bundle = joblib.load(BEST_MODEL_PATH)
+        return bundle["models"]["t7"], bundle["models"]["t30"], "Exp D • LightGBM"
     if not MODEL_T7_PATH.exists() or not MODEL_T30_PATH.exists():
-        raise FileNotFoundError("Serialized Exp C models not found.")
+        raise FileNotFoundError("Serialized Kisan OS models not found.")
+    return joblib.load(MODEL_T7_PATH), joblib.load(MODEL_T30_PATH), "Exp C • LightGBM"
+
+
+def load_preloaded_state() -> dict:
+    """Load promoted models and reference tables once for warm worker serving."""
+    bundle_t7, bundle_t30, model_version = _load_serving_models()
     return {
-        "bundle_t7": joblib.load(MODEL_T7_PATH),
-        "bundle_t30": joblib.load(MODEL_T30_PATH),
+        "bundle_t7": bundle_t7,
+        "bundle_t30": bundle_t30,
+        "model_version": model_version,
         "w_join": build_agro_weather_table(AGRO_WEATHER_PATH),
         "arrivals": build_arrival_tables(ARRIVALS_PATH),
     }
@@ -356,13 +409,11 @@ def predict_mandi_forecast(
     if preloaded is not None:
         bundle_t7 = preloaded["bundle_t7"]
         bundle_t30 = preloaded["bundle_t30"]
+        model_version = preloaded.get("model_version", "Exp D • LightGBM")
         w_join = preloaded["w_join"]
         wk_all, mo_all = preloaded["arrivals"]
     else:
-        if not MODEL_T7_PATH.exists() or not MODEL_T30_PATH.exists():
-            raise FileNotFoundError("Serialized Exp C models not found.")
-        bundle_t7 = joblib.load(MODEL_T7_PATH)
-        bundle_t30 = joblib.load(MODEL_T30_PATH)
+        bundle_t7, bundle_t30, model_version = _load_serving_models()
         w_join = None
         wk_all = None
         mo_all = None
@@ -375,6 +426,8 @@ def predict_mandi_forecast(
         "ml_train_eligible", "lag_7", "lag_14", "lag_30",
         "rolling_mean_7", "rolling_mean_14", "rolling_mean_30",
     ]
+    if all(f in UPAG_FEATURE_COLS or True for f in []) and any(f in bundle_t7["features"] for f in UPAG_FEATURE_COLS):
+        columns_to_load = columns_to_load + UPAG_FEATURE_COLS
     sub = pd.read_parquet(
         DATA_PATH,
         columns=columns_to_load,
@@ -457,9 +510,19 @@ def predict_mandi_forecast(
     pred_t30 = float(cur_price * np.exp(clipped_t30))
     shock_raw = sub["arrival_shock_ratio"].iloc[0]
     shock_val = None if pd.isna(shock_raw) else round(float(shock_raw), 3)
+    msp_val = None if ("official_msp" not in sub.columns or pd.isna(sub["official_msp"].iloc[0])) else round(float(sub["official_msp"].iloc[0]), 2)
+    msp_ratio = None if ("price_to_msp_ratio" not in sub.columns or pd.isna(sub["price_to_msp_ratio"].iloc[0])) else round(float(sub["price_to_msp_ratio"].iloc[0]), 3)
+    norm_arr = (
+        None
+        if ("normalized_arrival_per_market" not in sub.columns or pd.isna(sub["normalized_arrival_per_market"].iloc[0]))
+        else round(float(sub["normalized_arrival_per_market"].iloc[0]), 2)
+    )
 
     return {
         "available": True,
+        "freshness": "FRESH",
+        "age_days": age_days,
+        "model_version": model_version,
         "canonical_market": canonical_market,
         "commodity": commodity,
         "district": district,
@@ -467,7 +530,12 @@ def predict_mandi_forecast(
         "current_price": round(cur_price, 2),
         "predicted_price_t7": round(pred_t7, 2),
         "predicted_price_t30": round(pred_t30, 2),
+        "pct_change_t7": round(((pred_t7 - cur_price) / cur_price) * 100.0, 2),
+        "pct_change_t30": round(((pred_t30 - cur_price) / cur_price) * 100.0, 2),
         "arrival_shock_ratio": shock_val,
+        "normalized_arrival_per_market": norm_arr,
+        "official_msp": msp_val,
+        "price_to_msp_ratio": msp_ratio,
         "signal": compute_actionable_signal(cur_price, pred_t7, pred_t30, shock_val),
     }
 

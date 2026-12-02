@@ -53,8 +53,30 @@ PRIMARY_ARRIVALS_PARQUET = ARTIFACTS_DIR / "up_mandi_arrivals_primary.parquet"
 AGRO_WEATHER_PARQUET = ARTIFACTS_DIR / "up_districts_agro_weather_2021_2026.parquet"
 DAILY_PRICES_PARQUET = ARTIFACTS_DIR / "up_daily_prices_latest.parquet"
 DAILY_HISTORY_PARQUET = ARTIFACTS_DIR / "up_daily_prices_history.parquet"
+MONTHLY_PRICES_PARQUET = ARTIFACTS_DIR / "up_monthly_prices_2026.parquet"
 UNMATCHED_DAILY_JSON = ARTIFACTS_DIR / "daily_unmatched_markets.json"
 CACHE_MANIFEST_PATH = ARTIFACTS_DIR / "live_mandi_cache_manifest.json"
+
+PRIORITY_ARRIVAL_CROPS = [
+    "Potato",
+    "Wheat",
+    "Onion",
+    "Tomato",
+    "Rice",
+    "Green Chilli",
+    "Mustard",
+    "Maize",
+    "Garlic",
+    "Cauliflower",
+    "Brinjal",
+    "Apple",
+    "Banana",
+    "Bengal Gram(Gram)(Whole)",
+    "Paddy(Dhan)(Common)",
+    "Arhar (Tur/Red Gram)(Whole)",
+    "Lentil (Masur)(Whole)",
+]
+PRIORITY_ARRIVAL_RANK = {c: idx for idx, c in enumerate(PRIORITY_ARRIVAL_CROPS)}
 
 
 def load_env_key(name: str) -> str:
@@ -351,6 +373,8 @@ def sync_agmarknet_arrivals(
     dry_run: bool = False,
     max_crops: int | None = None,
     time_budget_sec: int = 900,
+    lookback_months: int = 2,
+    priority_only: bool = False,
 ) -> dict:
     if not QUEUE_PATH.exists():
         print("[DailySync] Queue metadata missing; skipping Agmarknet delta.")
@@ -358,12 +382,20 @@ def sync_agmarknet_arrivals(
 
     queue = json.loads(QUEUE_PATH.read_text(encoding="utf-8"))
     up_crops = [c for c in queue if c["ml_rows"] > 0]
+    # Always prioritize core forecast crops before minor/off-season crops so budget/circuit-breaker never starves them
+    up_crops.sort(key=lambda c: (PRIORITY_ARRIVAL_RANK.get(c["commodity_name"], 999), -int(c.get("ml_rows", 0))))
+    if priority_only:
+        up_crops = [c for c in up_crops if c["commodity_name"] in PRIORITY_ARRIVAL_RANK]
     if max_crops is not None:
         up_crops = up_crops[:max_crops]
 
     now = datetime.now()
-    prev_month_dt = now.replace(day=1) - timedelta(days=1)
-    target_ym = [(prev_month_dt.year, prev_month_dt.month), (now.year, now.month)]
+    ym_set = []
+    cur_dt = now.replace(day=1)
+    for _ in range(max(1, lookback_months)):
+        ym_set.append((cur_dt.year, cur_dt.month))
+        cur_dt = (cur_dt - timedelta(days=1)).replace(day=1)
+    target_ym = list(reversed(ym_set))
     today_tag = now.strftime("%Y-%m-%d")
 
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
@@ -379,14 +411,15 @@ def sync_agmarknet_arrivals(
     start_mono = time.monotonic()
     consecutive_empty = 0
     for item in up_crops:
+        cname = item["commodity_name"]
+        is_priority = cname in PRIORITY_ARRIVAL_RANK
         if time_budget_sec > 0 and (time.monotonic() - start_mono) >= time_budget_sec:
             print(f"[DailySync] Reached Agmarknet time budget ({time_budget_sec}s); checkpointed remaining crops.")
             break
-        if consecutive_empty >= 12:
-            print("[DailySync] Consecutive empty/blocked Agmarknet responses circuit-breaker triggered; stopping delta cleanly.")
+        if not is_priority and consecutive_empty >= 20:
+            print("[DailySync] Consecutive empty non-priority Agmarknet responses circuit-breaker triggered; stopping delta cleanly.")
             break
 
-        cname = item["commodity_name"]
         sc = sanitize_crop_name(cname)
         cid = item["agmarknet_id"]
 
@@ -424,7 +457,10 @@ def sync_agmarknet_arrivals(
                 ckpt_data[ckpt_key] = recs_for_key
                 ckpt_path.write_text(json.dumps(ckpt_data), encoding="utf-8")
 
-        consecutive_empty = 0 if crop_had_data else (consecutive_empty + 1)
+        if is_priority:
+            consecutive_empty = 0
+        else:
+            consecutive_empty = 0 if crop_had_data else (consecutive_empty + 1)
 
     total_rows = 0
     if delta_recs and not dry_run:
@@ -456,11 +492,77 @@ def sync_agmarknet_arrivals(
     return {"fetched_rows": int(len(delta_recs)), "total_rows": total_rows}
 
 
+def sync_agmarknet_monthly_prices(dry_run: bool = False) -> dict:
+    """
+    Fetch official UP monthly market-wise modal prices (no-captcha Agmarknet price-trend endpoint)
+    for priority forecast commodities into artifacts/up_monthly_prices_2026.parquet as an official
+    monthly clearing-price reference (never injected as synthetic daily quotes).
+    """
+    if not QUEUE_PATH.exists():
+        return {"rows": 0}
+    queue = json.loads(QUEUE_PATH.read_text(encoding="utf-8"))
+    priority_items = [c for c in queue if c["commodity_name"] in PRIORITY_ARRIVAL_RANK]
+    priority_items.sort(key=lambda c: PRIORITY_ARRIVAL_RANK[c["commodity_name"]])
+
+    now = datetime.now()
+    prev_month_dt = now.replace(day=1) - timedelta(days=1)
+    yr, mo = prev_month_dt.year, prev_month_dt.month
+
+    records = []
+    for item in priority_items:
+        cname = item["commodity_name"]
+        cid = item["agmarknet_id"]
+        url = (
+            f"https://api.agmarknet.gov.in/v1/price-trend/wholesale-prices-monthly"
+            f"?report_mode=MarketwiseAll&commodity={cid}&year={yr}&month={mo}&state=34&district=0&export=false"
+        )
+        data = fetch_json_with_retry(url)
+        if not isinstance(data, dict) or not data.get("rows"):
+            continue
+        cols = data.get("data", [])
+        price_col_keys = []
+        for grp in cols:
+            if grp.get("key") == "prices":
+                price_col_keys = [c.get("key") for c in grp.get("columns", []) if c.get("key")]
+        target_col = price_col_keys[0] if price_col_keys else None
+        prev_col = price_col_keys[1] if len(price_col_keys) > 1 else None
+        if not target_col:
+            continue
+        for row in data.get("rows", []):
+            raw_mkt = str(row.get("market", "")).strip()
+            cmkt = map_market_to_canonical(raw_mkt)
+            if not cmkt:
+                continue
+            val = pd.to_numeric(row.get(target_col), errors="coerce")
+            prev_val = pd.to_numeric(row.get(prev_col), errors="coerce") if prev_col else np.nan
+            if pd.notna(val) and float(val) > 0:
+                records.append({
+                    "canonical_market": cmkt,
+                    "raw_market": raw_mkt,
+                    "commodity": cname,
+                    "report_month": f"{yr}-{mo:02d}",
+                    "monthly_modal_price": round(float(val), 2),
+                    "prev_month_modal_price": None if pd.isna(prev_val) else round(float(prev_val), 2),
+                    "source_name": "agmarknet_dmi_monthly_prices",
+                })
+    if records and not dry_run:
+        df_m = pd.DataFrame(records).drop_duplicates(
+            subset=["canonical_market", "commodity", "report_month"], keep="last"
+        ).sort_values(["report_month", "canonical_market", "commodity"]).reset_index(drop=True)
+        ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
+        df_m.to_parquet(MONTHLY_PRICES_PARQUET, index=False)
+    print(f"[DailySync] Agmarknet UP monthly prices ({yr}-{mo:02d}): {len(records)} mapped rows (dry_run={dry_run})")
+    return {"rows": int(len(records)), "report_month": f"{yr}-{mo:02d}"}
+
+
 def main():
     parser = argparse.ArgumentParser(description="Kisan OS Automated Daily Delta Sync")
     parser.add_argument("--dry-run", action="store_true", help="Probe live APIs without modifying parquet files")
     parser.add_argument("--max-arrival-crops", type=int, default=None, help="Limit Agmarknet delta crops (for fast testing)")
     parser.add_argument("--time-budget-sec", type=int, default=900, help="Wall-clock budget for Agmarknet delta loop")
+    parser.add_argument("--lookback-months", type=int, default=2, help="Number of recent months to fetch arrivals for")
+    parser.add_argument("--priority-only", action="store_true", help="Sync only core forecast PRIORITY_ARRIVAL_CROPS")
+    parser.add_argument("--sync-monthly-prices", action="store_true", help="Also fetch previous-month UP wholesale prices")
     args = parser.parse_args()
 
     ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -470,13 +572,21 @@ def main():
     price_res = sync_daily_prices(dry_run=args.dry_run)
     weather_res = sync_7d_open_meteo_weather(dry_run=args.dry_run)
     arr_limit = args.max_arrival_crops if args.max_arrival_crops is not None else (6 if args.dry_run else None)
-    arr_res = sync_agmarknet_arrivals(dry_run=args.dry_run, max_crops=arr_limit, time_budget_sec=args.time_budget_sec)
+    arr_res = sync_agmarknet_arrivals(
+        dry_run=args.dry_run,
+        max_crops=arr_limit,
+        time_budget_sec=args.time_budget_sec,
+        lookback_months=args.lookback_months,
+        priority_only=args.priority_only,
+    )
+    monthly_res = sync_agmarknet_monthly_prices(dry_run=args.dry_run) if args.sync_monthly_prices else None
 
     summary = {
         "dry_run": args.dry_run,
         "daily_prices": price_res,
         "agro_weather": weather_res,
         "agmarknet_arrivals": arr_res,
+        **({"monthly_prices": monthly_res} if monthly_res is not None else {}),
     }
     print("=== DAILY SYNC SUMMARY ===")
     print(json.dumps(summary, indent=2))

@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-02T14:05:37.150826+00:00",
+  "generated_at_utc": "2026-12-02T16:04:30.326339+00:00",
   "model": "Exp D \u2022 LightGBM",
   "total_forecasts": 191,
   "stale_pairs_flagged": 2159,
@@ -8,11 +8,11 @@
   "latest_as_of_date": "2026-12-02",
   "max_observation_age_days": 7,
   "output_path": "frontend/public/data/live_forecasts.json",
-  "file_size_kb": 611.0,
+  "file_size_kb": 611.2,
   "signal_distribution": {
-    "SELL_NOW": 65,
+    "SELL_NOW": 66,
     "HOLD": 43,
-    "CRASH_WARNING": 83
+    "CRASH_WARNING": 82
   },
-  "elapsed_seconds": 11.05
+  "elapsed_seconds": 11.16
 }

@@ -247,6 +247,29 @@ def build_normalized_arrivals_table(crosswalk_map: dict[str, dict]) -> tuple[pd.
     arr = arr.dropna(subset=["observation_date", "canonical_market", "commodity", "arrival_quantity_tonnes"]).copy()
     arr = arr.drop_duplicates(subset=["observation_date", "canonical_market", "commodity"], keep="last")
 
+    # Mirror equivalent Agmarknet crop spellings symmetrically without overwriting native rows
+    arrival_mirrors = {
+        "Paddy(Dhan)(Common)": ["Paddy(Common)"],
+        "Paddy(Common)": ["Paddy(Dhan)(Common)"],
+        "Lentil (Masur)(Whole)": ["Lentil(Masur)(Whole)"],
+        "Lentil(Masur)(Whole)": ["Lentil (Masur)(Whole)"],
+        "Arhar (Tur/Red Gram)(Whole)": ["Red gram/Arhar/Tur(whole)"],
+        "Red gram/Arhar/Tur(whole)": ["Arhar (Tur/Red Gram)(Whole)"],
+    }
+    mirror_frames = [arr]
+    for src_crop, tgt_crops in arrival_mirrors.items():
+        sub_m = arr[arr["commodity"] == src_crop]
+        if sub_m.empty:
+            continue
+        for tc in tgt_crops:
+            c_m = sub_m.copy()
+            c_m["commodity"] = tc
+            mirror_frames.append(c_m)
+    if len(mirror_frames) > 1:
+        arr = pd.concat(mirror_frames, ignore_index=True).drop_duplicates(
+            subset=["observation_date", "canonical_market", "commodity"], keep="first"
+        )
+
     def _get_factor(crop_name: str) -> float:
         entry = crosswalk_map.get(_normalize_crop_key(crop_name))
         if entry and pd.notna(entry["arrival_factor"]):

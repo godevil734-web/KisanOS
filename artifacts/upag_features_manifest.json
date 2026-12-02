@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-02T14:02:46.077108+00:00",
+  "updated_at_utc": "2026-12-02T16:04:17.134805+00:00",
   "total_rows": 5174590,
   "columns_added": [
     "official_msp",
@@ -17,7 +17,7 @@
     "district_prev_year_yield": 18.81,
     "is_harvest_month": 40.0,
     "is_sowing_month": 40.0,
-    "normalized_arrival_per_market": 97.29
+    "normalized_arrival_per_market": 97.41
   },
   "upag_up_districts": 75,
   "priority_crosswalk": [

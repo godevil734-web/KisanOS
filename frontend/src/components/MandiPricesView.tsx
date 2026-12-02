@@ -373,9 +373,11 @@ export const MandiPricesView: React.FC<MandiPricesViewProps> = ({
                     </span>
                     {mandiData.cacheStatus && (
                       <span className="px-1.5 py-0.5 rounded bg-white/10 text-[10px] text-slate-300 font-mono">
-                        {mandiData.cacheStatus === 'BYPASS' 
+                        {mandiData.cacheStatus === 'BYPASS' && !mandiData.isOfflineSnapshot
                           ? (lang === 'hi' ? 'ताज़ा API कॉल' : 'Live API Call') 
-                          : `${lang === 'hi' ? 'कैश' : 'Cached'}${mandiData.cacheAgeSeconds !== undefined ? ` (${mandiData.cacheAgeSeconds}s)` : ''}`}
+                          : mandiData.isOfflineSnapshot
+                            ? (lang === 'hi' ? 'ऑफ़लाइन स्नैपशॉट' : 'Cached Snapshot')
+                            : `${lang === 'hi' ? 'कैश' : 'Cached'}${mandiData.cacheAgeSeconds !== undefined ? ` (${mandiData.cacheAgeSeconds}s)` : ''}`}
                       </span>
                     )}
                   </div>

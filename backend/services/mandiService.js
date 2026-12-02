@@ -155,8 +155,8 @@ function resolveGovApiUrl(targetUrl) {
  */
 async function fetchGovtData(rawUrl, options = {}) {
   const url = resolveGovApiUrl(rawUrl);
-  // Cap timeout to 4000ms to guarantee serverless functions never breach Vercel 10s execution limit
-  const timeoutMs = options.timeout ? Math.min(options.timeout, 4500) : 4000;
+  // Cap timeout to 8500ms so slow data.gov.in limit=500 responses succeed while staying under Vercel's 10s limit
+  const timeoutMs = options.timeout ? Math.min(options.timeout, 8500) : 8000;
   const maxRetries = options.retries !== undefined ? Math.min(options.retries, 1) : 0;
 
   let lastError = null;
@@ -1213,7 +1213,7 @@ async function getMandiPrices({ state, district, commodity, date, limit = 500, r
         resultRecords = chosenRecords;
         source = chosenSnapshot.source || 'data.gov.in (OGD Platform, Ministry of Agriculture)';
         reportDate = chosenSnapshot.report_date || snapData.reportDate || formatDate(new Date());
-        cacheStatus = refresh ? 'BYPASS' : 'CACHED_SNAPSHOT';
+        cacheStatus = 'CACHED_SNAPSHOT';
         isOfflineSnapshot = true;
         snapshotUpdatedAt = chosenSnapshot.updated_at;
         console.log(`[MandiPrices] Live upstream ${dataGovResult?.records === null ? 'failed' : 'had 0 live records for current query'}, served authentic snapshot (${resultRecords.length} records, ${reportDate}) from PostgreSQL`);

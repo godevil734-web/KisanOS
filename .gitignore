@@ -24,9 +24,11 @@ logs/
 # Python caches
 **/__pycache__/
 *.pyc
+.cache/
 
 # Large ML datasets & local data exports (>100 MB / >10K files)
-data/
+data/*
+!data/external_upag/
 kisan_os_ml_ready.csv
 kisan_os_ml_ready.parquet
 artifacts/ceda_arrivals_cache/

@@ -1,0 +1,88 @@
+{
+  "updated_at_utc": "2026-12-02T11:34:47.302627+00:00",
+  "total_rows": 5173996,
+  "columns_added": [
+    "official_msp",
+    "price_to_msp_ratio",
+    "district_prev_year_production",
+    "district_prev_year_yield",
+    "is_harvest_month",
+    "is_sowing_month",
+    "normalized_arrival_per_market"
+  ],
+  "non_null_coverage_pct": {
+    "official_msp": 15.06,
+    "price_to_msp_ratio": 15.06,
+    "district_prev_year_production": 18.81,
+    "district_prev_year_yield": 18.81,
+    "is_harvest_month": 40.0,
+    "is_sowing_month": 40.0,
+    "normalized_arrival_per_market": 97.55
+  },
+  "upag_up_districts": 75,
+  "priority_crosswalk": [
+    {
+      "commodity": "Potato",
+      "upag_apy_crop": null,
+      "upag_msp_crop": null,
+      "calendar_crop": "Potato",
+      "arrival_factor": null
+    },
+    {
+      "commodity": "Wheat",
+      "upag_apy_crop": "Wheat",
+      "upag_msp_crop": "Wheat",
+      "calendar_crop": "Wheat",
+      "arrival_factor": 1.0
+    },
+    {
+      "commodity": "Onion",
+      "upag_apy_crop": null,
+      "upag_msp_crop": null,
+      "calendar_crop": "Onion",
+      "arrival_factor": null
+    },
+    {
+      "commodity": "Tomato",
+      "upag_apy_crop": null,
+      "upag_msp_crop": null,
+      "calendar_crop": "Tomato",
+      "arrival_factor": null
+    },
+    {
+      "commodity": "Rice",
+      "upag_apy_crop": "Rice",
+      "upag_msp_crop": null,
+      "calendar_crop": "Rice",
+      "arrival_factor": 1.0
+    },
+    {
+      "commodity": "Paddy(Common)",
+      "upag_apy_crop": "Rice",
+      "upag_msp_crop": "Paddy Common",
+      "calendar_crop": "Rice",
+      "arrival_factor": 0.67
+    },
+    {
+      "commodity": "Paddy(Dhan)(Common)",
+      "upag_apy_crop": "Rice",
+      "upag_msp_crop": "Paddy Common",
+      "calendar_crop": "Rice",
+      "arrival_factor": 0.67
+    },
+    {
+      "commodity": "Mustard",
+      "upag_apy_crop": "Rapeseed & Mustard",
+      "upag_msp_crop": "Rapeseed/ mustard",
+      "calendar_crop": "Rapeseed & Mustard",
+      "arrival_factor": 1.0
+    },
+    {
+      "commodity": "Green Chilli",
+      "upag_apy_crop": null,
+      "upag_msp_crop": null,
+      "calendar_crop": null,
+      "arrival_factor": null
+    }
+  ]
+}

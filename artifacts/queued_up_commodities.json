@@ -1,0 +1,3656 @@
+[
+  {
+    "commodity_name": "Potato",
+    "agmarknet_id": 24,
+    "agmarknet_name": "Potato",
+    "ml_rows": 280237
+  },
+  {
+    "commodity_name": "Wheat",
+    "agmarknet_id": 1,
+    "agmarknet_name": "Wheat",
+    "ml_rows": 258571
+  },
+  {
+    "commodity_name": "Onion",
+    "agmarknet_id": 23,
+    "agmarknet_name": "Onion",
+    "ml_rows": 246727
+  },
+  {
+    "commodity_name": "Tomato",
+    "agmarknet_id": 65,
+    "agmarknet_name": "Tomato",
+    "ml_rows": 243150
+  },
+  {
+    "commodity_name": "Green Chilli",
+    "agmarknet_id": 73,
+    "agmarknet_name": "Green Chilli",
+    "ml_rows": 218710
+  },
+  {
+    "commodity_name": "Brinjal",
+    "agmarknet_id": 32,
+    "agmarknet_name": "Brinjal",
+    "ml_rows": 211551
+  },
+  {
+    "commodity_name": "Bottle gourd",
+    "agmarknet_id": 68,
+    "agmarknet_name": "Bottle gourd",
+    "ml_rows": 193464
+  },
+  {
+    "commodity_name": "Apple",
+    "agmarknet_id": 17,
+    "agmarknet_name": "Apple",
+    "ml_rows": 180643
+  },
+  {
+    "commodity_name": "Pumpkin",
+    "agmarknet_id": 70,
+    "agmarknet_name": "Pumpkin",
+    "ml_rows": 168216
+  },
+  {
+    "commodity_name": "Rice",
+    "agmarknet_id": 3,
+    "agmarknet_name": "Rice",
+    "ml_rows": 167973
+  },
+  {
+    "commodity_name": "Gur(Jaggery)",
+    "agmarknet_id": 61,
+    "agmarknet_name": "Gur(Jaggery)",
+    "ml_rows": 138628
+  },
+  {
+    "commodity_name": "Ginger(Green)",
+    "agmarknet_id": 87,
+    "agmarknet_name": "Ginger(Green)",
+    "ml_rows": 135105
+  },
+  {
+    "commodity_name": "Cauliflower",
+    "agmarknet_id": 31,
+    "agmarknet_name": "Cauliflower",
+    "ml_rows": 126213
+  },
+  {
+    "commodity_name": "Garlic",
+    "agmarknet_id": 25,
+    "agmarknet_name": "Garlic",
+    "ml_rows": 125117
+  },
+  {
+    "commodity_name": "Mustard",
+    "agmarknet_id": 12,
+    "agmarknet_name": "Mustard",
+    "ml_rows": 114194
+  },
+  {
+    "commodity_name": "Banana",
+    "agmarknet_id": 19,
+    "agmarknet_name": "Banana",
+    "ml_rows": 113272
+  },
+  {
+    "commodity_name": "Bengal Gram(Gram)(Whole)",
+    "agmarknet_id": 6,
+    "agmarknet_name": "Bengal Gram(Gram)(Whole)",
+    "ml_rows": 107866
+  },
+  {
+    "commodity_name": "Pomegranate",
+    "agmarknet_id": 160,
+    "agmarknet_name": "Pomegranate",
+    "ml_rows": 104572
+  },
+  {
+    "commodity_name": "Cucumbar(Kheera)",
+    "agmarknet_id": 131,
+    "agmarknet_name": "Cucumbar(Kheera)",
+    "ml_rows": 101592
+  },
+  {
+    "commodity_name": "Raddish",
+    "agmarknet_id": 133,
+    "agmarknet_name": "Raddish",
+    "ml_rows": 99309
+  },
+  {
+    "commodity_name": "Lemon",
+    "agmarknet_id": 261,
+    "agmarknet_name": "Lemon",
+    "ml_rows": 97723
+  },
+  {
+    "commodity_name": "Bhindi(Ladies Finger)",
+    "agmarknet_id": 71,
+    "agmarknet_name": "Bhindi(Ladies Finger)",
+    "ml_rows": 96710
+  },
+  {
+    "commodity_name": "Cabbage",
+    "agmarknet_id": 126,
+    "agmarknet_name": "Cabbage",
+    "ml_rows": 94596
+  },
+  {
+    "commodity_name": "Arhar Dal(Tur Dal)",
+    "agmarknet_id": 214,
+    "agmarknet_name": "Red Gram",
+    "ml_rows": 83478
+  },
+  {
+    "commodity_name": "Banana - Green",
+    "agmarknet_id": 76,
+    "agmarknet_name": "Banana - Green",
+    "ml_rows": 79937
+  },
+  {
+    "commodity_name": "Papaya",
+    "agmarknet_id": 59,
+    "agmarknet_name": "Papaya",
+    "ml_rows": 78306
+  },
+  {
+    "commodity_name": "Mousambi(Sweet Lime)",
+    "agmarknet_id": 64,
+    "agmarknet_name": "Mousambi(Sweet Lime)",
+    "ml_rows": 77711
+  },
+  {
+    "commodity_name": "Maize",
+    "agmarknet_id": 4,
+    "agmarknet_name": "Maize",
+    "ml_rows": 70846
+  },
+  {
+    "commodity_name": "Bitter gourd",
+    "agmarknet_id": 67,
+    "agmarknet_name": "Bitter gourd",
+    "ml_rows": 66190
+  },
+  {
+    "commodity_name": "Paddy(Dhan)(Common)",
+    "agmarknet_id": 2,
+    "agmarknet_name": "Paddy(Common)",
+    "ml_rows": 63043
+  },
+  {
+    "commodity_name": "Mustard Oil",
+    "agmarknet_id": 274,
+    "agmarknet_name": "Mustard Oil",
+    "ml_rows": 53361
+  },
+  {
+    "commodity_name": "Carrot",
+    "agmarknet_id": 125,
+    "agmarknet_name": "Carrot",
+    "ml_rows": 51735
+  },
+  {
+    "commodity_name": "Black Gram Dal (Urd Dal)",
+    "agmarknet_id": 218,
+    "agmarknet_name": "Black Gram Dal(Urd Dal)",
+    "ml_rows": 49730
+  },
+  {
+    "commodity_name": "Lentil (Masur)(Whole)",
+    "agmarknet_id": 52,
+    "agmarknet_name": "Lentil(Masur)(Whole)",
+    "ml_rows": 47837
+  },
+  {
+    "commodity_name": "Wood",
+    "agmarknet_id": 163,
+    "agmarknet_name": "Wood",
+    "ml_rows": 42492
+  },
+  {
+    "commodity_name": "Barley (Jau)",
+    "agmarknet_id": 29,
+    "agmarknet_name": "Barley(Jau)",
+    "ml_rows": 38890
+  },
+  {
+    "commodity_name": "Bajra(Pearl Millet/Cumbu)",
+    "agmarknet_id": 28,
+    "agmarknet_name": "Bajra(Pearl Millet/Cumbu)",
+    "ml_rows": 37410
+  },
+  {
+    "commodity_name": "Bengal Gram Dal (Chana Dal)",
+    "agmarknet_id": 217,
+    "agmarknet_name": "Bengal Gram Dal(Chana Dal)",
+    "ml_rows": 36269
+  },
+  {
+    "commodity_name": "Capsicum",
+    "agmarknet_id": 136,
+    "agmarknet_name": "Capsicum",
+    "ml_rows": 35030
+  },
+  {
+    "commodity_name": "White Peas",
+    "agmarknet_id": 341,
+    "agmarknet_name": "White Peas",
+    "ml_rows": 34937
+  },
+  {
+    "commodity_name": "Pointed gourd (Parval)",
+    "agmarknet_id": 254,
+    "agmarknet_name": "Pointed gourd(Parval)",
+    "ml_rows": 29415
+  },
+  {
+    "commodity_name": "Ridgeguard(Tori)",
+    "agmarknet_id": 132,
+    "agmarknet_name": "Ridgeguard(Tori)",
+    "ml_rows": 27950
+  },
+  {
+    "commodity_name": "Spinach",
+    "agmarknet_id": 290,
+    "agmarknet_name": "Spinach",
+    "ml_rows": 27874
+  },
+  {
+    "commodity_name": "Masur Dal",
+    "agmarknet_id": 213,
+    "agmarknet_name": "Masur Dal",
+    "ml_rows": 27261
+  },
+  {
+    "commodity_name": "Sponge gourd",
+    "agmarknet_id": 262,
+    "agmarknet_name": "Sponge gourd",
+    "ml_rows": 27194
+  },
+  {
+    "commodity_name": "Paddy(Dhan)(Basmati)",
+    "agmarknet_id": 343,
+    "agmarknet_name": "Paddy(Basmati)",
+    "ml_rows": 27040
+  },
+  {
+    "commodity_name": "Black Gram (Urd Beans)(Whole)",
+    "agmarknet_id": 8,
+    "agmarknet_name": "Black Gram(Urd Beans)(Whole)",
+    "ml_rows": 26792
+  },
+  {
+    "commodity_name": "Colacasia",
+    "agmarknet_id": 269,
+    "agmarknet_name": "Colacasia",
+    "ml_rows": 26395
+  },
+  {
+    "commodity_name": "Green Gram (Moong)(Whole)",
+    "agmarknet_id": 9,
+    "agmarknet_name": "Green Gram(Moong)(Whole)",
+    "ml_rows": 21560
+  },
+  {
+    "commodity_name": "Arhar (Tur/Red Gram)(Whole)",
+    "agmarknet_id": 45,
+    "agmarknet_name": "Red gram/Arhar/Tur(whole)",
+    "ml_rows": 20892
+  },
+  {
+    "commodity_name": "Peas(Dry)",
+    "agmarknet_id": 295,
+    "agmarknet_name": "Peas(Dry)",
+    "ml_rows": 20715
+  },
+  {
+    "commodity_name": "Firewood",
+    "agmarknet_id": 166,
+    "agmarknet_name": "Firewood",
+    "ml_rows": 20185
+  },
+  {
+    "commodity_name": "Green Gram Dal (Moong Dal)",
+    "agmarknet_id": 219,
+    "agmarknet_name": "Green Gram Dal(Moong Dal)",
+    "ml_rows": 19173
+  },
+  {
+    "commodity_name": "Guava",
+    "agmarknet_id": 156,
+    "agmarknet_name": "Guava",
+    "ml_rows": 17997
+  },
+  {
+    "commodity_name": "Mango",
+    "agmarknet_id": 20,
+    "agmarknet_name": "Mango",
+    "ml_rows": 17857
+  },
+  {
+    "commodity_name": "Water Melon",
+    "agmarknet_id": 60,
+    "agmarknet_name": "Water Melon",
+    "ml_rows": 17054
+  },
+  {
+    "commodity_name": "Jack Fruit",
+    "agmarknet_id": 153,
+    "agmarknet_name": "Jack Fruit",
+    "ml_rows": 14787
+  },
+  {
+    "commodity_name": "Grapes",
+    "agmarknet_id": 22,
+    "agmarknet_name": "Grapes",
+    "ml_rows": 13633
+  },
+  {
+    "commodity_name": "Groundnut",
+    "agmarknet_id": 10,
+    "agmarknet_name": "Groundnut",
+    "ml_rows": 13062
+  },
+  {
+    "commodity_name": "Field Pea",
+    "agmarknet_id": 53,
+    "agmarknet_name": "Field Pea",
+    "ml_rows": 11759
+  },
+  {
+    "commodity_name": "Orange",
+    "agmarknet_id": 18,
+    "agmarknet_name": "Orange",
+    "ml_rows": 11123
+  },
+  {
+    "commodity_name": "Karbuja(Musk Melon)",
+    "agmarknet_id": 157,
+    "agmarknet_name": "Karbuja(Musk Melon)",
+    "ml_rows": 10837
+  },
+  {
+    "commodity_name": "Sugar",
+    "agmarknet_id": 44,
+    "agmarknet_name": "Sugar",
+    "ml_rows": 9250
+  },
+  {
+    "commodity_name": "Peas cod",
+    "agmarknet_id": 259,
+    "agmarknet_name": "Pea Pod/Pea Cod/\u0939\u0930\u0940 \u092e\u091f\u0930",
+    "ml_rows": 8199
+  },
+  {
+    "commodity_name": "Green Peas",
+    "agmarknet_id": 46,
+    "agmarknet_name": "Green Peas",
+    "ml_rows": 5881
+  },
+  {
+    "commodity_name": "Sesamum(Sesame,Gingelly,Til)",
+    "agmarknet_id": 11,
+    "agmarknet_name": "Sesamum(Sesame,Gingelly,Til)",
+    "ml_rows": 5333
+  },
+  {
+    "commodity_name": "Lime",
+    "agmarknet_id": 151,
+    "agmarknet_name": "Lime",
+    "ml_rows": 4187
+  },
+  {
+    "commodity_name": "Gram Raw(Chholia)",
+    "agmarknet_id": 306,
+    "agmarknet_name": "Gram Raw(Chholia)",
+    "ml_rows": 4014
+  },
+  {
+    "commodity_name": "Pegeon Pea(Arhar Fali)",
+    "agmarknet_id": 252,
+    "agmarknet_name": "Pegeon Pea(Arhar Fali)",
+    "ml_rows": 3781
+  },
+  {
+    "commodity_name": "Linseed",
+    "agmarknet_id": 56,
+    "agmarknet_name": "Linseed",
+    "ml_rows": 3463
+  },
+  {
+    "commodity_name": "Peas Wet",
+    "agmarknet_id": 146,
+    "agmarknet_name": "Peas Wet",
+    "ml_rows": 3369
+  },
+  {
+    "commodity_name": "Sweet Potato",
+    "agmarknet_id": 124,
+    "agmarknet_name": "Sweet Potato",
+    "ml_rows": 3310
+  },
+  {
+    "commodity_name": "Cowpea(Veg)",
+    "agmarknet_id": 75,
+    "agmarknet_name": "Cowpea(Veg)",
+    "ml_rows": 3228
+  },
+  {
+    "commodity_name": "Jowar(Sorghum)",
+    "agmarknet_id": 5,
+    "agmarknet_name": "Jowar(Sorghum)",
+    "ml_rows": 3194
+  },
+  {
+    "commodity_name": "Ghee",
+    "agmarknet_id": 206,
+    "agmarknet_name": "Ghee",
+    "ml_rows": 2798
+  },
+  {
+    "commodity_name": "Mango (Raw-Ripe)",
+    "agmarknet_id": 144,
+    "agmarknet_name": "Mango(Raw-Ripe)",
+    "ml_rows": 2610
+  },
+  {
+    "commodity_name": "Fish",
+    "agmarknet_id": 313,
+    "agmarknet_name": "Fish",
+    "ml_rows": 2189
+  },
+  {
+    "commodity_name": "Little gourd (Kundru)",
+    "agmarknet_id": 253,
+    "agmarknet_name": "Little gourd(Kundru)",
+    "ml_rows": 1935
+  },
+  {
+    "commodity_name": "Chikoos(Sapota)",
+    "agmarknet_id": 58,
+    "agmarknet_name": "Chikoos(Sapota)",
+    "ml_rows": 1607
+  },
+  {
+    "commodity_name": "Tobacco",
+    "agmarknet_id": 119,
+    "agmarknet_name": "Tobacco",
+    "ml_rows": 1604
+  },
+  {
+    "commodity_name": "Coriander(Leaves)",
+    "agmarknet_id": 39,
+    "agmarknet_name": "Coriander(Leaves)",
+    "ml_rows": 1535
+  },
+  {
+    "commodity_name": "Papaya (Raw)",
+    "agmarknet_id": 264,
+    "agmarknet_name": "Papaya(Raw)",
+    "ml_rows": 1517
+  },
+  {
+    "commodity_name": "Corriander seed",
+    "agmarknet_id": 92,
+    "agmarknet_name": "Corriander seed",
+    "ml_rows": 1500
+  },
+  {
+    "commodity_name": "Tinda",
+    "agmarknet_id": 297,
+    "agmarknet_name": "Tinda",
+    "ml_rows": 1402
+  },
+  {
+    "commodity_name": "Chili Red",
+    "agmarknet_id": 26,
+    "agmarknet_name": "Chili Red",
+    "ml_rows": 1387
+  },
+  {
+    "commodity_name": "Kabuli Chana(Chickpeas-White)",
+    "agmarknet_id": 309,
+    "agmarknet_name": "Kabuli Chana(Chickpeas-White)",
+    "ml_rows": 1373
+  },
+  {
+    "commodity_name": "Soyabean",
+    "agmarknet_id": 13,
+    "agmarknet_name": "Soyabean",
+    "ml_rows": 1300
+  },
+  {
+    "commodity_name": "Methi(Leaves)",
+    "agmarknet_id": 42,
+    "agmarknet_name": "Methi(Leaves)",
+    "ml_rows": 1243
+  },
+  {
+    "commodity_name": "Kinnow",
+    "agmarknet_id": 284,
+    "agmarknet_name": "Kinnow",
+    "ml_rows": 1240
+  },
+  {
+    "commodity_name": "Mahua",
+    "agmarknet_id": 283,
+    "agmarknet_name": "Mahua",
+    "ml_rows": 1201
+  },
+  {
+    "commodity_name": "Beetroot",
+    "agmarknet_id": 129,
+    "agmarknet_name": "Beetroot",
+    "ml_rows": 1199
+  },
+  {
+    "commodity_name": "Litchi",
+    "agmarknet_id": 299,
+    "agmarknet_name": "Litchi",
+    "ml_rows": 1181
+  },
+  {
+    "commodity_name": "Broken Rice",
+    "agmarknet_id": 244,
+    "agmarknet_name": "Broken Rice",
+    "ml_rows": 1156
+  },
+  {
+    "commodity_name": "Turmeric",
+    "agmarknet_id": 35,
+    "agmarknet_name": "Turmeric",
+    "ml_rows": 1083
+  },
+  {
+    "commodity_name": "Amla(Nelli Kai)",
+    "agmarknet_id": 303,
+    "agmarknet_name": "Amla(Nelli Kai)",
+    "ml_rows": 828
+  },
+  {
+    "commodity_name": "Turnip",
+    "agmarknet_id": 289,
+    "agmarknet_name": "Turnip",
+    "ml_rows": 782
+  },
+  {
+    "commodity_name": "Egg",
+    "agmarknet_id": 314,
+    "agmarknet_name": "Egg",
+    "ml_rows": 658
+  },
+  {
+    "commodity_name": "Soanf",
+    "agmarknet_id": 114,
+    "agmarknet_name": "Soanf",
+    "ml_rows": 656
+  },
+  {
+    "commodity_name": "Ber(Zizyphus/Borehannu)",
+    "agmarknet_id": 304,
+    "agmarknet_name": "Ber(Zizyphus/Borehannu)",
+    "ml_rows": 546
+  },
+  {
+    "commodity_name": "Elephant Yam (Suran)",
+    "agmarknet_id": 247,
+    "agmarknet_name": "Elephant Yam(Suran)/Amorphophallus",
+    "ml_rows": 546
+  },
+  {
+    "commodity_name": "Indian Beans (Seam)",
+    "agmarknet_id": 250,
+    "agmarknet_name": "Indian Beans(Seam)",
+    "ml_rows": 538
+  },
+  {
+    "commodity_name": "Pear(Marasebu)",
+    "agmarknet_id": 280,
+    "agmarknet_name": "Pear(Marasebu)",
+    "ml_rows": 460
+  },
+  {
+    "commodity_name": "Arecanut(Betelnut/Supari)",
+    "agmarknet_id": 118,
+    "agmarknet_name": "Arecanut(Betelnut/Supari)",
+    "ml_rows": 452
+  },
+  {
+    "commodity_name": "Cotton",
+    "agmarknet_id": 15,
+    "agmarknet_name": "Cotton",
+    "ml_rows": 420
+  },
+  {
+    "commodity_name": "Leafy Vegetable",
+    "agmarknet_id": 143,
+    "agmarknet_name": "Leafy Vegetable",
+    "ml_rows": 389
+  },
+  {
+    "commodity_name": "Methi Seeds",
+    "agmarknet_id": 43,
+    "agmarknet_name": "Methi Seeds",
+    "ml_rows": 356
+  },
+  {
+    "commodity_name": "dried mango",
+    "agmarknet_id": 352,
+    "agmarknet_name": "dried mango",
+    "ml_rows": 354
+  },
+  {
+    "commodity_name": "Cowpea(Lobia/Karamani)",
+    "agmarknet_id": 78,
+    "agmarknet_name": "Cowpea(Lobia/Karamani)",
+    "ml_rows": 328
+  },
+  {
+    "commodity_name": "Peach",
+    "agmarknet_id": 281,
+    "agmarknet_name": "Peach",
+    "ml_rows": 304
+  },
+  {
+    "commodity_name": "Pineapple",
+    "agmarknet_id": 21,
+    "agmarknet_name": "Pineapple",
+    "ml_rows": 218
+  },
+  {
+    "commodity_name": "French Beans (Frasbean)",
+    "agmarknet_id": 249,
+    "agmarknet_name": "French Beans(Frasbean)",
+    "ml_rows": 197
+  },
+  {
+    "commodity_name": "Dry Chillies",
+    "agmarknet_id": 113,
+    "agmarknet_name": "Dry Chillies",
+    "ml_rows": 190
+  },
+  {
+    "commodity_name": "Surat Beans (Papadi)",
+    "agmarknet_id": 251,
+    "agmarknet_name": "Surat Beans (Papadi)",
+    "ml_rows": 168
+  },
+  {
+    "commodity_name": "gulli",
+    "agmarknet_id": 390,
+    "agmarknet_name": "gulli",
+    "ml_rows": 142
+  },
+  {
+    "commodity_name": "Mahua Seed(Hippe seed)",
+    "agmarknet_id": 318,
+    "agmarknet_name": "Mahua Seed(Hippe seed)",
+    "ml_rows": 141
+  },
+  {
+    "commodity_name": "Ashgourd",
+    "agmarknet_id": 69,
+    "agmarknet_name": "Ashgourd",
+    "ml_rows": 91
+  },
+  {
+    "commodity_name": "Wheat Atta",
+    "agmarknet_id": 240,
+    "agmarknet_name": "Wheat Atta",
+    "ml_rows": 83
+  },
+  {
+    "commodity_name": "Lukad",
+    "agmarknet_id": 285,
+    "agmarknet_name": "Lukad",
+    "ml_rows": 83
+  },
+  {
+    "commodity_name": "Guar",
+    "agmarknet_id": 62,
+    "agmarknet_name": "Guar",
+    "ml_rows": 82
+  },
+  {
+    "commodity_name": "Seetapal",
+    "agmarknet_id": 162,
+    "agmarknet_name": "Seetapal",
+    "ml_rows": 82
+  },
+  {
+    "commodity_name": "Long Melon(Kakri)",
+    "agmarknet_id": 255,
+    "agmarknet_name": "Long Melon(Kakri)",
+    "ml_rows": 80
+  },
+  {
+    "commodity_name": "Khoya",
+    "agmarknet_id": 319,
+    "agmarknet_name": "Khoya",
+    "ml_rows": 71
+  },
+  {
+    "commodity_name": "Maida Atta",
+    "agmarknet_id": 241,
+    "agmarknet_name": "Maida Atta",
+    "ml_rows": 63
+  },
+  {
+    "commodity_name": "Goat",
+    "agmarknet_id": 178,
+    "agmarknet_name": "Goat",
+    "ml_rows": 63
+  },
+  {
+    "commodity_name": "Gramflour",
+    "agmarknet_id": 245,
+    "agmarknet_name": "Gramflour",
+    "ml_rows": 62
+  },
+  {
+    "commodity_name": "Cock",
+    "agmarknet_id": 315,
+    "agmarknet_name": "Cock",
+    "ml_rows": 61
+  },
+  {
+    "commodity_name": "Same/Savi",
+    "agmarknet_id": 105,
+    "agmarknet_name": "Same/Savi",
+    "ml_rows": 47
+  },
+  {
+    "commodity_name": "poppy seeds",
+    "agmarknet_id": 350,
+    "agmarknet_name": "poppy seeds",
+    "ml_rows": 45
+  },
+  {
+    "commodity_name": "Javi",
+    "agmarknet_id": 207,
+    "agmarknet_name": "Javi",
+    "ml_rows": 44
+  },
+  {
+    "commodity_name": "White Pumpkin",
+    "agmarknet_id": 130,
+    "agmarknet_name": "White Pumpkin",
+    "ml_rows": 43
+  },
+  {
+    "commodity_name": "Dhaincha",
+    "agmarknet_id": 57,
+    "agmarknet_name": "Dhaincha",
+    "ml_rows": 42
+  },
+  {
+    "commodity_name": "Onion Green",
+    "agmarknet_id": 305,
+    "agmarknet_name": "Onion Green",
+    "ml_rows": 40
+  },
+  {
+    "commodity_name": "Ground Nut Seed",
+    "agmarknet_id": 222,
+    "agmarknet_name": "Ground Nut Seed",
+    "ml_rows": 38
+  },
+  {
+    "commodity_name": "Tapioca",
+    "agmarknet_id": 85,
+    "agmarknet_name": "Tapioca",
+    "ml_rows": 28
+  },
+  {
+    "commodity_name": "Sanai/Sunhemp",
+    "agmarknet_id": 117,
+    "agmarknet_name": "Sanai/Sunhemp",
+    "ml_rows": 24
+  },
+  {
+    "commodity_name": "Kodo Millet(Varagu)",
+    "agmarknet_id": 101,
+    "agmarknet_name": "Kodo Millet(Varagu)",
+    "ml_rows": 23
+  },
+  {
+    "commodity_name": "Round gourd",
+    "agmarknet_id": 257,
+    "agmarknet_name": "Round gourd",
+    "ml_rows": 22
+  },
+  {
+    "commodity_name": "Turmeric (raw)",
+    "agmarknet_id": 260,
+    "agmarknet_name": "Turmeric(raw)",
+    "ml_rows": 21
+  },
+  {
+    "commodity_name": "Ginger(Dry)",
+    "agmarknet_id": 27,
+    "agmarknet_name": "Ginger(Dry)",
+    "ml_rows": 19
+  },
+  {
+    "commodity_name": "Mashrooms",
+    "agmarknet_id": 237,
+    "agmarknet_name": "Mushroom",
+    "ml_rows": 15
+  },
+  {
+    "commodity_name": "Season Leaves",
+    "agmarknet_id": 230,
+    "agmarknet_name": "Season Leaves",
+    "ml_rows": 15
+  },
+  {
+    "commodity_name": "Ambady/Mesta/Patson",
+    "agmarknet_id": 346,
+    "agmarknet_name": "Ambady/Mesta/Patson",
+    "ml_rows": 12
+  },
+  {
+    "commodity_name": "Yam(Ratalu)",
+    "agmarknet_id": 248,
+    "agmarknet_name": "Yam(Ratalu)",
+    "ml_rows": 12
+  },
+  {
+    "commodity_name": "Lak(Teora)",
+    "agmarknet_id": 81,
+    "agmarknet_name": "Lak(Teora)",
+    "ml_rows": 10
+  },
+  {
+    "commodity_name": "Cummin Seed(Jeera)",
+    "agmarknet_id": 38,
+    "agmarknet_name": "Cummin Seed(Jeera)",
+    "ml_rows": 10
+  },
+  {
+    "commodity_name": "Beans",
+    "agmarknet_id": 80,
+    "agmarknet_name": "Beans",
+    "ml_rows": 9
+  },
+  {
+    "commodity_name": "Ragi(Finger Millet)",
+    "agmarknet_id": 30,
+    "agmarknet_name": "Ragi(Finger Millet)",
+    "ml_rows": 8
+  },
+  {
+    "commodity_name": "Sunflower/Sunflower Seed",
+    "agmarknet_id": 14,
+    "agmarknet_name": "Sunflower/Sunflower Seed",
+    "ml_rows": 6
+  },
+  {
+    "commodity_name": "Kulthi(Horse Gram)",
+    "agmarknet_id": 98,
+    "agmarknet_name": "Kulthi(Horse Gram)",
+    "ml_rows": 5
+  },
+  {
+    "commodity_name": "Castor Seed",
+    "agmarknet_id": 106,
+    "agmarknet_name": "Castor Seed",
+    "ml_rows": 5
+  },
+  {
+    "commodity_name": "Safflower",
+    "agmarknet_id": 48,
+    "agmarknet_name": "Safflower",
+    "ml_rows": 5
+  },
+  {
+    "commodity_name": "Plum",
+    "agmarknet_id": 279,
+    "agmarknet_name": "Plum",
+    "ml_rows": 4
+  },
+  {
+    "commodity_name": "Chilly Capsicum",
+    "agmarknet_id": 74,
+    "agmarknet_name": "Chilly Capsicum",
+    "ml_rows": 3
+  },
+  {
+    "commodity_name": "Jute",
+    "agmarknet_id": 16,
+    "agmarknet_name": "Jute",
+    "ml_rows": 3
+  },
+  {
+    "commodity_name": "Bael",
+    "agmarknet_id": 347,
+    "agmarknet_name": "Bael",
+    "ml_rows": 3
+  },
+  {
+    "commodity_name": "Big Gram",
+    "agmarknet_id": 97,
+    "agmarknet_name": "Big Gram",
+    "ml_rows": 1
+  },
+  {
+    "commodity_name": "Honey",
+    "agmarknet_id": 194,
+    "agmarknet_name": "Honey",
+    "ml_rows": 1
+  },
+  {
+    "commodity_name": "Absinthe",
+    "agmarknet_id": 380,
+    "agmarknet_name": "Absinthe",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Adulsa",
+    "agmarknet_id": 571,
+    "agmarknet_name": "Adulsa",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Ajwain Husk",
+    "agmarknet_id": 454,
+    "agmarknet_name": "Ajwain Husk",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Ajwan",
+    "agmarknet_id": 115,
+    "agmarknet_name": "Ajwan",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Akarkara",
+    "agmarknet_id": 584,
+    "agmarknet_name": "Akarkara",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Alasande Gram",
+    "agmarknet_id": 234,
+    "agmarknet_name": "Alasande Gram",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Almond(Badam)",
+    "agmarknet_id": 275,
+    "agmarknet_name": "Almond(Badam)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Aloe Vera",
+    "agmarknet_id": 455,
+    "agmarknet_name": "Aloe Vera",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Aloe Vera Leaf",
+    "agmarknet_id": 591,
+    "agmarknet_name": "Aloe Vera Leaf",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Alsandikai",
+    "agmarknet_id": 138,
+    "agmarknet_name": "Alsandikai",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Amaltas",
+    "agmarknet_id": 573,
+    "agmarknet_name": "Amaltas",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Amaranthus",
+    "agmarknet_id": 72,
+    "agmarknet_name": "Amaranthus",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Amarbel",
+    "agmarknet_id": 597,
+    "agmarknet_name": "Amarbel",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Ambada Seed",
+    "agmarknet_id": 112,
+    "agmarknet_name": "Ambada Seed",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Ambat Chuka",
+    "agmarknet_id": 456,
+    "agmarknet_name": "Ambat Chuka",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Ambrette Seed/Muskmallow",
+    "agmarknet_id": 572,
+    "agmarknet_name": "Ambrette Seed/Muskmallow",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Amranthas Red",
+    "agmarknet_id": 348,
+    "agmarknet_name": "Amranthas Red",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Antawala",
+    "agmarknet_id": 169,
+    "agmarknet_name": "Antawala",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Anthorium",
+    "agmarknet_id": 326,
+    "agmarknet_name": "Anthorium",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Apricot(Jardalu/Khumani)",
+    "agmarknet_id": 276,
+    "agmarknet_name": "Apricot(Jardalu/Khumani)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Aretha",
+    "agmarknet_id": 576,
+    "agmarknet_name": "Aretha",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Arrowroot",
+    "agmarknet_id": 457,
+    "agmarknet_name": "Arrowroot",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Asalia",
+    "agmarknet_id": 373,
+    "agmarknet_name": "Asalia",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Asgand",
+    "agmarknet_id": 434,
+    "agmarknet_name": "Asgand",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Ashoka",
+    "agmarknet_id": 435,
+    "agmarknet_name": "Ashoka",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Ashwagandha",
+    "agmarknet_id": 372,
+    "agmarknet_name": "Ashwagandha",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Asparagus",
+    "agmarknet_id": 363,
+    "agmarknet_name": "Asparagus",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Astera",
+    "agmarknet_id": 190,
+    "agmarknet_name": "Astera",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Atis",
+    "agmarknet_id": 436,
+    "agmarknet_name": "Atis",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Avare Dal",
+    "agmarknet_id": 223,
+    "agmarknet_name": "Avare Dal",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Avocado",
+    "agmarknet_id": 458,
+    "agmarknet_name": "Avocado",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "BOP",
+    "agmarknet_id": 327,
+    "agmarknet_name": "BOP",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Baboolphali",
+    "agmarknet_id": 590,
+    "agmarknet_name": "Baboolphali",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Baby Corn",
+    "agmarknet_id": 459,
+    "agmarknet_name": "Baby Corn",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Bajji chilli",
+    "agmarknet_id": 420,
+    "agmarknet_name": "Bajji chilli",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Balekai",
+    "agmarknet_id": 228,
+    "agmarknet_name": "Balekai",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Bamboo",
+    "agmarknet_id": 164,
+    "agmarknet_name": "Bamboo",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Bamboo Shoot",
+    "agmarknet_id": 460,
+    "agmarknet_name": "Bamboo Shoot",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Banana Leaf",
+    "agmarknet_id": 414,
+    "agmarknet_name": "Banana Leaf",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Banana flower",
+    "agmarknet_id": 412,
+    "agmarknet_name": "Banana flower",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Banana stem",
+    "agmarknet_id": 413,
+    "agmarknet_name": "Banana stem",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Barnyard Millet",
+    "agmarknet_id": 461,
+    "agmarknet_name": "Barnyard Millet",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Basmati Rice",
+    "agmarknet_id": 569,
+    "agmarknet_name": "Basmati Rice",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Bay leaf(Tejpatta)",
+    "agmarknet_id": 271,
+    "agmarknet_name": "Bay leaf(Tejpatta)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Beaten Rice",
+    "agmarknet_id": 216,
+    "agmarknet_name": "Beaten Rice",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Begonia",
+    "agmarknet_id": 612,
+    "agmarknet_name": "Begonia",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Behada",
+    "agmarknet_id": 437,
+    "agmarknet_name": "Behada",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Bejhar",
+    "agmarknet_id": 577,
+    "agmarknet_name": "Bejhar",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Betal Leaves",
+    "agmarknet_id": 121,
+    "agmarknet_name": "Betal Leaves",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Betelnuts",
+    "agmarknet_id": 37,
+    "agmarknet_name": "Betelnuts",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Betelvine",
+    "agmarknet_id": 611,
+    "agmarknet_name": "Betelvine",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Bhringraj",
+    "agmarknet_id": 587,
+    "agmarknet_name": "Bhringraj",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Bhui Amlaya",
+    "agmarknet_id": 377,
+    "agmarknet_name": "Bhui Amlaya",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Bichchu Phal",
+    "agmarknet_id": 599,
+    "agmarknet_name": "Bichchu Phal",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Bilimbi",
+    "agmarknet_id": 462,
+    "agmarknet_name": "Bilimbi",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Binoula",
+    "agmarknet_id": 47,
+    "agmarknet_name": "Binoula",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Black Currant",
+    "agmarknet_id": 463,
+    "agmarknet_name": "Black Currant",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Black pepper",
+    "agmarknet_id": 34,
+    "agmarknet_name": "Black pepper",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Blueberry",
+    "agmarknet_id": 464,
+    "agmarknet_name": "Blueberry",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Borehannu",
+    "agmarknet_id": 159,
+    "agmarknet_name": "Borehannu",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Brahmi",
+    "agmarknet_id": 378,
+    "agmarknet_name": "Brahmi",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Bran",
+    "agmarknet_id": 242,
+    "agmarknet_name": "Bran",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Bread Fruit",
+    "agmarknet_id": 426,
+    "agmarknet_name": "Bread Fruit",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Brocoli",
+    "agmarknet_id": 416,
+    "agmarknet_name": "Brocoli",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Broomstick(Flower Broom)",
+    "agmarknet_id": 270,
+    "agmarknet_name": "Broomstick(Flower Broom)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Browntop Millet",
+    "agmarknet_id": 465,
+    "agmarknet_name": "Browntop Millet",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Bull",
+    "agmarknet_id": 173,
+    "agmarknet_name": "Bull",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Bunch Beans",
+    "agmarknet_id": 183,
+    "agmarknet_name": "Bunch Beans",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Butter",
+    "agmarknet_id": 226,
+    "agmarknet_name": "Butter",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Calendula",
+    "agmarknet_id": 409,
+    "agmarknet_name": "Calendula",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Calf",
+    "agmarknet_id": 174,
+    "agmarknet_name": "Calf",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Camel Hair",
+    "agmarknet_id": 302,
+    "agmarknet_name": "Camel Hair",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Cane",
+    "agmarknet_id": 165,
+    "agmarknet_name": "Cane",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Cardamom",
+    "agmarknet_id": 36,
+    "agmarknet_name": "Cardamom",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Carissa(Karvand)",
+    "agmarknet_id": 466,
+    "agmarknet_name": "Carissa(Karvand)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Carnation",
+    "agmarknet_id": 322,
+    "agmarknet_name": "Carnation",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Cashew Kernnel",
+    "agmarknet_id": 196,
+    "agmarknet_name": "Cashew Kernnel",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Cashewnuts",
+    "agmarknet_id": 33,
+    "agmarknet_name": "Cashewnuts",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Castor Oil",
+    "agmarknet_id": 224,
+    "agmarknet_name": "Castor Oil",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Catechu(Black Cutch/ Khair/Katha)",
+    "agmarknet_id": 552,
+    "agmarknet_name": "Catechu(Black Cutch/ Khair/Katha)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Chakhao(Black Rice)",
+    "agmarknet_id": 467,
+    "agmarknet_name": "Chakhao(Black Rice)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Chakotha",
+    "agmarknet_id": 158,
+    "agmarknet_name": "Chakotha",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Chandrashoor",
+    "agmarknet_id": 367,
+    "agmarknet_name": "Chandrashoor",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Chapparad Avare",
+    "agmarknet_id": 141,
+    "agmarknet_name": "Chapparad Avare",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Chena",
+    "agmarknet_id": 603,
+    "agmarknet_name": "Chena",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Chennangi Dal",
+    "agmarknet_id": 246,
+    "agmarknet_name": "Chennangi Dal",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Chennangi(Whole)",
+    "agmarknet_id": 198,
+    "agmarknet_name": "Chennangi(Whole)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Cherry",
+    "agmarknet_id": 278,
+    "agmarknet_name": "Cherry",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Chest Nut",
+    "agmarknet_id": 614,
+    "agmarknet_name": "Chest Nut",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Chhappan Kaddu",
+    "agmarknet_id": 468,
+    "agmarknet_name": "Chhappan Kaddu",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Chiaseeds",
+    "agmarknet_id": 583,
+    "agmarknet_name": "Chiaseeds",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Chicory(Chikori/Kasni)",
+    "agmarknet_id": 553,
+    "agmarknet_name": "Chicory(Chikori/Kasni)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Chironji",
+    "agmarknet_id": 438,
+    "agmarknet_name": "Chironji",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Chow Chow",
+    "agmarknet_id": 139,
+    "agmarknet_name": "Chow Chow",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Chrysanthemum",
+    "agmarknet_id": 331,
+    "agmarknet_name": "Chrysanthemum",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Chrysanthemum(Loose)",
+    "agmarknet_id": 189,
+    "agmarknet_name": "Chrysanthemum(Loose)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Cinamon(Dalchini)",
+    "agmarknet_id": 267,
+    "agmarknet_name": "Cinamon(Dalchini)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Clarkia",
+    "agmarknet_id": 407,
+    "agmarknet_name": "Clarkia",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Cloves",
+    "agmarknet_id": 89,
+    "agmarknet_name": "Cloves",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Cluster beans",
+    "agmarknet_id": 66,
+    "agmarknet_name": "Cluster beans",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Coca",
+    "agmarknet_id": 266,
+    "agmarknet_name": "Coca",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Coco Broom",
+    "agmarknet_id": 581,
+    "agmarknet_name": "Coco Broom",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Cocoa",
+    "agmarknet_id": 88,
+    "agmarknet_name": "Cocoa",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Coconut",
+    "agmarknet_id": 116,
+    "agmarknet_name": "Coconut",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Coconut Coir",
+    "agmarknet_id": 469,
+    "agmarknet_name": "Coconut Coir",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Coconut Oil",
+    "agmarknet_id": 220,
+    "agmarknet_name": "Coconut Oil",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Coconut Seed",
+    "agmarknet_id": 96,
+    "agmarknet_name": "Coconut Seed",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Coffee",
+    "agmarknet_id": 41,
+    "agmarknet_name": "Coffee",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Coleus",
+    "agmarknet_id": 470,
+    "agmarknet_name": "Coleus",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Copra",
+    "agmarknet_id": 111,
+    "agmarknet_name": "Copra",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Cossandra",
+    "agmarknet_id": 401,
+    "agmarknet_name": "Cossandra",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Cotton Seed",
+    "agmarknet_id": 84,
+    "agmarknet_name": "Cotton Seed",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Cow",
+    "agmarknet_id": 171,
+    "agmarknet_name": "Cow",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Crab",
+    "agmarknet_id": 471,
+    "agmarknet_name": "Crab",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Curry Leaf",
+    "agmarknet_id": 415,
+    "agmarknet_name": "Curry Leaf",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Custard Apple(Sharifa)",
+    "agmarknet_id": 300,
+    "agmarknet_name": "Custard Apple(Sharifa)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Daila(Chandni)",
+    "agmarknet_id": 329,
+    "agmarknet_name": "Daila(Chandni)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Dal Mix",
+    "agmarknet_id": 578,
+    "agmarknet_name": "Dal Mix",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Dalda",
+    "agmarknet_id": 227,
+    "agmarknet_name": "Dalda",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Dates",
+    "agmarknet_id": 472,
+    "agmarknet_name": "Dates",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Delha",
+    "agmarknet_id": 339,
+    "agmarknet_name": "Delha",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Dhaincha(Seed)",
+    "agmarknet_id": 554,
+    "agmarknet_name": "Dhaincha(Seed)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Double Beans",
+    "agmarknet_id": 421,
+    "agmarknet_name": "Double Beans",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Dragon fruit",
+    "agmarknet_id": 424,
+    "agmarknet_name": "Dragon fruit",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Drumstick",
+    "agmarknet_id": 140,
+    "agmarknet_name": "Drumstick",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Dry Fish",
+    "agmarknet_id": 473,
+    "agmarknet_name": "Dry Fish",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Dry Fodder",
+    "agmarknet_id": 293,
+    "agmarknet_name": "Dry Fodder",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Dry Grapes",
+    "agmarknet_id": 231,
+    "agmarknet_name": "Dry Grapes",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Duck",
+    "agmarknet_id": 317,
+    "agmarknet_name": "Duck",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Duster Beans",
+    "agmarknet_id": 135,
+    "agmarknet_name": "Duster Beans",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Egypian Clover(Barseem)",
+    "agmarknet_id": 308,
+    "agmarknet_name": "Egypian Clover(Barseem)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Engineered Wood/Processed Wood",
+    "agmarknet_id": 563,
+    "agmarknet_name": "Engineered Wood/Processed Wood",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Field Bean(Anumulu)",
+    "agmarknet_id": 474,
+    "agmarknet_name": "Field Bean(Anumulu)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Field Gram",
+    "agmarknet_id": 475,
+    "agmarknet_name": "Field Gram",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Fig (Dry)",
+    "agmarknet_id": 476,
+    "agmarknet_name": "Fig (Dry)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Fig(Anjura/Anjeer)",
+    "agmarknet_id": 180,
+    "agmarknet_name": "Fig(Anjura/Anjeer)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Flax seeds",
+    "agmarknet_id": 439,
+    "agmarknet_name": "Flax seeds",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Flower Broom",
+    "agmarknet_id": 312,
+    "agmarknet_name": "Flower Broom",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Flowers-Others",
+    "agmarknet_id": 566,
+    "agmarknet_name": "Flowers-Others",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Foxtail Millet(Navane)",
+    "agmarknet_id": 104,
+    "agmarknet_name": "Foxtail Millet(Navane)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Galgal(Lemon)",
+    "agmarknet_id": 298,
+    "agmarknet_name": "Galgal(Lemon)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Gamphrena",
+    "agmarknet_id": 400,
+    "agmarknet_name": "Gamphrena",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Gangri",
+    "agmarknet_id": 589,
+    "agmarknet_name": "Gangri",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Garcinia",
+    "agmarknet_id": 477,
+    "agmarknet_name": "Garcinia",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Gataran",
+    "agmarknet_id": 595,
+    "agmarknet_name": "Gataran",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Gerbera",
+    "agmarknet_id": 478,
+    "agmarknet_name": "Gerbera",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Gherkin",
+    "agmarknet_id": 479,
+    "agmarknet_name": "Gherkin",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Gholbhaji",
+    "agmarknet_id": 568,
+    "agmarknet_name": "Gholbhaji",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Ghost Pepper(King Chilli)",
+    "agmarknet_id": 480,
+    "agmarknet_name": "Ghost Pepper(King Chilli)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Giloy",
+    "agmarknet_id": 381,
+    "agmarknet_name": "Giloy",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Gingelly Oil",
+    "agmarknet_id": 229,
+    "agmarknet_name": "Gingelly Oil",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Ginger Seed",
+    "agmarknet_id": 481,
+    "agmarknet_name": "Ginger Seed",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Gladiolus Bulb",
+    "agmarknet_id": 311,
+    "agmarknet_name": "Gladiolus Bulb",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Gladiolus Cut Flower",
+    "agmarknet_id": 310,
+    "agmarknet_name": "Gladiolus Cut Flower",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Glardia",
+    "agmarknet_id": 391,
+    "agmarknet_name": "Glardia",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Goat Hair",
+    "agmarknet_id": 301,
+    "agmarknet_name": "Goat Hair",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Gokhru",
+    "agmarknet_id": 592,
+    "agmarknet_name": "Gokhru",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Gond",
+    "agmarknet_id": 440,
+    "agmarknet_name": "Gond",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Goose berry(Nellikkai)",
+    "agmarknet_id": 423,
+    "agmarknet_name": "Goose berry(Nellikkai)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Goosefoot",
+    "agmarknet_id": 482,
+    "agmarknet_name": "Goosefoot",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Green Avare(W)",
+    "agmarknet_id": 137,
+    "agmarknet_name": "Green Avare(W)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Green Fodder",
+    "agmarknet_id": 294,
+    "agmarknet_name": "Green Fodder",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Green Tea",
+    "agmarknet_id": 483,
+    "agmarknet_name": "Green Tea",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Grey Fruit",
+    "agmarknet_id": 484,
+    "agmarknet_name": "Grey Fruit",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Ground Nut Oil",
+    "agmarknet_id": 221,
+    "agmarknet_name": "Ground Nut Oil",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Groundnut pods(raw)",
+    "agmarknet_id": 263,
+    "agmarknet_name": "Groundnut pods(raw)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Groundnut(Split)",
+    "agmarknet_id": 265,
+    "agmarknet_name": "Groundnut(Split)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Guar Seed(Cluster Beans Seed)",
+    "agmarknet_id": 342,
+    "agmarknet_name": "Guar Seed(Cluster Beans Seed)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Gudmar",
+    "agmarknet_id": 382,
+    "agmarknet_name": "Gudmar",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Guggal",
+    "agmarknet_id": 383,
+    "agmarknet_name": "Guggal",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Gurellu",
+    "agmarknet_id": 232,
+    "agmarknet_name": "Gurellu",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Haralekai",
+    "agmarknet_id": 208,
+    "agmarknet_name": "Haralekai",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Harrah",
+    "agmarknet_id": 441,
+    "agmarknet_name": "Harrah",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Harsingar Leaf",
+    "agmarknet_id": 604,
+    "agmarknet_name": "Harsingar Leaf",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "He Buffalo",
+    "agmarknet_id": 175,
+    "agmarknet_name": "He Buffalo",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Heena",
+    "agmarknet_id": 570,
+    "agmarknet_name": "Heena",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Heliconia species",
+    "agmarknet_id": 403,
+    "agmarknet_name": "Heliconia species",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Hen",
+    "agmarknet_id": 316,
+    "agmarknet_name": "Hen",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Hilsa",
+    "agmarknet_id": 485,
+    "agmarknet_name": "Hilsa",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Hingot",
+    "agmarknet_id": 585,
+    "agmarknet_name": "Hingot",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Hippe Seed",
+    "agmarknet_id": 108,
+    "agmarknet_name": "Hippe Seed",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Hog Plum",
+    "agmarknet_id": 486,
+    "agmarknet_name": "Hog Plum",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Honge seed",
+    "agmarknet_id": 107,
+    "agmarknet_name": "Honge seed",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Hybrid Cumbu",
+    "agmarknet_id": 102,
+    "agmarknet_name": "Hybrid Cumbu",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Imarti Wood(Good Quality)",
+    "agmarknet_id": 555,
+    "agmarknet_name": "Imarti Wood(Good Quality)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Indian Colza(Sarson)",
+    "agmarknet_id": 292,
+    "agmarknet_name": "Indian Colza(Sarson)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Indian Sherbet Berry(Phalsa)",
+    "agmarknet_id": 487,
+    "agmarknet_name": "Indian Sherbet Berry(Phalsa)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Indrayan Fruit",
+    "agmarknet_id": 602,
+    "agmarknet_name": "Indrayan Fruit",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Irish",
+    "agmarknet_id": 394,
+    "agmarknet_name": "Irish",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Isabgul(Psyllium)",
+    "agmarknet_id": 212,
+    "agmarknet_name": "Isabgul(Psyllium)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Isbgol",
+    "agmarknet_id": 488,
+    "agmarknet_name": "Isbgol",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Jackfruit Seed",
+    "agmarknet_id": 489,
+    "agmarknet_name": "Jackfruit Seed",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Jackfruit(Green/Raw/Unripe)",
+    "agmarknet_id": 556,
+    "agmarknet_name": "Jackfruit(Green/Raw/Unripe)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Jaee",
+    "agmarknet_id": 442,
+    "agmarknet_name": "Jaee",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Jaffri",
+    "agmarknet_id": 335,
+    "agmarknet_name": "Jaffri",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Jamamkhan",
+    "agmarknet_id": 147,
+    "agmarknet_name": "Jamamkhan",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Jamun",
+    "agmarknet_id": 606,
+    "agmarknet_name": "Jamun",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Jamun(Narale Hannu)",
+    "agmarknet_id": 155,
+    "agmarknet_name": "Jamun(Narale Hannu)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Jarbara",
+    "agmarknet_id": 323,
+    "agmarknet_name": "Jarbara",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Jasmine",
+    "agmarknet_id": 187,
+    "agmarknet_name": "Jasmine",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Jute Seed",
+    "agmarknet_id": 170,
+    "agmarknet_name": "Jute Seed",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Kacholam",
+    "agmarknet_id": 268,
+    "agmarknet_name": "Kacholam",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Kagda",
+    "agmarknet_id": 490,
+    "agmarknet_name": "Kagda",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Kakada",
+    "agmarknet_id": 188,
+    "agmarknet_name": "Kakada",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Kalihari",
+    "agmarknet_id": 385,
+    "agmarknet_name": "Kalihari",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Kalmegh",
+    "agmarknet_id": 386,
+    "agmarknet_name": "Kalmegh",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Kankambra",
+    "agmarknet_id": 191,
+    "agmarknet_name": "Kankambra",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Kantakari",
+    "agmarknet_id": 586,
+    "agmarknet_name": "Kantakari",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Karamani",
+    "agmarknet_id": 99,
+    "agmarknet_name": "Karamani",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Kaunch",
+    "agmarknet_id": 575,
+    "agmarknet_name": "Kaunch",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Kevda",
+    "agmarknet_id": 410,
+    "agmarknet_name": "Kevda",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Khandsari(Desi Khand)",
+    "agmarknet_id": 567,
+    "agmarknet_name": "Khandsari(Desi Khand)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Kharif Mash",
+    "agmarknet_id": 50,
+    "agmarknet_name": "Kharif Mash",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Khirni",
+    "agmarknet_id": 443,
+    "agmarknet_name": "Khirni",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Kidney Beans(Rajma)",
+    "agmarknet_id": 491,
+    "agmarknet_name": "Kidney Beans(Rajma)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Kiwi Fruit",
+    "agmarknet_id": 492,
+    "agmarknet_name": "Kiwi Fruit",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Knool Khol",
+    "agmarknet_id": 149,
+    "agmarknet_name": "Knool Khol",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Kooth",
+    "agmarknet_id": 388,
+    "agmarknet_name": "Kooth",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Kuchur",
+    "agmarknet_id": 200,
+    "agmarknet_name": "Kuchur",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Kuchur - Kusum Seed",
+    "agmarknet_id": 493,
+    "agmarknet_name": "Kuchur - Kusum Seed",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Kutki",
+    "agmarknet_id": 344,
+    "agmarknet_name": "Kutki",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Ladies Finger",
+    "agmarknet_id": 127,
+    "agmarknet_name": "Ladies Finger",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Laha",
+    "agmarknet_id": 444,
+    "agmarknet_name": "Laha",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Large Cardamom",
+    "agmarknet_id": 494,
+    "agmarknet_name": "Large Cardamom",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Lata Kasturi",
+    "agmarknet_id": 600,
+    "agmarknet_name": "Lata Kasturi",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Leek",
+    "agmarknet_id": 495,
+    "agmarknet_name": "Leek",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Lemongrass",
+    "agmarknet_id": 496,
+    "agmarknet_name": "Lemongrass",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Lesser Yam",
+    "agmarknet_id": 497,
+    "agmarknet_name": "Lesser Yam",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Letuce",
+    "agmarknet_id": 607,
+    "agmarknet_name": "Letuce",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Lilly",
+    "agmarknet_id": 325,
+    "agmarknet_name": "Lilly",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Limonia(status)",
+    "agmarknet_id": 399,
+    "agmarknet_name": "Limonia(status)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Lint",
+    "agmarknet_id": 233,
+    "agmarknet_name": "Lint",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Little Millet ",
+    "agmarknet_id": 498,
+    "agmarknet_name": "Little Millet ",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Lotus",
+    "agmarknet_id": 332,
+    "agmarknet_name": "Lotus",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Lotus Sticks",
+    "agmarknet_id": 287,
+    "agmarknet_name": "Lotus Sticks",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Lupine",
+    "agmarknet_id": 408,
+    "agmarknet_name": "Lupine",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "MENETC*3",
+    "agmarknet_id": 550,
+    "agmarknet_name": "MENETC*3",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Ma.Inji",
+    "agmarknet_id": 433,
+    "agmarknet_name": "Ma.Inji",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Mace",
+    "agmarknet_id": 91,
+    "agmarknet_name": "Mace",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Mahedi",
+    "agmarknet_id": 340,
+    "agmarknet_name": "Mahedi",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Makhana(Foxnut)",
+    "agmarknet_id": 557,
+    "agmarknet_name": "Makhana(Foxnut)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Mangosteen",
+    "agmarknet_id": 499,
+    "agmarknet_name": "Mangosteen",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Maragensu",
+    "agmarknet_id": 184,
+    "agmarknet_name": "Maragensu",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Marasebu",
+    "agmarknet_id": 152,
+    "agmarknet_name": "Marasebu",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Marget",
+    "agmarknet_id": 336,
+    "agmarknet_name": "Marget",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Marigold(Calcutta)",
+    "agmarknet_id": 193,
+    "agmarknet_name": "Marigold(Calcutta)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Marigold(loose)",
+    "agmarknet_id": 334,
+    "agmarknet_name": "Marigold(loose)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Marikozhunthu",
+    "agmarknet_id": 431,
+    "agmarknet_name": "Marikozhunthu",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Mash",
+    "agmarknet_id": 49,
+    "agmarknet_name": "Mash",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Mataki",
+    "agmarknet_id": 79,
+    "agmarknet_name": "Mataki",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Meal Maker (Soya Chunks)",
+    "agmarknet_id": 500,
+    "agmarknet_name": "Meal Maker (Soya Chunks)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Mentha Oil",
+    "agmarknet_id": 501,
+    "agmarknet_name": "Mentha Oil",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Mentha(Mint)",
+    "agmarknet_id": 558,
+    "agmarknet_name": "Mentha(Mint)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Millets",
+    "agmarknet_id": 195,
+    "agmarknet_name": "Millets",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Mint(Pudina)",
+    "agmarknet_id": 307,
+    "agmarknet_name": "Mint(Pudina)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Moath Dal",
+    "agmarknet_id": 452,
+    "agmarknet_name": "Moath Dal",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Muesli",
+    "agmarknet_id": 375,
+    "agmarknet_name": "Muesli",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Mulberry",
+    "agmarknet_id": 502,
+    "agmarknet_name": "Mulberry",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Muleti",
+    "agmarknet_id": 357,
+    "agmarknet_name": "Muleti",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Mushroom",
+    "agmarknet_id": 288,
+    "agmarknet_name": "Mushroom",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Muskmelon Seeds",
+    "agmarknet_id": 445,
+    "agmarknet_name": "Muskmelon Seeds",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Myrobolan(Harad)",
+    "agmarknet_id": 120,
+    "agmarknet_name": "Myrobolan(Harad)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Nagarmotha",
+    "agmarknet_id": 593,
+    "agmarknet_name": "Nagarmotha",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Nargasi",
+    "agmarknet_id": 202,
+    "agmarknet_name": "Nargasi",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Nearle Hannu",
+    "agmarknet_id": 181,
+    "agmarknet_name": "Nearle Hannu",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Neem Fruits",
+    "agmarknet_id": 503,
+    "agmarknet_name": "Neem Fruits",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Neem Seed",
+    "agmarknet_id": 109,
+    "agmarknet_name": "Neem Seed",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Nelli Kai",
+    "agmarknet_id": 182,
+    "agmarknet_name": "Nelli Kai",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Nerium",
+    "agmarknet_id": 429,
+    "agmarknet_name": "Nerium",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Niger Seed(Ramtil)",
+    "agmarknet_id": 83,
+    "agmarknet_name": "Niger Seed(Ramtil)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Nilgiri",
+    "agmarknet_id": 601,
+    "agmarknet_name": "Nilgiri",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Nirguni",
+    "agmarknet_id": 594,
+    "agmarknet_name": "Nirguni",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Nutmeg",
+    "agmarknet_id": 90,
+    "agmarknet_name": "Nutmeg",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Orchid",
+    "agmarknet_id": 328,
+    "agmarknet_name": "Orchid",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Other Pulses",
+    "agmarknet_id": 82,
+    "agmarknet_name": "Other Pulses",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Other green and fresh vegetables",
+    "agmarknet_id": 349,
+    "agmarknet_name": "Other green and fresh vegetables",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Ox",
+    "agmarknet_id": 172,
+    "agmarknet_name": "Ox",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Paddy(Fine/Superfine/Grade A)",
+    "agmarknet_id": 620,
+    "agmarknet_name": "Paddy(Fine/Superfine/Grade A)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Paddy(Non-Basmati Aromatic/GI Tagged)",
+    "agmarknet_id": 621,
+    "agmarknet_name": "Paddy(Non-Basmati Aromatic/GI Tagged)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Palash flowers",
+    "agmarknet_id": 370,
+    "agmarknet_name": "Palash flowers",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Passion Fruit",
+    "agmarknet_id": 504,
+    "agmarknet_name": "Passion Fruit",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Patti Calcutta",
+    "agmarknet_id": 333,
+    "agmarknet_name": "Patti Calcutta",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Pepper garbled",
+    "agmarknet_id": 93,
+    "agmarknet_name": "Pepper garbled",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Pepper ungarbled",
+    "agmarknet_id": 94,
+    "agmarknet_name": "Pepper ungarbled",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Perandai",
+    "agmarknet_id": 418,
+    "agmarknet_name": "Perandai",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Persimon(Japani Fal)",
+    "agmarknet_id": 277,
+    "agmarknet_name": "Persimon(Japani Fal)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Phuee(Leafy Veg)",
+    "agmarknet_id": 505,
+    "agmarknet_name": "Phuee(Leafy Veg)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Pigs",
+    "agmarknet_id": 179,
+    "agmarknet_name": "Pigs",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Pincushion Flower",
+    "agmarknet_id": 506,
+    "agmarknet_name": "Pincushion Flower",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Pine Nut(Chilgoza /Niyoza)",
+    "agmarknet_id": 507,
+    "agmarknet_name": "Pine Nut(Chilgoza /Niyoza)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Pista(Pistachio)",
+    "agmarknet_id": 508,
+    "agmarknet_name": "Pista(Pistachio)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Pokcha Leafy Veg",
+    "agmarknet_id": 509,
+    "agmarknet_name": "Pokcha Leafy Veg",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Polherb",
+    "agmarknet_id": 197,
+    "agmarknet_name": "Polherb",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Pomelo",
+    "agmarknet_id": 615,
+    "agmarknet_name": "Pomelo",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Poppy capsules",
+    "agmarknet_id": 354,
+    "agmarknet_name": "Poppy capsules",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Popular Wood",
+    "agmarknet_id": 559,
+    "agmarknet_name": "Popular Wood",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Prawn",
+    "agmarknet_id": 510,
+    "agmarknet_name": "Prawn",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Processed Products(Non-Notified)",
+    "agmarknet_id": 580,
+    "agmarknet_name": "Processed Products(Non-Notified)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Proso Millet",
+    "agmarknet_id": 511,
+    "agmarknet_name": "Proso Millet",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Pundi",
+    "agmarknet_id": 210,
+    "agmarknet_name": "Pundi",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Pundi Seed",
+    "agmarknet_id": 110,
+    "agmarknet_name": "Pundi Seed",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Pupadia",
+    "agmarknet_id": 376,
+    "agmarknet_name": "Pupadia",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Purslane",
+    "agmarknet_id": 512,
+    "agmarknet_name": "Purslane",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Quince(Nakh)",
+    "agmarknet_id": 513,
+    "agmarknet_name": "Quince(Nakh)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Quinoa",
+    "agmarknet_id": 582,
+    "agmarknet_name": "Quinoa",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Rab/Liquid Jaggery/Molasses",
+    "agmarknet_id": 551,
+    "agmarknet_name": "Rab/Liquid Jaggery/Molasses",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Raibel",
+    "agmarknet_id": 338,
+    "agmarknet_name": "Raibel",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Rajgir",
+    "agmarknet_id": 205,
+    "agmarknet_name": "Rajgir",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Rala",
+    "agmarknet_id": 446,
+    "agmarknet_name": "Rala",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Ram",
+    "agmarknet_id": 235,
+    "agmarknet_name": "Ram",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Rambans(Agave /Century plant)",
+    "agmarknet_id": 560,
+    "agmarknet_name": "Rambans(Agave /Century plant)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Rambutan",
+    "agmarknet_id": 514,
+    "agmarknet_name": "Rambutan",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Ramphal",
+    "agmarknet_id": 447,
+    "agmarknet_name": "Ramphal",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Rat Tail Radish(Mogari)",
+    "agmarknet_id": 258,
+    "agmarknet_name": "Rat Tail Radish(Mogari)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Ratanjot",
+    "agmarknet_id": 389,
+    "agmarknet_name": "Ratanjot",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Raw Biomass(Agro Residue)",
+    "agmarknet_id": 515,
+    "agmarknet_name": "Raw Biomass(Agro Residue)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Raya",
+    "agmarknet_id": 54,
+    "agmarknet_name": "Raya",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Rayee",
+    "agmarknet_id": 448,
+    "agmarknet_name": "Rayee",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Red Cabbage",
+    "agmarknet_id": 422,
+    "agmarknet_name": "Red Cabbage",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Red Gourd",
+    "agmarknet_id": 516,
+    "agmarknet_name": "Red Gourd",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Resinwood",
+    "agmarknet_id": 272,
+    "agmarknet_name": "Resinwood",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Ribbed Celery",
+    "agmarknet_id": 517,
+    "agmarknet_name": "Ribbed Celery",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Riccbcan",
+    "agmarknet_id": 51,
+    "agmarknet_name": "Riccbcan",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Rice Bean",
+    "agmarknet_id": 518,
+    "agmarknet_name": "Rice Bean",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Rice(Fine/Superfine/Grade A)",
+    "agmarknet_id": 622,
+    "agmarknet_name": "Rice(Fine/Superfine/Grade A)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Rice(Non-Basmati Aromatic/GI Tagged)",
+    "agmarknet_id": 623,
+    "agmarknet_name": "Rice(Non-Basmati Aromatic/GI Tagged)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Ridge Gourd(Permal/Hybrid Gourd)",
+    "agmarknet_id": 519,
+    "agmarknet_name": "Ridge Gourd(Permal/Hybrid Gourd)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Rose(Local)",
+    "agmarknet_id": 321,
+    "agmarknet_name": "Rose(Local)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Rose(Loose))",
+    "agmarknet_id": 186,
+    "agmarknet_name": "Rose(Loose))",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Rose(Tata)",
+    "agmarknet_id": 320,
+    "agmarknet_name": "Rose(Tata)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Round Chilli",
+    "agmarknet_id": 520,
+    "agmarknet_name": "Round Chilli",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Rubber",
+    "agmarknet_id": 95,
+    "agmarknet_name": "Rubber",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Sabu Dan",
+    "agmarknet_id": 243,
+    "agmarknet_name": "Sabu Dan",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Saffron",
+    "agmarknet_id": 286,
+    "agmarknet_name": "Saffron",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Sahjan Leaf",
+    "agmarknet_id": 598,
+    "agmarknet_name": "Sahjan Leaf",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Sajje",
+    "agmarknet_id": 225,
+    "agmarknet_name": "Sajje",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Sal Seeds",
+    "agmarknet_id": 521,
+    "agmarknet_name": "Sal Seeds",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Salad",
+    "agmarknet_id": 579,
+    "agmarknet_name": "Salad",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Salix-Pursi(Willow)",
+    "agmarknet_id": 522,
+    "agmarknet_name": "Salix-Pursi(Willow)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Sanai Seed",
+    "agmarknet_id": 619,
+    "agmarknet_name": "Sanai Seed",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Sandalwood",
+    "agmarknet_id": 379,
+    "agmarknet_name": "Sandalwood",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Sarasum",
+    "agmarknet_id": 204,
+    "agmarknet_name": "Sarasum",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Sarphoka",
+    "agmarknet_id": 596,
+    "agmarknet_name": "Sarphoka",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Seegu",
+    "agmarknet_id": 209,
+    "agmarknet_name": "Seegu",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Seemebadnekai",
+    "agmarknet_id": 148,
+    "agmarknet_name": "Seemebadnekai",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Sehuwan (Seed)",
+    "agmarknet_id": 561,
+    "agmarknet_name": "Sehuwan (Seed)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Sem",
+    "agmarknet_id": 523,
+    "agmarknet_name": "Sem",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Shankhpushpi",
+    "agmarknet_id": 574,
+    "agmarknet_name": "Shankhpushpi",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "She Buffalo",
+    "agmarknet_id": 176,
+    "agmarknet_name": "She Buffalo",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "She Goat",
+    "agmarknet_id": 236,
+    "agmarknet_name": "She Goat",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Sheep",
+    "agmarknet_id": 177,
+    "agmarknet_name": "Sheep",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Shrimp",
+    "agmarknet_id": 524,
+    "agmarknet_name": "Shrimp",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Siddota",
+    "agmarknet_id": 154,
+    "agmarknet_name": "Siddota",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Silk Cocoon",
+    "agmarknet_id": 525,
+    "agmarknet_name": "Silk Cocoon",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Siru Kizhagu",
+    "agmarknet_id": 419,
+    "agmarknet_name": "Siru Kizhagu",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Skin And Hide",
+    "agmarknet_id": 185,
+    "agmarknet_name": "Skin And Hide",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Snakeguard",
+    "agmarknet_id": 128,
+    "agmarknet_name": "Snakeguard",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Snow Mountain Garlic",
+    "agmarknet_id": 526,
+    "agmarknet_name": "Snow Mountain Garlic",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Soapnut(Antawala/Retha)",
+    "agmarknet_id": 167,
+    "agmarknet_name": "Soapnut(Antawala/Retha)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Soha",
+    "agmarknet_id": 449,
+    "agmarknet_name": "Soha",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Sohphi",
+    "agmarknet_id": 609,
+    "agmarknet_name": "Sohphi",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Sohsang",
+    "agmarknet_id": 608,
+    "agmarknet_name": "Sohsang",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Soji",
+    "agmarknet_id": 239,
+    "agmarknet_name": "Soji",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Sompu",
+    "agmarknet_id": 203,
+    "agmarknet_name": "Sompu",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Soursop",
+    "agmarknet_id": 527,
+    "agmarknet_name": "Soursop",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Spiny Gourd / Kartali(Kantola)\n",
+    "agmarknet_id": 256,
+    "agmarknet_name": "Spiny Gourd / Kartali(Kantola)\n",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Squash(Chappal Kadoo)",
+    "agmarknet_id": 282,
+    "agmarknet_name": "Squash(Chappal Kadoo)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Star Fruit(Kamraikh)",
+    "agmarknet_id": 528,
+    "agmarknet_name": "Star Fruit(Kamraikh)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Strawberry",
+    "agmarknet_id": 529,
+    "agmarknet_name": "Strawberry",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Sugar Snap Peas",
+    "agmarknet_id": 530,
+    "agmarknet_name": "Sugar Snap Peas",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Sugarcane",
+    "agmarknet_id": 122,
+    "agmarknet_name": "Sugarcane",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Sundaikai",
+    "agmarknet_id": 417,
+    "agmarknet_name": "Sundaikai",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Suram",
+    "agmarknet_id": 199,
+    "agmarknet_name": "Suram",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Suva(Dill Seed)",
+    "agmarknet_id": 211,
+    "agmarknet_name": "Suva(Dill Seed)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Suvarna Gadde",
+    "agmarknet_id": 150,
+    "agmarknet_name": "Suvarna Gadde",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Swan Phali(Flat Bean)",
+    "agmarknet_id": 531,
+    "agmarknet_name": "Swan Phali(Flat Bean)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Swan Plant (Green Herb)",
+    "agmarknet_id": 532,
+    "agmarknet_name": "Swan Plant (Green Herb)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Swanflower",
+    "agmarknet_id": 533,
+    "agmarknet_name": "Swanflower",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Sweet Corn ",
+    "agmarknet_id": 534,
+    "agmarknet_name": "Sweet Corn ",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Sweet Pumpkin",
+    "agmarknet_id": 145,
+    "agmarknet_name": "Sweet Pumpkin",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Sweet Saag",
+    "agmarknet_id": 535,
+    "agmarknet_name": "Sweet Saag",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Sweet Sultan",
+    "agmarknet_id": 395,
+    "agmarknet_name": "Sweet Sultan",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "T.V. Cumbu",
+    "agmarknet_id": 103,
+    "agmarknet_name": "T.V. Cumbu",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Tamarind",
+    "agmarknet_id": 613,
+    "agmarknet_name": "Tamarind",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Tamarind Fruit",
+    "agmarknet_id": 215,
+    "agmarknet_name": "Tamarind Fruit",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Tamarind Seed",
+    "agmarknet_id": 168,
+    "agmarknet_name": "Tamarind Seed",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Taramira",
+    "agmarknet_id": 63,
+    "agmarknet_name": "Taramira",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Taro (Arvi) Leaves",
+    "agmarknet_id": 537,
+    "agmarknet_name": "Taro (Arvi) Leaves",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Taro (Arvi) Stem",
+    "agmarknet_id": 538,
+    "agmarknet_name": "Taro (Arvi) Stem",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Tea",
+    "agmarknet_id": 40,
+    "agmarknet_name": "Tea",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Tender Coconut",
+    "agmarknet_id": 161,
+    "agmarknet_name": "Tender Coconut",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Tendu Leaves/Kendu leaves/Bidi Leaves",
+    "agmarknet_id": 562,
+    "agmarknet_name": "Tendu Leaves/Kendu leaves/Bidi Leaves",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Tesu Flower",
+    "agmarknet_id": 588,
+    "agmarknet_name": "Tesu Flower",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Tevada",
+    "agmarknet_id": 539,
+    "agmarknet_name": "Tevada",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Thinai(Italian Millet)",
+    "agmarknet_id": 100,
+    "agmarknet_name": "Thinai(Italian Millet)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Thogrikai",
+    "agmarknet_id": 142,
+    "agmarknet_name": "Thogrikai",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Thondekai",
+    "agmarknet_id": 134,
+    "agmarknet_name": "Thondekai",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Torchwood",
+    "agmarknet_id": 273,
+    "agmarknet_name": "Torchwood",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Toria",
+    "agmarknet_id": 55,
+    "agmarknet_name": "Toria",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Tube Flower",
+    "agmarknet_id": 192,
+    "agmarknet_name": "Tube Flower",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Tube Rose(Double)",
+    "agmarknet_id": 330,
+    "agmarknet_name": "Tube Rose(Double)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Tube Rose(Loose)",
+    "agmarknet_id": 337,
+    "agmarknet_name": "Tube Rose(Loose)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Tube Rose(Single)",
+    "agmarknet_id": 324,
+    "agmarknet_name": "Tube Rose(Single)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Tulasi",
+    "agmarknet_id": 432,
+    "agmarknet_name": "Tulasi",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Tulip",
+    "agmarknet_id": 392,
+    "agmarknet_name": "Tulip",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Turmeric Powder",
+    "agmarknet_id": 610,
+    "agmarknet_name": "Turmeric Powder",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Vatsanabha",
+    "agmarknet_id": 366,
+    "agmarknet_name": "Vatsanabha",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Walnut",
+    "agmarknet_id": 291,
+    "agmarknet_name": "Walnut",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Water Apple",
+    "agmarknet_id": 425,
+    "agmarknet_name": "Water Apple",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Water Plant(Kaseru)",
+    "agmarknet_id": 540,
+    "agmarknet_name": "Water Plant(Kaseru)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Water chestnut",
+    "agmarknet_id": 450,
+    "agmarknet_name": "Water chestnut",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Wax",
+    "agmarknet_id": 451,
+    "agmarknet_name": "Wax",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "White Muesli",
+    "agmarknet_id": 358,
+    "agmarknet_name": "White Muesli",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Wild Bean / Pod",
+    "agmarknet_id": 541,
+    "agmarknet_name": "Wild Bean / Pod",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Wild Cucumber",
+    "agmarknet_id": 542,
+    "agmarknet_name": "Wild Cucumber",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Wild Garlic / Shoots",
+    "agmarknet_id": 543,
+    "agmarknet_name": "Wild Garlic / Shoots",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Wild Melon",
+    "agmarknet_id": 544,
+    "agmarknet_name": "Wild Melon",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Wild Spinach",
+    "agmarknet_id": 545,
+    "agmarknet_name": "Wild Spinach",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Wild lemon",
+    "agmarknet_id": 427,
+    "agmarknet_name": "Wild lemon",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Wood Apple",
+    "agmarknet_id": 428,
+    "agmarknet_name": "Wood Apple",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Wood Veneer",
+    "agmarknet_id": 565,
+    "agmarknet_name": "Wood Veneer",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Wooden Stick / Wooden Pole",
+    "agmarknet_id": 564,
+    "agmarknet_name": "Wooden Stick / Wooden Pole",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Wool",
+    "agmarknet_id": 296,
+    "agmarknet_name": "Wool",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Yam",
+    "agmarknet_id": 201,
+    "agmarknet_name": "Yam",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "Yam Bean / Mexican Turnip(Bankla)",
+    "agmarknet_id": 546,
+    "agmarknet_name": "Yam Bean / Mexican Turnip(Bankla)",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "balsam",
+    "agmarknet_id": 411,
+    "agmarknet_name": "balsam",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "basil",
+    "agmarknet_id": 364,
+    "agmarknet_name": "basil",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "buttery",
+    "agmarknet_id": 345,
+    "agmarknet_name": "buttery",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "cineraria",
+    "agmarknet_id": 396,
+    "agmarknet_name": "cineraria",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "dhawai flowers",
+    "agmarknet_id": 371,
+    "agmarknet_name": "dhawai flowers",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "dianthus",
+    "agmarknet_id": 405,
+    "agmarknet_name": "dianthus",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "golden rod",
+    "agmarknet_id": 404,
+    "agmarknet_name": "golden rod",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "gypsophila",
+    "agmarknet_id": 398,
+    "agmarknet_name": "gypsophila",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "hydrangea",
+    "agmarknet_id": 402,
+    "agmarknet_name": "hydrangea",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "kakatan",
+    "agmarknet_id": 430,
+    "agmarknet_name": "kakatan",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "karanja seeds",
+    "agmarknet_id": 368,
+    "agmarknet_name": "karanja seeds",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "kokum",
+    "agmarknet_id": 387,
+    "agmarknet_name": "kokum",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "kutki",
+    "agmarknet_id": 355,
+    "agmarknet_name": "kutki",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "liquor turmeric",
+    "agmarknet_id": 361,
+    "agmarknet_name": "liquor turmeric",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "macoy",
+    "agmarknet_id": 356,
+    "agmarknet_name": "macoy",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "mango powder",
+    "agmarknet_id": 351,
+    "agmarknet_name": "mango powder",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "nigella",
+    "agmarknet_id": 353,
+    "agmarknet_name": "nigella",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "nigella seeds",
+    "agmarknet_id": 374,
+    "agmarknet_name": "nigella seeds",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "pippali",
+    "agmarknet_id": 360,
+    "agmarknet_name": "pippali",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "salvia",
+    "agmarknet_id": 397,
+    "agmarknet_name": "salvia",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "sanay",
+    "agmarknet_id": 362,
+    "agmarknet_name": "sanay",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "sevanti",
+    "agmarknet_id": 393,
+    "agmarknet_name": "sevanti",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "spikenard",
+    "agmarknet_id": 384,
+    "agmarknet_name": "spikenard",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "stevia",
+    "agmarknet_id": 369,
+    "agmarknet_name": "stevia",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "stone pulverizer",
+    "agmarknet_id": 359,
+    "agmarknet_name": "stone pulverizer",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "sweet william",
+    "agmarknet_id": 406,
+    "agmarknet_name": "sweet william",
+    "ml_rows": 0
+  },
+  {
+    "commodity_name": "vadang",
+    "agmarknet_id": 365,
+    "agmarknet_name": "vadang",
+    "ml_rows": 0
+  }
+]

@@ -183,6 +183,17 @@ def sync_agmarknet_arrivals(dry_run: bool = False, max_crops: int | None = None)
     now = datetime.now()
     prev_month_dt = now.replace(day=1) - timedelta(days=1)
     target_ym = [(prev_month_dt.year, prev_month_dt.month), (now.year, now.month)]
+    today_tag = now.strftime("%Y-%m-%d")
+
+    cache_dir = ROOT_DIR / ".cache"
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    ckpt_path = cache_dir / f"agmarknet_delta_{today_tag}.json"
+    ckpt_data: dict[str, list] = {}
+    if ckpt_path.exists():
+        try:
+            ckpt_data = json.loads(ckpt_path.read_text(encoding="utf-8"))
+        except Exception:
+            ckpt_data = {}
 
     delta_recs = []
     for item in up_crops:
@@ -191,18 +202,29 @@ def sync_agmarknet_arrivals(dry_run: bool = False, max_crops: int | None = None)
         cid = item["agmarknet_id"]
 
         for yr, mo in target_ym:
-            # Monthly
+            ckpt_key = f"{cid}:{yr}-{mo:02d}"
+            if ckpt_key in ckpt_data:
+                delta_recs.extend(ckpt_data[ckpt_key])
+                continue
+
+            recs_for_key = []
+            # Monthly (state=34, >=1.65s throttle enforced inside fetch_json_with_retry)
             m_url = (
                 f"https://api.agmarknet.gov.in/v1/price-trend/wholesale-arrivals-monthly"
                 f"?report_mode=MarketwiseAll&commodity={cid}&year={yr}&month={mo}&state=34&district=0&export=false"
             )
             m_data = fetch_json_with_retry(m_url)
             if isinstance(m_data, dict) and "rows" in m_data:
-                delta_recs.extend(parse_arrivals_table(m_data, cname, f"{yr}-{mo:02d}-01"))
+                recs_for_key.extend(parse_arrivals_table(m_data, cname, f"{yr}-{mo:02d}-01"))
 
             # Weekly (paired wk2 + wk4 -> covers weeks 1..4)
             w_recs, _ = fetch_weekly_month(cname, sc, cid, yr, mo)
-            delta_recs.extend(w_recs)
+            recs_for_key.extend(w_recs)
+
+            delta_recs.extend(recs_for_key)
+            if not dry_run:
+                ckpt_data[ckpt_key] = recs_for_key
+                ckpt_path.write_text(json.dumps(ckpt_data), encoding="utf-8")
 
     total_rows = 0
     if delta_recs and not dry_run:

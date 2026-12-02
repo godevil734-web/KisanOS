@@ -130,11 +130,12 @@ def load_crosswalk_lookup() -> dict[str, dict]:
 
 def build_msp_table() -> pd.DataFrame:
     msp = pd.read_csv(UPAG_DIR / "msp.csv.gz")
+    msp = msp[(msp["Metric"] == "MSP") & (msp["UOM"] == "Rs/Qtl")].copy()
     msp = msp.dropna(subset=["Crop", "Year", "Value"]).copy()
     msp["crop_year_code"] = msp["Year"].astype(str).str.slice(0, 4).astype("int32")
     msp["upag_msp_crop"] = msp["Crop"].astype(str).str.strip()
     msp["official_msp"] = pd.to_numeric(msp["Value"], errors="coerce").astype("float32")
-    # Deduplicate across overlapping seasons per crop-year cleanly
+    # Deduplicate cleanly per crop-year
     msp = (
         msp.groupby(["upag_msp_crop", "crop_year_code"], as_index=False)["official_msp"]
         .mean()
@@ -460,10 +461,46 @@ def verify_priority_crosswalks(crosswalk_map: dict[str, dict], cal_df: pd.DataFr
     return rows
 
 
+REQUIRED_LOCAL_UPAG_ASSETS = [
+    UPAG_DIR / "msp.csv.gz",
+    UPAG_DIR / "apy_district.csv.gz",
+    UPAG_DIR / "apy_state.csv.gz",
+    UPAG_DIR / "fci_procurement.csv.gz",
+    UPAG_DIR / "crop_calendar.csv.gz",
+    CROSSWALK_DIR / "commodity_crosswalk.csv",
+    CROSSWALK_DIR / "state_crosswalk.csv",
+]
+
+
+def validate_local_upag_assets() -> dict[str, int]:
+    """Fast-fail pre-flight check ensuring all 7 local UPAG/crosswalk assets exist and are non-empty."""
+    missing = []
+    empty = []
+    sizes: dict[str, int] = {}
+    for asset_path in REQUIRED_LOCAL_UPAG_ASSETS:
+        if not asset_path.exists():
+            missing.append(str(asset_path.relative_to(ROOT_DIR)))
+        else:
+            sz = asset_path.stat().st_size
+            if sz <= 0:
+                empty.append(str(asset_path.relative_to(ROOT_DIR)))
+            else:
+                sizes[str(asset_path.relative_to(ROOT_DIR))] = sz
+    if missing or empty:
+        raise FileNotFoundError(
+            f"UPAG pre-flight validation failed. Missing={missing}, Empty(0B)={empty}. "
+            "Restore tracked files from data/external_upag/."
+        )
+    return sizes
+
+
 def main():
     parser = argparse.ArgumentParser(description="Enrich Kisan OS ML dataset with UPAG & debiased arrival features")
     parser.add_argument("--dry-run", action="store_true", help="Verify UPAG tables, crosswalks & sample join without modifying kisan_os_ml_ready.parquet")
     args = parser.parse_args()
+
+    asset_sizes = validate_local_upag_assets()
+    print(f"[Pre-Flight] Verified {len(asset_sizes)}/7 local UPAG & crosswalk assets (non-zero bytes).")
 
     crosswalk_map = load_crosswalk_lookup()
     msp_df = build_msp_table()

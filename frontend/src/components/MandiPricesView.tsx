@@ -1001,11 +1001,13 @@ export const MandiPricesView: React.FC<MandiPricesViewProps> = ({
               <thead>
                 <tr className="bg-slate-100/70 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider text-[11px]">
                   <th className="py-3 px-3">{lang === 'hi' ? 'मंडी केंद्र (Market)' : 'Mandi Market'}</th>
+                  <th className="py-3 px-3">{lang === 'hi' ? 'राज्य व ज़िला (Location)' : 'State & District'}</th>
                   <th className="py-3 px-3">{lang === 'hi' ? 'फसल (Commodity)' : 'Commodity'}</th>
+                  <th className="py-3 px-3">{lang === 'hi' ? 'किस्म (Variety)' : 'Variety'}</th>
                   <th className="py-3 px-3 text-right">{lang === 'hi' ? 'न्यूनतम भाव (Min)' : 'Min Price'}</th>
-                  <th className="py-3 px-3 text-right">{lang === 'hi' ? 'मॉडल भाव (₹/क्विंटल)' : 'Modal Price (₹/Q)'}</th>
+                  <th className="py-3 px-3 text-right">{lang === 'hi' ? 'मॉडल भाव (Modal)' : 'Modal Price'}</th>
                   <th className="py-3 px-3 text-right">{lang === 'hi' ? 'अधिकतम भाव (Max)' : 'Max Price'}</th>
-                  <th className="py-3 px-3 text-center">{lang === 'hi' ? 'दिनांक' : 'Date'}</th>
+                  <th className="py-3 px-3 text-center">{lang === 'hi' ? 'रिपोर्ट दिनांक' : 'Reported Date'}</th>
                   <th className="py-3 px-3 text-center">{lang === 'hi' ? 'कार्यवाही' : 'Action'}</th>
                 </tr>
               </thead>
@@ -1017,21 +1019,32 @@ export const MandiPricesView: React.FC<MandiPricesViewProps> = ({
                         <Landmark className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
                         <span>{record.market}</span>
                       </div>
-                      <div className="text-[10px] font-normal text-slate-500 pl-5">
-                        {record.district}, {record.state}
-                      </div>
+                    </td>
+                    <td className="py-3 px-3 text-slate-600">
+                      <div>{record.district}</div>
+                      <div className="text-[10px] text-slate-400">{record.state}</div>
                     </td>
                     <td className="py-3 px-3 font-bold text-emerald-950">
                       {record.commodity}
                     </td>
+                    <td className="py-3 px-3 text-slate-500">{record.variety || 'Standard'}</td>
                     <td className="py-3 px-3 text-right text-slate-600 font-semibold">
                       {hasValidModalPrice(record.minPrice) ? `₹${record.minPrice.toLocaleString()}` : '—'}
+                      {hasValidModalPrice(record.minPrice) && (
+                        <div className="text-[10px] text-slate-400">₹{record.minPricePerKg || (record.minPrice / 100).toFixed(1)}/kg</div>
+                      )}
                     </td>
                     <td className="py-3 px-3 text-right font-black text-slate-900">
-                      ₹{record.modalPrice.toLocaleString()} /क्विंटल
+                      ₹{record.modalPrice.toLocaleString()} / Q
+                      <div className="text-[10px] font-bold text-emerald-700">
+                        ₹{record.modalPricePerKg || (record.modalPrice / 100).toFixed(2)}/kg
+                      </div>
                     </td>
                     <td className="py-3 px-3 text-right text-slate-600 font-semibold">
                       {hasValidModalPrice(record.maxPrice) ? `₹${record.maxPrice.toLocaleString()}` : '—'}
+                      {hasValidModalPrice(record.maxPrice) && (
+                        <div className="text-[10px] text-slate-400">₹{record.maxPricePerKg || (record.maxPrice / 100).toFixed(1)}/kg</div>
+                      )}
                     </td>
                     <td className="py-3 px-3 text-center text-slate-600 font-mono text-[11px]">
                       {record.arrivalDate || mandiData.reportDate}

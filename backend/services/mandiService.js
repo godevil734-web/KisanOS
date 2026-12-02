@@ -126,9 +126,9 @@ function getDataGovResourceId() {
   return (typeof raw === 'string' ? raw.trim().replace(/^["']|["']$/g, '').trim() : '9ef84268-d588-465a-a308-a864a43d0070');
 }
 
-// In-memory cache for government API responses (TTL: 15 minutes)
+// In-memory cache for government API responses (TTL: 30 minutes)
 const cache = new Map();
-const CACHE_TTL_MS = 15 * 60 * 1000;
+const CACHE_TTL_MS = 30 * 60 * 1000;
 
 // Market to district mapping cache (TTL: 24 hours)
 let marketDistrictMapping = null;
@@ -1108,7 +1108,35 @@ function filterSnapshotRecords(snapRecords, matchType, cleanDistrict, cleanCommo
     });
   }
 
-  return records;
+  return records.filter(r => Number(r.modalPrice) > 0);
+}
+
+/**
+ * Merge live records with verified snapshot records, deduplicating by (market, commodity, variety)
+ * and preferring today's live rate whenever available.
+ */
+function mergeLiveWithSnapshotRecords(liveRecords = [], snapshotRecords = []) {
+  const mergedMap = new Map();
+  const makeKey = (r) =>
+    `${String(r.market || '').trim().toLowerCase()}::${String(r.commodity || '').trim().toLowerCase()}::${String(r.variety || 'standard').trim().toLowerCase()}`;
+
+  for (const r of liveRecords) {
+    if (!(Number(r.modalPrice) > 0)) continue;
+    const k = makeKey(r);
+    if (!mergedMap.has(k)) {
+      mergedMap.set(k, r);
+    }
+  }
+
+  for (const r of snapshotRecords) {
+    if (!(Number(r.modalPrice) > 0)) continue;
+    const k = makeKey(r);
+    if (!mergedMap.has(k)) {
+      mergedMap.set(k, r);
+    }
+  }
+
+  return sortRecordsByArrivalDateDesc(Array.from(mergedMap.values()));
 }
 
 /**
@@ -1178,7 +1206,23 @@ async function getMandiPrices({ state, district, commodity, date, limit = 500, r
     const dataGovResult = await fetchFromDataGovIn(cleanState, cleanDistrict, cleanCommodity, fetchLimit);
 
     if (dataGovResult && Array.isArray(dataGovResult.records) && dataGovResult.records.length > 0) {
-      resultRecords = sortRecordsByArrivalDateDesc(dataGovResult.records);
+      let mergedLive = dataGovResult.records.filter(r => Number(r.modalPrice) > 0);
+      try {
+        const snapshotCandidates = await getMandiSnapshotCandidatesFromDb(cleanState, cleanDistrict, cleanCommodity);
+        for (const candidate of snapshotCandidates) {
+          const snapData = candidate.row && candidate.row.data;
+          if (!snapData || !Array.isArray(snapData.records)) continue;
+          const filteredSnap = filterSnapshotRecords(snapData.records, candidate.matchType, cleanDistrict, cleanCommodity);
+          if (filteredSnap.length > 0) {
+            mergedLive = mergeLiveWithSnapshotRecords(mergedLive, filteredSnap);
+            break;
+          }
+        }
+      } catch (snapMergeErr) {
+        console.warn('[MandiPrices] Snapshot merge skipped:', snapMergeErr.message);
+      }
+
+      resultRecords = sortRecordsByArrivalDateDesc(mergedLive);
       apiDurationMs = dataGovResult.durationMs;
       source = 'data.gov.in (OGD Platform, Ministry of Agriculture)';
       const latestFromRecords = extractLatestArrivalDate(resultRecords);

@@ -47,6 +47,44 @@ const safeNum = (v: unknown): number | null => {
   return null;
 };
 
+const DISTRICT_MATCH_ALIASES: Record<string, string> = {
+  'gautam buddha nagar': 'gautam budh nagar',
+  'kanpur nagar': 'kanpur',
+  'kanpur dehat': 'kanpur',
+  'prayagraj': 'allahabad',
+  'ayodhya': 'faizabad',
+  'bara banki': 'barabanki',
+  'budaun': 'badaun',
+  'bulandshahr': 'bulandshahar',
+  'chitrakoot': 'chitrakut',
+  'farrukhabad': 'farukhabad',
+  'kannauj': 'kannuj',
+  'mahrajganj': 'maharajganj',
+  'pilibhit': 'pillibhit',
+  'rae bareli': 'raebarelli',
+  'shrawasti': 'shravasti',
+  'siddharthnagar': 'siddharth nagar',
+};
+
+const normalizeCommodityOption = (crop?: string): string => {
+  const raw = (crop || '').trim();
+  if (!raw) return 'Potato';
+  const lower = raw.toLowerCase();
+  const exact = PRIORITY_COMMODITIES.find((c) => c.toLowerCase() === lower);
+  if (exact) return exact;
+  if (lower.includes('potato') || lower.includes('आलू') || lower.includes('aloo')) return 'Potato';
+  if (lower.includes('wheat') || lower.includes('गेहूं') || lower.includes('gehu')) return 'Wheat';
+  if (lower.includes('onion') || lower.includes('प्याज') || lower.includes('pyaz')) return 'Onion';
+  if (lower.includes('tomato') || lower.includes('टमाटर') || lower.includes('tamatar')) return 'Tomato';
+  if (lower.includes('paddy') || lower.includes('rice') || lower.includes('धान') || lower.includes('चावल')) return 'Rice';
+  if (lower.includes('mustard') || lower.includes('सरसों') || lower.includes('sarson')) return 'Mustard';
+  if (lower.includes('chilli') || lower.includes('मिर्च')) return 'Green Chilli';
+  if (lower.includes('maize') || lower.includes('मक्का')) return 'Maize';
+  if (lower.includes('garlic') || lower.includes('लहसुन')) return 'Garlic';
+  if (lower.includes('gram') || lower.includes('चना') || lower.includes('chana')) return 'Bengal Gram(Gram)(Whole)';
+  return 'Potato';
+};
+
 export const MandiForecastCard: React.FC<MandiForecastCardProps> = ({
   defaultMarket,
   defaultCommodity = 'Potato',
@@ -62,21 +100,32 @@ export const MandiForecastCard: React.FC<MandiForecastCardProps> = ({
       return defaultMarket;
     }
     if (districtHint) {
-      const match = marketsList.find(
-        (m) => m.district.toLowerCase() === districtHint.trim().toLowerCase()
-      );
+      const hintNorm = districtHint.trim().toLowerCase();
+      const aliased = DISTRICT_MATCH_ALIASES[hintNorm] || hintNorm;
+      const match = marketsList.find((m) => {
+        const md = m.district.trim().toLowerCase();
+        return md === hintNorm || md === aliased;
+      });
       if (match) return match.canonical_market;
     }
-    const agra = marketsList.find((m) => m.canonical_market.includes('agra'));
-    return agra?.canonical_market || marketsList[0]?.canonical_market || 'up::ghazipur::gazipur_apmc';
+    const agra = marketsList.find((m) => m.canonical_market === 'up::agra::agra_apmc')
+      || marketsList.find((m) => m.canonical_market.includes('agra'));
+    return agra?.canonical_market || marketsList[0]?.canonical_market || 'up::agra::agra_apmc';
   }, [defaultMarket, districtHint, marketsList]);
 
   const [selectedMarket, setSelectedMarket] = useState<string>(initialMarket);
-  const [selectedCommodity, setSelectedCommodity] = useState<string>(defaultCommodity);
+  const [selectedCommodity, setSelectedCommodity] = useState<string>(() => normalizeCommodityOption(defaultCommodity));
+  const [userChangedMarket, setUserChangedMarket] = useState<boolean>(false);
   const [forecast, setForecast] = useState<MlForecastResponse | null>(null);
-  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const abortRef = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    if (!userChangedMarket && initialMarket && initialMarket !== selectedMarket) {
+      setSelectedMarket(initialMarket);
+    }
+  }, [initialMarket, userChangedMarket, selectedMarket]);
 
   const loadForecast = async (mkt: string, crop: string) => {
     abortRef.current?.abort();
@@ -233,7 +282,10 @@ export const MandiForecastCard: React.FC<MandiForecastCardProps> = ({
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
           <select
             value={selectedMarket}
-            onChange={(e) => setSelectedMarket(e.target.value)}
+            onChange={(e) => {
+              setUserChangedMarket(true);
+              setSelectedMarket(e.target.value);
+            }}
             aria-label={isHi ? 'मंडी चुनें' : 'Select Mandi'}
             className="min-h-[48px] px-3.5 py-2 rounded-xl border-2 border-[#D8D2C4] bg-[#FAF9F5] text-sm font-bold text-[#26332C] focus:outline-none focus:border-[#315C45]"
           >
@@ -276,10 +328,14 @@ export const MandiForecastCard: React.FC<MandiForecastCardProps> = ({
         </div>
       )}
 
-      {/* Resilient Fallback if unavailable */}
-      {!isLoading && errorMsg && (
+      {/* Resilient Fallback if unavailable or empty (never render blank) */}
+      {!isLoading && (errorMsg || !forecast || cur === null) && (
         <div className="p-4 rounded-xl bg-[#F7F5EF] border border-[#D8D2C4] text-sm font-bold text-[#26332C]">
-          {errorMsg}
+          {errorMsg || (
+            isHi
+              ? `${selectedCommodity} के लिए इस मंडी का पूर्वानुमान अभी उपलब्ध नहीं है।`
+              : `Forecast is currently unavailable for ${selectedCommodity} in this mandi.`
+          )}
         </div>
       )}
 

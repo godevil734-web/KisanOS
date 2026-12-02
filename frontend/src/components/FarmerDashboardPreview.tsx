@@ -66,6 +66,7 @@ import { farmerDashboardTranslations, DashboardLang } from '../i18n/farmerDashbo
 import { CropSelectorPortal } from './CropSelectorPortal';
 import { FarmWeatherCard } from './FarmWeatherCard';
 import { RotatingMandiPriceCard } from './RotatingMandiPriceCard';
+import { MandiForecastCard } from './MandiForecastCard';
 import { useFarmLocation } from '../hooks/useFarmLocation';
 import { useFarmWeather } from '../hooks/useFarmWeather';
 import { useFarmerRegisteredCrops } from '../hooks/useFarmerRegisteredCrops';
@@ -1505,6 +1506,14 @@ export const FarmerDashboardPreview: React.FC<FarmerDashboardPreviewProps> = ({
 
                 </div>
               </div>
+
+              {/* ------------------------------------------------------------- */}
+              {/* 1.5 ML PRICE FORECAST & SELL VS HOLD ADVISOR (EXP D)         */}
+              {/* ------------------------------------------------------------- */}
+              <MandiForecastCard
+                districtHint={farmLocation?.district || user?.district}
+                defaultCommodity={mandiCurrentCrop || 'Potato'}
+              />
 
               {/* ------------------------------------------------------------- */}
               {/* 2. RECTANGULAR STRUCTURED PANEL: ALL 7 ACTION CARDS */}

@@ -8,6 +8,8 @@ import {
   DashboardAppearanceSetting,
   ThreeWayComparisonResult
 } from '../types';
+import aliasDictionary from '../data/step2_4_alias_dictionary.json';
+import upCanonicalMarkets from '../data/upCanonicalMarkets.json';
 
 function resolveApiBase(): string {
   let base = (import.meta as any).env?.VITE_API_BASE || '/api';
@@ -82,11 +84,120 @@ interface LiveForecastBundle {
   forecasts?: Record<string, Partial<MlForecastResponse>>;
 }
 
-let cachedForecastBundle: LiveForecastBundle | null = null;
-let inFlightForecastPromise: Promise<LiveForecastBundle | null> | null = null;
+interface IndexedForecastBundle {
+  bundle: LiveForecastBundle;
+  exactLower: Map<string, Partial<MlForecastResponse>>;
+  byDistrictCrop: Map<string, Partial<MlForecastResponse>>;
+}
 
-async function loadLiveForecastsBundle(signal?: AbortSignal): Promise<LiveForecastBundle | null> {
-  if (cachedForecastBundle) return cachedForecastBundle;
+const DISTRICT_NORM_ALIASES: Record<string, string> = {
+  'gautam buddha nagar': 'gautam budh nagar',
+  'kanpur nagar': 'kanpur',
+  'kanpur dehat': 'kanpur',
+  'prayagraj': 'allahabad',
+  'ayodhya': 'faizabad',
+  'bara banki': 'barabanki',
+  'budaun': 'badaun',
+  'bulandshahr': 'bulandshahar',
+  'chitrakoot': 'chitrakut',
+  'farrukhabad': 'farukhabad',
+  'kannauj': 'kannuj',
+  'kheri': 'khiri lakhimpur',
+  'mahrajganj': 'maharajganj',
+  'pilibhit': 'pillibhit',
+  'rae bareli': 'raebarelli',
+  'shrawasti': 'shravasti',
+  'siddharthnagar': 'siddharth nagar',
+};
+
+const COMMODITY_SYNONYMS: Record<string, string[]> = {
+  potato: ['potato'],
+  aloo: ['potato'],
+  wheat: ['wheat'],
+  gehu: ['wheat'],
+  onion: ['onion'],
+  pyaz: ['onion'],
+  tomato: ['tomato'],
+  tamatar: ['tomato'],
+  rice: ['rice', 'paddy(dhan)(common)', 'paddy(common)'],
+  paddy: ['paddy(dhan)(common)', 'paddy(common)', 'rice'],
+  'paddy(dhan)(common)': ['paddy(dhan)(common)', 'paddy(common)', 'rice'],
+  'paddy(common)': ['paddy(common)', 'paddy(dhan)(common)', 'rice'],
+  mustard: ['mustard'],
+  sarson: ['mustard'],
+  'green chilli': ['green chilli'],
+  maize: ['maize'],
+  garlic: ['garlic'],
+  cauliflower: ['cauliflower'],
+  brinjal: ['brinjal'],
+  apple: ['apple'],
+  banana: ['banana'],
+  chana: ['bengal gram(gram)(whole)'],
+  'bengal gram(gram)(whole)': ['bengal gram(gram)(whole)'],
+};
+
+function normText(v: string): string {
+  return v.trim().toLowerCase().replace(/\s+/g, ' ');
+}
+
+function normDistrict(v: string): string {
+  const s = normText(v).replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+  return DISTRICT_NORM_ALIASES[s] || s;
+}
+
+const MARKET_ALIAS_TO_CANONICAL: Map<string, string> = (() => {
+  const m = new Map<string, string>();
+  const pairs = (aliasDictionary as any)?.approved_pairs || [];
+  for (const p of pairs) {
+    if (!p?.canonical_market) continue;
+    const cm = String(p.canonical_market);
+    m.set(normText(cm), cm);
+    if (p.raw_alias) m.set(normText(String(p.raw_alias)), cm);
+    if (p.raw_market_late) m.set(normText(String(p.raw_market_late)), cm);
+  }
+  const markets = (upCanonicalMarkets as any[]) || [];
+  for (const opt of markets) {
+    if (!opt?.canonical_market) continue;
+    const cm = String(opt.canonical_market);
+    m.set(normText(cm), cm);
+    if (opt.label) {
+      const lbl = normText(String(opt.label));
+      m.set(lbl, cm);
+      m.set(lbl.replace(/ apmc$/, '').trim(), cm);
+    }
+  }
+  return m;
+})();
+
+let cachedIndexedForecasts: IndexedForecastBundle | null = null;
+let inFlightForecastPromise: Promise<IndexedForecastBundle | null> | null = null;
+
+function buildForecastIndex(bundle: LiveForecastBundle): IndexedForecastBundle {
+  const exactLower = new Map<string, Partial<MlForecastResponse>>();
+  const byDistrictCrop = new Map<string, Partial<MlForecastResponse>>();
+  const forecasts = bundle.forecasts || {};
+
+  for (const [k, entry] of Object.entries(forecasts)) {
+    const parts = k.split('::');
+    const rawCrop = parts[parts.length - 1] || entry.commodity || '';
+    const rawMkt = parts.slice(0, parts.length - 1).join('::') || entry.canonical_market || '';
+    exactLower.set(`${normText(rawMkt)}::${normText(rawCrop)}`, entry);
+
+    const dist = entry.district ? normDistrict(entry.district) : (parts[1] ? normDistrict(parts[1].replace(/_/g, ' ')) : '');
+    if (dist) {
+      const dcKey = `${dist}::${normText(rawCrop)}`;
+      // Prefer main city/sadar APMC entry for district-level fallback
+      const isMainHub = rawMkt.endsWith(`::${dist.replace(/\s+/g, '_')}_apmc`);
+      if (!byDistrictCrop.has(dcKey) || isMainHub) {
+        byDistrictCrop.set(dcKey, entry);
+      }
+    }
+  }
+  return { bundle, exactLower, byDistrictCrop };
+}
+
+async function loadLiveForecastsBundle(signal?: AbortSignal): Promise<IndexedForecastBundle | null> {
+  if (cachedIndexedForecasts) return cachedIndexedForecasts;
   if (signal?.aborted) {
     throw new DOMException('Aborted', 'AbortError');
   }
@@ -96,8 +207,8 @@ async function loadLiveForecastsBundle(signal?: AbortSignal): Promise<LiveForeca
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (data && data.forecasts) {
-          cachedForecastBundle = data;
-          return data;
+          cachedIndexedForecasts = buildForecastIndex(data);
+          return cachedIndexedForecasts;
         }
         return null;
       })
@@ -108,6 +219,41 @@ async function loadLiveForecastsBundle(signal?: AbortSignal): Promise<LiveForeca
   }
 
   return inFlightForecastPromise;
+}
+
+export function resolveForecastEntry(
+  indexed: IndexedForecastBundle,
+  marketInput: string,
+  commodityInput: string
+): Partial<MlForecastResponse> | null {
+  const mRaw = marketInput.trim();
+  const cNorm = normText(commodityInput);
+  const cCandidates = COMMODITY_SYNONYMS[cNorm] || [cNorm];
+
+  const mNorm = normText(mRaw);
+  const resolvedMkt = MARKET_ALIAS_TO_CANONICAL.get(mNorm) || MARKET_ALIAS_TO_CANONICAL.get(mNorm.replace(/ apmc$/, '').trim()) || mRaw;
+  const mCandidates = Array.from(new Set([mNorm, normText(resolvedMkt)]));
+
+  // 1. Exact or normalized canonical + alias lookup
+  for (const mc of mCandidates) {
+    for (const cc of cCandidates) {
+      const hit = indexed.exactLower.get(`${mc}::${cc}`);
+      if (hit) return hit;
+    }
+  }
+
+  // 2. District + crop fallback (handles e.g. "Agra", "Kanpur", "Gautam Buddha Nagar", "Lucknow", "Varanasi")
+  const distCandidate = mRaw.includes('::')
+    ? normDistrict((mRaw.split('::')[1] || '').replace(/_/g, ' '))
+    : normDistrict(mRaw.replace(/ apmc$/i, '').trim());
+  if (distCandidate) {
+    for (const cc of cCandidates) {
+      const distHit = indexed.byDistrictCrop.get(`${distCandidate}::${cc}`);
+      if (distHit) return distHit;
+    }
+  }
+
+  return null;
 }
 
   export const api = {
@@ -277,14 +423,14 @@ async function loadLiveForecastsBundle(signal?: AbortSignal): Promise<LiveForeca
     });
   },
   getMlForecast: async (canonicalMarket: string, commodity: string, signal?: AbortSignal): Promise<MlForecastResponse> => {
-    const bundle = await loadLiveForecastsBundle(signal);
+    const indexed = await loadLiveForecastsBundle(signal);
     if (signal?.aborted) {
       throw new DOMException('Aborted', 'AbortError');
     }
 
-    if (bundle?.forecasts) {
-      const entry = bundle.forecasts[`${canonicalMarket}::${commodity}`];
-      const modelVer = bundle.metadata?.model || 'Exp D • LightGBM';
+    if (indexed?.bundle?.forecasts) {
+      const entry = resolveForecastEntry(indexed, canonicalMarket, commodity);
+      const modelVer = indexed.bundle.metadata?.model || 'Exp D • LightGBM';
       if (entry && typeof entry.current_price === 'number') {
         return {
           success: true,

@@ -1,0 +1,1155 @@
+{
+  "metadata": {
+    "experiment": "Experiment D \u2014 UPAG + Multi-Frequency Arrivals Ablation",
+    "date_executed_utc": "2026-12-02T12:30:32.645429+00:00",
+    "dry_run": false,
+    "eligible_rows": 4974293,
+    "upag_features": [
+      "official_msp",
+      "price_to_msp_ratio",
+      "district_prev_year_production",
+      "district_prev_year_yield",
+      "is_sowing_month",
+      "is_harvest_month",
+      "normalized_arrival_per_market"
+    ],
+    "priority_crops": [
+      "Potato",
+      "Wheat",
+      "Onion",
+      "Tomato",
+      "Rice",
+      "Mustard",
+      "Green Chilli"
+    ],
+    "elapsed_seconds": 518.2
+  },
+  "promotion_gate": {
+    "promoted": true,
+    "reason": "Exp D passed promotion gate (improved 2/2 OOT horizons, 0 regressions, generalization OK).",
+    "horizon_checks": {
+      "horizon_7": {
+        "exp_c_oot": {
+          "MAE": 202.42,
+          "RMSE": 662.99,
+          "MAPE": 8.14,
+          "WAPE": 7.84,
+          "DirAcc": 40.07,
+          "count": 223360
+        },
+        "exp_d_oot": {
+          "MAE": 202.64,
+          "RMSE": 661.36,
+          "MAPE": 8.11,
+          "WAPE": 7.85,
+          "DirAcc": 40.79,
+          "count": 223360
+        },
+        "mape_delta": -0.03,
+        "rmse_delta": -1.63,
+        "mae_delta": 0.22,
+        "dir_acc_delta": 0.72,
+        "exp_c_abs_gen_gap_mape": 2.72,
+        "exp_d_abs_gen_gap_mape": 2.79,
+        "generalization_ok": true,
+        "beats_horizon": true
+      },
+      "horizon_30": {
+        "exp_c_oot": {
+          "MAE": 318.44,
+          "RMSE": 826.1,
+          "MAPE": 14.71,
+          "WAPE": 12.53,
+          "DirAcc": 49.82,
+          "count": 152393
+        },
+        "exp_d_oot": {
+          "MAE": 315.61,
+          "RMSE": 809.99,
+          "MAPE": 14.38,
+          "WAPE": 12.42,
+          "DirAcc": 51.28,
+          "count": 152393
+        },
+        "mape_delta": -0.33,
+        "rmse_delta": -16.11,
+        "mae_delta": -2.83,
+        "dir_acc_delta": 1.46,
+        "exp_c_abs_gen_gap_mape": 5.56,
+        "exp_d_abs_gen_gap_mape": 5.13,
+        "generalization_ok": true,
+        "beats_horizon": true
+      }
+    }
+  },
+  "results": {
+    "horizon_7": {
+      "exp_c_feature_count": 51,
+      "exp_d_feature_count": 58,
+      "folds": {
+        "Fold 1 (2024 H1)": {
+          "exp_c": {
+            "best_iteration": 213,
+            "train": {
+              "MAE": 97.27,
+              "RMSE": 214.45,
+              "MAPE": 5.02,
+              "WAPE": 3.19,
+              "DirAcc": 58.52,
+              "count": 500000
+            },
+            "validation": {
+              "MAE": 178.16,
+              "RMSE": 375.42,
+              "MAPE": 6.68,
+              "WAPE": 4.94,
+              "DirAcc": 51.02,
+              "count": 418948
+            },
+            "test": {
+              "MAE": 159.44,
+              "RMSE": 322.31,
+              "MAPE": 6.56,
+              "WAPE": 4.5,
+              "DirAcc": 51.83,
+              "count": 434229
+            },
+            "generalization_gap_mape": 1.54,
+            "generalization_gap_rmse": 107.86
+          },
+          "exp_d": {
+            "best_iteration": 251,
+            "train": {
+              "MAE": 95.65,
+              "RMSE": 210.04,
+              "MAPE": 4.94,
+              "WAPE": 3.14,
+              "DirAcc": 59.44,
+              "count": 500000
+            },
+            "validation": {
+              "MAE": 176.92,
+              "RMSE": 372.47,
+              "MAPE": 6.65,
+              "WAPE": 4.9,
+              "DirAcc": 51.53,
+              "count": 418948
+            },
+            "test": {
+              "MAE": 161.64,
+              "RMSE": 323.03,
+              "MAPE": 6.59,
+              "WAPE": 4.57,
+              "DirAcc": 51.43,
+              "count": 434229
+            },
+            "generalization_gap_mape": 1.65,
+            "generalization_gap_rmse": 112.99
+          },
+          "elapsed_sec": 41.5
+        },
+        "Fold 2 (2024 H2)": {
+          "exp_c": {
+            "best_iteration": 163,
+            "train": {
+              "MAE": 109.59,
+              "RMSE": 242.76,
+              "MAPE": 5.51,
+              "WAPE": 3.61,
+              "DirAcc": 58.0,
+              "count": 500000
+            },
+            "validation": {
+              "MAE": 144.14,
+              "RMSE": 303.98,
+              "MAPE": 6.25,
+              "WAPE": 4.1,
+              "DirAcc": 53.16,
+              "count": 412274
+            },
+            "test": {
+              "MAE": 182.72,
+              "RMSE": 361.48,
+              "MAPE": 6.2,
+              "WAPE": 4.48,
+              "DirAcc": 51.14,
+              "count": 437962
+            },
+            "generalization_gap_mape": 0.69,
+            "generalization_gap_rmse": 118.72
+          },
+          "exp_d": {
+            "best_iteration": 170,
+            "train": {
+              "MAE": 108.64,
+              "RMSE": 240.11,
+              "MAPE": 5.47,
+              "WAPE": 3.58,
+              "DirAcc": 58.46,
+              "count": 500000
+            },
+            "validation": {
+              "MAE": 145.03,
+              "RMSE": 303.11,
+              "MAPE": 6.31,
+              "WAPE": 4.13,
+              "DirAcc": 52.66,
+              "count": 412274
+            },
+            "test": {
+              "MAE": 184.02,
+              "RMSE": 361.84,
+              "MAPE": 6.27,
+              "WAPE": 4.51,
+              "DirAcc": 51.19,
+              "count": 437962
+            },
+            "generalization_gap_mape": 0.8,
+            "generalization_gap_rmse": 121.73
+          },
+          "elapsed_sec": 40.2
+        },
+        "Fold 3 (2025 Full)": {
+          "exp_c": {
+            "best_iteration": 172,
+            "train": {
+              "MAE": 113.79,
+              "RMSE": 249.19,
+              "MAPE": 5.77,
+              "WAPE": 3.7,
+              "DirAcc": 57.64,
+              "count": 500000
+            },
+            "validation": {
+              "MAE": 179.15,
+              "RMSE": 359.92,
+              "MAPE": 5.93,
+              "WAPE": 4.37,
+              "DirAcc": 50.66,
+              "count": 415912
+            },
+            "test": {
+              "MAE": 146.76,
+              "RMSE": 341.01,
+              "MAPE": 6.13,
+              "WAPE": 4.35,
+              "DirAcc": 50.97,
+              "count": 802313
+            },
+            "generalization_gap_mape": 0.36,
+            "generalization_gap_rmse": 91.82
+          },
+          "exp_d": {
+            "best_iteration": 136,
+            "train": {
+              "MAE": 114.31,
+              "RMSE": 251.97,
+              "MAPE": 5.81,
+              "WAPE": 3.72,
+              "DirAcc": 57.69,
+              "count": 500000
+            },
+            "validation": {
+              "MAE": 178.28,
+              "RMSE": 359.8,
+              "MAPE": 5.93,
+              "WAPE": 4.35,
+              "DirAcc": 51.04,
+              "count": 415912
+            },
+            "test": {
+              "MAE": 146.32,
+              "RMSE": 341.78,
+              "MAPE": 6.11,
+              "WAPE": 4.34,
+              "DirAcc": 51.03,
+              "count": 802313
+            },
+            "generalization_gap_mape": 0.3,
+            "generalization_gap_rmse": 89.81
+          },
+          "elapsed_sec": 45.2
+        },
+        "Holdout (2026 OOT)": {
+          "exp_c": {
+            "best_iteration": 486,
+            "train": {
+              "MAE": 113.91,
+              "RMSE": 251.71,
+              "MAPE": 5.42,
+              "WAPE": 3.55,
+              "DirAcc": 59.52,
+              "count": 500000
+            },
+            "validation": {
+              "MAE": 151.04,
+              "RMSE": 313.51,
+              "MAPE": 5.94,
+              "WAPE": 4.51,
+              "DirAcc": 50.27,
+              "count": 356566
+            },
+            "test": {
+              "MAE": 202.42,
+              "RMSE": 662.99,
+              "MAPE": 8.14,
+              "WAPE": 7.84,
+              "DirAcc": 40.07,
+              "count": 223360
+            },
+            "generalization_gap_mape": 2.72,
+            "generalization_gap_rmse": 411.28
+          },
+          "exp_d": {
+            "best_iteration": 600,
+            "train": {
+              "MAE": 111.85,
+              "RMSE": 246.24,
+              "MAPE": 5.32,
+              "WAPE": 3.49,
+              "DirAcc": 59.93,
+              "count": 500000
+            },
+            "validation": {
+              "MAE": 150.37,
+              "RMSE": 310.82,
+              "MAPE": 5.92,
+              "WAPE": 4.49,
+              "DirAcc": 50.85,
+              "count": 356566
+            },
+            "test": {
+              "MAE": 202.64,
+              "RMSE": 661.36,
+              "MAPE": 8.11,
+              "WAPE": 7.85,
+              "DirAcc": 40.79,
+              "count": 223360
+            },
+            "generalization_gap_mape": 2.79,
+            "generalization_gap_rmse": 415.12
+          },
+          "elapsed_sec": 123.3
+        }
+      },
+      "holdout_priority_crops": {
+        "Potato": {
+          "exp_c": {
+            "MAE": 81.07,
+            "RMSE": 114.24,
+            "MAPE": 13.8,
+            "WAPE": 13.13,
+            "DirAcc": 26.58,
+            "count": 22135
+          },
+          "exp_d": {
+            "MAE": 76.09,
+            "RMSE": 110.25,
+            "MAPE": 12.99,
+            "WAPE": 12.32,
+            "DirAcc": 27.45,
+            "count": 22135
+          }
+        },
+        "Wheat": {
+          "exp_c": {
+            "MAE": 45.79,
+            "RMSE": 85.59,
+            "MAPE": 1.83,
+            "WAPE": 1.85,
+            "DirAcc": 37.54,
+            "count": 58536
+          },
+          "exp_d": {
+            "MAE": 46.05,
+            "RMSE": 84.69,
+            "MAPE": 1.84,
+            "WAPE": 1.86,
+            "DirAcc": 40.52,
+            "count": 58536
+          }
+        },
+        "Onion": {
+          "exp_c": {
+            "MAE": 177.85,
+            "RMSE": 354.37,
+            "MAPE": 9.95,
+            "WAPE": 11.18,
+            "DirAcc": 40.09,
+            "count": 10679
+          },
+          "exp_d": {
+            "MAE": 178.19,
+            "RMSE": 354.56,
+            "MAPE": 9.95,
+            "WAPE": 11.2,
+            "DirAcc": 39.47,
+            "count": 10679
+          }
+        },
+        "Tomato": {
+          "exp_c": {
+            "MAE": 237.48,
+            "RMSE": 378.71,
+            "MAPE": 15.97,
+            "WAPE": 15.32,
+            "DirAcc": 40.84,
+            "count": 12007
+          },
+          "exp_d": {
+            "MAE": 233.68,
+            "RMSE": 377.69,
+            "MAPE": 15.69,
+            "WAPE": 15.07,
+            "DirAcc": 41.41,
+            "count": 12007
+          }
+        },
+        "Rice": {
+          "exp_c": {
+            "MAE": 397.58,
+            "RMSE": 1021.02,
+            "MAPE": 10.45,
+            "WAPE": 13.48,
+            "DirAcc": 46.12,
+            "count": 9766
+          },
+          "exp_d": {
+            "MAE": 399.3,
+            "RMSE": 1017.17,
+            "MAPE": 10.57,
+            "WAPE": 13.54,
+            "DirAcc": 45.34,
+            "count": 9766
+          }
+        },
+        "Mustard": {
+          "exp_c": {
+            "MAE": 344.61,
+            "RMSE": 683.36,
+            "MAPE": 5.08,
+            "WAPE": 5.23,
+            "DirAcc": 41.32,
+            "count": 4852
+          },
+          "exp_d": {
+            "MAE": 345.12,
+            "RMSE": 649.67,
+            "MAPE": 5.07,
+            "WAPE": 5.23,
+            "DirAcc": 40.54,
+            "count": 4852
+          }
+        },
+        "Green Chilli": {
+          "exp_c": {
+            "MAE": 375.28,
+            "RMSE": 657.16,
+            "MAPE": 13.2,
+            "WAPE": 13.43,
+            "DirAcc": 39.43,
+            "count": 11674
+          },
+          "exp_d": {
+            "MAE": 378.72,
+            "RMSE": 656.94,
+            "MAPE": 13.28,
+            "WAPE": 13.56,
+            "DirAcc": 39.4,
+            "count": 11674
+          }
+        }
+      },
+      "feature_importances_oot": {
+        "top_15_gain": [
+          {
+            "feature": "canonical_market",
+            "gain": 38162.05,
+            "is_upag": false
+          },
+          {
+            "feature": "commodity",
+            "gain": 30335.61,
+            "is_upag": false
+          },
+          {
+            "feature": "variety",
+            "gain": 18493.58,
+            "is_upag": false
+          },
+          {
+            "feature": "weekofyear",
+            "gain": 15123.12,
+            "is_upag": false
+          },
+          {
+            "feature": "rolling_mean_7",
+            "gain": 13538.64,
+            "is_upag": false
+          },
+          {
+            "feature": "modal_price_per_quintal",
+            "gain": 12582.83,
+            "is_upag": false
+          },
+          {
+            "feature": "prod_belt_rain_30d",
+            "gain": 9605.7,
+            "is_upag": false
+          },
+          {
+            "feature": "normalized_arrival_per_market",
+            "gain": 8412.21,
+            "is_upag": true
+          },
+          {
+            "feature": "prod_belt_sm_root_7d",
+            "gain": 7639.94,
+            "is_upag": false
+          },
+          {
+            "feature": "lag_14",
+            "gain": 7383.21,
+            "is_upag": false
+          },
+          {
+            "feature": "district_crop_prev_median",
+            "gain": 6077.46,
+            "is_upag": false
+          },
+          {
+            "feature": "rolling_mean_30",
+            "gain": 5220.23,
+            "is_upag": false
+          },
+          {
+            "feature": "month",
+            "gain": 5044.47,
+            "is_upag": false
+          },
+          {
+            "feature": "prod_belt_rain_norm_dev",
+            "gain": 4542.28,
+            "is_upag": false
+          },
+          {
+            "feature": "max_price_per_quintal",
+            "gain": 3811.93,
+            "is_upag": false
+          }
+        ],
+        "top_15_split": [
+          {
+            "feature": "canonical_market",
+            "split": 10054,
+            "is_upag": false
+          },
+          {
+            "feature": "variety",
+            "split": 4042,
+            "is_upag": false
+          },
+          {
+            "feature": "commodity",
+            "split": 3213,
+            "is_upag": false
+          },
+          {
+            "feature": "weekofyear",
+            "split": 1671,
+            "is_upag": false
+          },
+          {
+            "feature": "prod_belt_rain_30d",
+            "split": 1519,
+            "is_upag": false
+          },
+          {
+            "feature": "normalized_arrival_per_market",
+            "split": 1506,
+            "is_upag": true
+          },
+          {
+            "feature": "modal_price_per_quintal",
+            "split": 1427,
+            "is_upag": false
+          },
+          {
+            "feature": "rolling_mean_7",
+            "split": 1180,
+            "is_upag": false
+          },
+          {
+            "feature": "prod_belt_sm_root_7d",
+            "split": 1085,
+            "is_upag": false
+          },
+          {
+            "feature": "district_crop_prev_median",
+            "split": 876,
+            "is_upag": false
+          },
+          {
+            "feature": "max_price_per_quintal",
+            "split": 684,
+            "is_upag": false
+          },
+          {
+            "feature": "prod_belt_rain_norm_dev",
+            "split": 642,
+            "is_upag": false
+          },
+          {
+            "feature": "lag_14",
+            "split": 619,
+            "is_upag": false
+          },
+          {
+            "feature": "lag_30",
+            "split": 605,
+            "is_upag": false
+          },
+          {
+            "feature": "water_balance_30d",
+            "split": 584,
+            "is_upag": false
+          }
+        ]
+      }
+    },
+    "horizon_30": {
+      "exp_c_feature_count": 38,
+      "exp_d_feature_count": 45,
+      "folds": {
+        "Fold 1 (2024 H1)": {
+          "exp_c": {
+            "best_iteration": 203,
+            "train": {
+              "MAE": 178.04,
+              "RMSE": 328.21,
+              "MAPE": 8.07,
+              "WAPE": 5.6,
+              "DirAcc": 72.28,
+              "count": 500000
+            },
+            "validation": {
+              "MAE": 369.69,
+              "RMSE": 685.56,
+              "MAPE": 13.95,
+              "WAPE": 10.27,
+              "DirAcc": 61.77,
+              "count": 312517
+            },
+            "test": {
+              "MAE": 391.1,
+              "RMSE": 690.17,
+              "MAPE": 13.95,
+              "WAPE": 10.59,
+              "DirAcc": 59.66,
+              "count": 390835
+            },
+            "generalization_gap_mape": 5.88,
+            "generalization_gap_rmse": 361.96
+          },
+          "exp_d": {
+            "best_iteration": 144,
+            "train": {
+              "MAE": 185.84,
+              "RMSE": 345.37,
+              "MAPE": 8.4,
+              "WAPE": 5.85,
+              "DirAcc": 71.26,
+              "count": 500000
+            },
+            "validation": {
+              "MAE": 360.16,
+              "RMSE": 661.67,
+              "MAPE": 13.83,
+              "WAPE": 10.01,
+              "DirAcc": 61.79,
+              "count": 312517
+            },
+            "test": {
+              "MAE": 382.93,
+              "RMSE": 672.86,
+              "MAPE": 13.67,
+              "WAPE": 10.37,
+              "DirAcc": 60.36,
+              "count": 390835
+            },
+            "generalization_gap_mape": 5.27,
+            "generalization_gap_rmse": 327.49
+          },
+          "elapsed_sec": 32.2
+        },
+        "Fold 2 (2024 H2)": {
+          "exp_c": {
+            "best_iteration": 67,
+            "train": {
+              "MAE": 222.59,
+              "RMSE": 421.13,
+              "MAPE": 10.1,
+              "WAPE": 7.05,
+              "DirAcc": 69.3,
+              "count": 500000
+            },
+            "validation": {
+              "MAE": 304.1,
+              "RMSE": 557.83,
+              "MAPE": 12.32,
+              "WAPE": 8.52,
+              "DirAcc": 64.46,
+              "count": 306754
+            },
+            "test": {
+              "MAE": 406.27,
+              "RMSE": 737.26,
+              "MAPE": 12.82,
+              "WAPE": 9.99,
+              "DirAcc": 58.68,
+              "count": 400233
+            },
+            "generalization_gap_mape": 2.72,
+            "generalization_gap_rmse": 316.13
+          },
+          "exp_d": {
+            "best_iteration": 67,
+            "train": {
+              "MAE": 221.62,
+              "RMSE": 419.63,
+              "MAPE": 10.04,
+              "WAPE": 7.02,
+              "DirAcc": 69.02,
+              "count": 500000
+            },
+            "validation": {
+              "MAE": 303.93,
+              "RMSE": 556.39,
+              "MAPE": 12.34,
+              "WAPE": 8.52,
+              "DirAcc": 63.26,
+              "count": 306754
+            },
+            "test": {
+              "MAE": 401.2,
+              "RMSE": 728.81,
+              "MAPE": 12.73,
+              "WAPE": 9.86,
+              "DirAcc": 57.19,
+              "count": 400233
+            },
+            "generalization_gap_mape": 2.69,
+            "generalization_gap_rmse": 309.18
+          },
+          "elapsed_sec": 19.8
+        },
+        "Fold 3 (2025 Full)": {
+          "exp_c": {
+            "best_iteration": 19,
+            "train": {
+              "MAE": 277.49,
+              "RMSE": 528.13,
+              "MAPE": 12.96,
+              "WAPE": 8.75,
+              "DirAcc": 64.86,
+              "count": 500000
+            },
+            "validation": {
+              "MAE": 383.37,
+              "RMSE": 699.7,
+              "MAPE": 11.4,
+              "WAPE": 9.25,
+              "DirAcc": 57.73,
+              "count": 317465
+            },
+            "test": {
+              "MAE": 339.66,
+              "RMSE": 779.94,
+              "MAPE": 12.79,
+              "WAPE": 10.07,
+              "DirAcc": 57.16,
+              "count": 663477
+            },
+            "generalization_gap_mape": -0.17,
+            "generalization_gap_rmse": 251.81
+          },
+          "exp_d": {
+            "best_iteration": 19,
+            "train": {
+              "MAE": 276.66,
+              "RMSE": 528.27,
+              "MAPE": 12.88,
+              "WAPE": 8.73,
+              "DirAcc": 65.15,
+              "count": 500000
+            },
+            "validation": {
+              "MAE": 378.58,
+              "RMSE": 691.67,
+              "MAPE": 11.29,
+              "WAPE": 9.13,
+              "DirAcc": 59.07,
+              "count": 317465
+            },
+            "test": {
+              "MAE": 338.79,
+              "RMSE": 783.88,
+              "MAPE": 12.78,
+              "WAPE": 10.05,
+              "DirAcc": 56.13,
+              "count": 663477
+            },
+            "generalization_gap_mape": -0.1,
+            "generalization_gap_rmse": 255.61
+          },
+          "elapsed_sec": 12.8
+        },
+        "Holdout (2026 OOT)": {
+          "exp_c": {
+            "best_iteration": 299,
+            "train": {
+              "MAE": 205.24,
+              "RMSE": 378.5,
+              "MAPE": 9.15,
+              "WAPE": 6.31,
+              "DirAcc": 72.45,
+              "count": 500000
+            },
+            "validation": {
+              "MAE": 290.0,
+              "RMSE": 501.35,
+              "MAPE": 10.8,
+              "WAPE": 8.74,
+              "DirAcc": 57.28,
+              "count": 251206
+            },
+            "test": {
+              "MAE": 318.44,
+              "RMSE": 826.1,
+              "MAPE": 14.71,
+              "WAPE": 12.53,
+              "DirAcc": 49.82,
+              "count": 152393
+            },
+            "generalization_gap_mape": 5.56,
+            "generalization_gap_rmse": 447.6
+          },
+          "exp_d": {
+            "best_iteration": 255,
+            "train": {
+              "MAE": 207.03,
+              "RMSE": 382.94,
+              "MAPE": 9.25,
+              "WAPE": 6.37,
+              "DirAcc": 72.04,
+              "count": 500000
+            },
+            "validation": {
+              "MAE": 297.12,
+              "RMSE": 514.3,
+              "MAPE": 11.05,
+              "WAPE": 8.96,
+              "DirAcc": 57.2,
+              "count": 251206
+            },
+            "test": {
+              "MAE": 315.61,
+              "RMSE": 809.99,
+              "MAPE": 14.38,
+              "WAPE": 12.42,
+              "DirAcc": 51.28,
+              "count": 152393
+            },
+            "generalization_gap_mape": 5.13,
+            "generalization_gap_rmse": 427.05
+          },
+          "elapsed_sec": 63.9
+        }
+      },
+      "holdout_priority_crops": {
+        "Potato": {
+          "exp_c": {
+            "MAE": 186.88,
+            "RMSE": 215.26,
+            "MAPE": 33.29,
+            "WAPE": 30.94,
+            "DirAcc": 32.12,
+            "count": 16852
+          },
+          "exp_d": {
+            "MAE": 164.59,
+            "RMSE": 196.21,
+            "MAPE": 29.29,
+            "WAPE": 27.25,
+            "DirAcc": 33.99,
+            "count": 16852
+          }
+        },
+        "Wheat": {
+          "exp_c": {
+            "MAE": 84.69,
+            "RMSE": 117.81,
+            "MAPE": 3.39,
+            "WAPE": 3.41,
+            "DirAcc": 48.55,
+            "count": 42244
+          },
+          "exp_d": {
+            "MAE": 80.58,
+            "RMSE": 112.26,
+            "MAPE": 3.23,
+            "WAPE": 3.24,
+            "DirAcc": 53.24,
+            "count": 42244
+          }
+        },
+        "Onion": {
+          "exp_c": {
+            "MAE": 367.62,
+            "RMSE": 604.86,
+            "MAPE": 18.21,
+            "WAPE": 21.97,
+            "DirAcc": 59.62,
+            "count": 7177
+          },
+          "exp_d": {
+            "MAE": 365.54,
+            "RMSE": 593.89,
+            "MAPE": 18.36,
+            "WAPE": 21.84,
+            "DirAcc": 58.12,
+            "count": 7177
+          }
+        },
+        "Tomato": {
+          "exp_c": {
+            "MAE": 363.38,
+            "RMSE": 503.19,
+            "MAPE": 25.56,
+            "WAPE": 23.75,
+            "DirAcc": 57.67,
+            "count": 8047
+          },
+          "exp_d": {
+            "MAE": 386.08,
+            "RMSE": 522.62,
+            "MAPE": 27.15,
+            "WAPE": 25.23,
+            "DirAcc": 56.27,
+            "count": 8047
+          }
+        },
+        "Rice": {
+          "exp_c": {
+            "MAE": 438.37,
+            "RMSE": 1078.83,
+            "MAPE": 11.61,
+            "WAPE": 14.85,
+            "DirAcc": 48.92,
+            "count": 6049
+          },
+          "exp_d": {
+            "MAE": 433.99,
+            "RMSE": 1070.37,
+            "MAPE": 11.45,
+            "WAPE": 14.7,
+            "DirAcc": 50.06,
+            "count": 6049
+          }
+        },
+        "Mustard": {
+          "exp_c": {
+            "MAE": 524.67,
+            "RMSE": 706.36,
+            "MAPE": 7.53,
+            "WAPE": 7.7,
+            "DirAcc": 38.65,
+            "count": 2776
+          },
+          "exp_d": {
+            "MAE": 542.72,
+            "RMSE": 728.58,
+            "MAPE": 7.79,
+            "WAPE": 7.97,
+            "DirAcc": 34.73,
+            "count": 2776
+          }
+        },
+        "Green Chilli": {
+          "exp_c": {
+            "MAE": 685.02,
+            "RMSE": 973.83,
+            "MAPE": 26.68,
+            "WAPE": 25.66,
+            "DirAcc": 57.47,
+            "count": 7942
+          },
+          "exp_d": {
+            "MAE": 700.58,
+            "RMSE": 988.26,
+            "MAPE": 27.54,
+            "WAPE": 26.24,
+            "DirAcc": 56.96,
+            "count": 7942
+          }
+        }
+      },
+      "feature_importances_oot": {
+        "top_15_gain": [
+          {
+            "feature": "commodity",
+            "gain": 265918.91,
+            "is_upag": false
+          },
+          {
+            "feature": "weekofyear",
+            "gain": 153747.86,
+            "is_upag": false
+          },
+          {
+            "feature": "canonical_market",
+            "gain": 135423.16,
+            "is_upag": false
+          },
+          {
+            "feature": "variety",
+            "gain": 117594.25,
+            "is_upag": false
+          },
+          {
+            "feature": "modal_price_per_quintal",
+            "gain": 85085.34,
+            "is_upag": false
+          },
+          {
+            "feature": "prod_belt_rain_30d",
+            "gain": 73772.08,
+            "is_upag": false
+          },
+          {
+            "feature": "rolling_mean_14",
+            "gain": 64860.59,
+            "is_upag": false
+          },
+          {
+            "feature": "normalized_arrival_per_market",
+            "gain": 56706.84,
+            "is_upag": true
+          },
+          {
+            "feature": "prod_belt_sm_root_7d",
+            "gain": 45177.17,
+            "is_upag": false
+          },
+          {
+            "feature": "max_price_per_quintal",
+            "gain": 38431.27,
+            "is_upag": false
+          },
+          {
+            "feature": "month",
+            "gain": 34796.01,
+            "is_upag": false
+          },
+          {
+            "feature": "rolling_mean_30",
+            "gain": 28659.49,
+            "is_upag": false
+          },
+          {
+            "feature": "lag_30",
+            "gain": 25173.75,
+            "is_upag": false
+          },
+          {
+            "feature": "lag_7",
+            "gain": 20560.03,
+            "is_upag": false
+          },
+          {
+            "feature": "rolling_mean_7",
+            "gain": 20120.75,
+            "is_upag": false
+          }
+        ],
+        "top_15_split": [
+          {
+            "feature": "canonical_market",
+            "split": 3928,
+            "is_upag": false
+          },
+          {
+            "feature": "variety",
+            "split": 1892,
+            "is_upag": false
+          },
+          {
+            "feature": "commodity",
+            "split": 1888,
+            "is_upag": false
+          },
+          {
+            "feature": "weekofyear",
+            "split": 1332,
+            "is_upag": false
+          },
+          {
+            "feature": "normalized_arrival_per_market",
+            "split": 994,
+            "is_upag": true
+          },
+          {
+            "feature": "prod_belt_rain_30d",
+            "split": 796,
+            "is_upag": false
+          },
+          {
+            "feature": "modal_price_per_quintal",
+            "split": 696,
+            "is_upag": false
+          },
+          {
+            "feature": "prod_belt_sm_root_7d",
+            "split": 543,
+            "is_upag": false
+          },
+          {
+            "feature": "month",
+            "split": 430,
+            "is_upag": false
+          },
+          {
+            "feature": "lag_30",
+            "split": 425,
+            "is_upag": false
+          },
+          {
+            "feature": "max_price_per_quintal",
+            "split": 286,
+            "is_upag": false
+          },
+          {
+            "feature": "prod_belt_rain_norm_dev",
+            "split": 266,
+            "is_upag": false
+          },
+          {
+            "feature": "rolling_mean_7",
+            "split": 257,
+            "is_upag": false
+          },
+          {
+            "feature": "rolling_mean_30",
+            "split": 228,
+            "is_upag": false
+          },
+          {
+            "feature": "water_balance_30d",
+            "split": 218,
+            "is_upag": false
+          }
+        ]
+      }
+    }
+  }
+}

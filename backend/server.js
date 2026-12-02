@@ -4424,7 +4424,7 @@ app.get('/api/mandi-prices', optionalAuth, async (req, res) => {
       district: targetDistrict || 'all',
       commodity: commodity || undefined,
       date: date || undefined,
-      limit: limit ? Number(limit) : 200,
+      limit: limit ? Number(limit) : 500,
       refresh: req.query.refresh === 'true'
     });
 
@@ -4465,6 +4465,173 @@ app.get('/api/mandi-diagnostics', async (req, res) => {
       error: err.message,
       region: process.env.VERCEL_REGION || process.env.NOW_REGION || 'local',
       timestamp: new Date().toISOString()
+    });
+  }
+});
+
+// Exp C Production ML Forecast Endpoint (t+7 & t+30 + arrival_shock_ratio + signal)
+const ML_FORECAST_CACHE_TTL_MS = 20 * 60 * 1000;
+const mlForecastCache = new Map();
+const mlForecastInFlight = new Map();
+
+let mlWorkerProc = null;
+let mlWorkerReadyPromise = null;
+let mlWorkerQueue = Promise.resolve();
+
+function resetMlWorker() {
+  if (mlWorkerProc) {
+    try { mlWorkerProc.kill(); } catch (_) {}
+  }
+  mlWorkerProc = null;
+  mlWorkerReadyPromise = null;
+}
+
+function ensureMlWorker() {
+  if (mlWorkerProc && mlWorkerReadyPromise) {
+    return mlWorkerReadyPromise;
+  }
+  const { spawn } = require('child_process');
+  const scriptPath = require('path').join(__dirname, '..', 'artifacts', 'models', 'feature_pipeline.py');
+  const proc = spawn('python3', [scriptPath, '--serve'], { stdio: ['pipe', 'pipe', 'pipe'] });
+  mlWorkerProc = proc;
+
+  let stderrBuf = '';
+  proc.stderr.on('data', (chunk) => {
+    stderrBuf += chunk.toString();
+  });
+
+  mlWorkerReadyPromise = new Promise((resolve, reject) => {
+    let stdoutBuf = '';
+    const timeout = setTimeout(() => {
+      resetMlWorker();
+      reject(new Error('ML worker startup timed out'));
+    }, 25000);
+
+    const onInitData = (chunk) => {
+      stdoutBuf += chunk.toString();
+      const nlIdx = stdoutBuf.indexOf('\n');
+      if (nlIdx === -1) return;
+      const firstLine = stdoutBuf.slice(0, nlIdx).trim();
+      proc.stdout.off('data', onInitData);
+      clearTimeout(timeout);
+      try {
+        const parsed = JSON.parse(firstLine);
+        if (parsed.ready) {
+          resolve(proc);
+        } else {
+          resetMlWorker();
+          reject(new Error('ML worker failed initialization'));
+        }
+      } catch (e) {
+        resetMlWorker();
+        reject(e);
+      }
+    };
+
+    proc.stdout.on('data', onInitData);
+    proc.once('exit', (code) => {
+      clearTimeout(timeout);
+      if (stderrBuf.trim()) {
+        console.error('[ML Worker Exit]', code, stderrBuf.trim().slice(0, 300));
+      }
+      if (mlWorkerProc === proc) {
+        resetMlWorker();
+      }
+      reject(new Error('ML worker exited unexpectedly'));
+    });
+  });
+
+  return mlWorkerReadyPromise;
+}
+
+function queryMlWorker(canonicalMarket, commodity) {
+  const run = async () => {
+    const proc = await ensureMlWorker();
+    return new Promise((resolve, reject) => {
+      let buf = '';
+      const timer = setTimeout(() => {
+        proc.stdout.off('data', onData);
+        resetMlWorker();
+        reject(new Error('ML inference timed out'));
+      }, 20000);
+
+      const onData = (chunk) => {
+        buf += chunk.toString();
+        const nlIdx = buf.indexOf('\n');
+        if (nlIdx === -1) return;
+        const line = buf.slice(0, nlIdx).trim();
+        proc.stdout.off('data', onData);
+        clearTimeout(timer);
+        try {
+          resolve(JSON.parse(line));
+        } catch (err) {
+          reject(err);
+        }
+      };
+
+      proc.stdout.on('data', onData);
+      proc.stdin.write(JSON.stringify({ canonical_market: canonicalMarket, commodity }) + '\n');
+    });
+  };
+
+  const next = mlWorkerQueue.then(run, run);
+  mlWorkerQueue = next.catch(() => {});
+  return next;
+}
+
+app.get('/api/ml-forecast', publicSimulationLimiter, async (req, res) => {
+  const canonicalMarket = String(req.query.canonical_market || req.query.market || '').trim();
+  const commodity = String(req.query.commodity || '').trim();
+  if (!canonicalMarket || !commodity) {
+    return res.status(400).json({
+      success: false,
+      error: 'Both canonical_market and commodity query parameters are required.'
+    });
+  }
+
+  const cacheKey = `${canonicalMarket}::${commodity}`;
+  const cached = mlForecastCache.get(cacheKey);
+  if (cached && cached.expiresAt > Date.now()) {
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    res.setHeader('X-Forecast-Cache', 'HIT');
+    return res.json(cached.payload);
+  }
+
+  let pending = mlForecastInFlight.get(cacheKey);
+  if (!pending) {
+    pending = queryMlWorker(canonicalMarket, commodity).finally(() => {
+      mlForecastInFlight.delete(cacheKey);
+    });
+    mlForecastInFlight.set(cacheKey, pending);
+  }
+
+  try {
+    const payload = await pending;
+    if (payload && payload.available === false && payload.reason !== 'NO_HISTORY') {
+      return res.status(503).json({
+        success: false,
+        error: 'Forecast service is temporarily unavailable.'
+      });
+    }
+
+    const responseBody = { success: true, ...payload };
+    if (mlForecastCache.size >= 500) {
+      const oldestKey = mlForecastCache.keys().next().value;
+      if (oldestKey) mlForecastCache.delete(oldestKey);
+    }
+    mlForecastCache.set(cacheKey, {
+      payload: responseBody,
+      expiresAt: Date.now() + ML_FORECAST_CACHE_TTL_MS
+    });
+
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    res.setHeader('X-Forecast-Cache', 'MISS');
+    return res.json(responseBody);
+  } catch (err) {
+    console.error('[ML Forecast Error]', err && err.message ? err.message : err);
+    return res.status(503).json({
+      success: false,
+      error: 'Forecast service is temporarily unavailable.'
     });
   }
 });

@@ -1,0 +1,48 @@
+name: Kisan OS Daily Data Sync
+
+on:
+  schedule:
+    # Runs daily at 01:30 UTC (07:00 IST)
+    - cron: '30 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  daily-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pandas pyarrow numpy
+
+      - name: Run Kisan OS Daily Delta Sync
+        env:
+          DATA_GOV_API_KEY: ${{ secrets.DATA_GOV_API_KEY }}
+        run: |
+          python scripts/daily_sync.py
+
+      - name: Commit and push updated sync artifacts
+        run: |
+          git config user.name "kisan-os-sync-bot"
+          git config user.email "sync-bot@kisanos.local"
+          git add artifacts/up_daily_prices_latest.parquet \
+                  artifacts/live_mandi_cache_manifest.json \
+                  artifacts/up_districts_agro_weather_2021_2026.parquet \
+                  artifacts/up_mandi_arrivals_primary.parquet
+          if git diff --staged --quiet; then
+            echo "No new sync changes to commit."
+          else
+            git commit -m "chore(sync): daily UP mandi prices, agro-weather & primary arrivals delta"
+            git push
+          fi

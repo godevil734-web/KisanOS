@@ -220,64 +220,34 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Right Action: Language Switcher + Authentication CTA */}
           <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             
-            {/* Clearly Visible Globe-Icon Language Button in Header */}
-            <div className="relative" ref={langMenuRef}>
+            {/* 1-Tap Bilingual Toggle (हिन्दी / EN) */}
+            <div
+              className="inline-flex items-center rounded-xl bg-[#EFECE4] p-1 border border-[#D8D2C4] shadow-2xs min-h-[48px]"
+              role="group"
+              aria-label={t('common.language')}
+            >
               <button
                 type="button"
-                onClick={() => setLangMenuOpen(!langMenuOpen)}
-                className="min-h-[40px] sm:min-h-[46px] px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-white hover:bg-[#EFECE4] text-[#26332C] font-black text-xs sm:text-sm border-2 border-[#D8D2C4] shadow-2xs flex items-center gap-1.5 sm:gap-2 cursor-pointer transition-all hover:border-[#315C45]"
-                aria-label={t('common.language')}
-                aria-expanded={langMenuOpen}
+                onClick={() => setLanguage('hi')}
+                className={`min-h-[38px] px-3 sm:px-3.5 rounded-lg text-xs sm:text-sm font-black transition-all cursor-pointer ${
+                  language === 'hi'
+                    ? 'bg-[#315C45] text-white shadow-xs'
+                    : 'text-[#26332C] hover:bg-white/70'
+                }`}
               >
-                <Globe className="w-4 h-4 sm:w-5 sm:h-5 text-[#315C45] shrink-0" />
-                <span className="font-extrabold">{language === 'hi' ? 'हिंदी' : 'English'}</span>
-                <ChevronDown className={`w-3.5 h-3.5 text-[#5A6860] transition-transform ${langMenuOpen ? 'rotate-180' : ''}`} />
+                हिन्दी
               </button>
-
-              {langMenuOpen && (
-                <div className="absolute right-0 top-full mt-2 w-48 rounded-2xl bg-white border border-[#E5E0D5] shadow-xl p-1.5 z-50 animate-in fade-in duration-150">
-                  <div className="px-3 py-1.5 text-[10px] font-bold text-[#71856B] uppercase tracking-wider border-b border-[#F0ECE1] mb-1">
-                    {t('common.language')}
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setLanguage('hi');
-                      setLangMenuOpen(false);
-                    }}
-                    className={`w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold flex items-center justify-between transition-colors cursor-pointer ${
-                      language === 'hi'
-                        ? 'bg-[#EEF5F2] text-[#315C45]'
-                        : 'text-[#26332C] hover:bg-[#FAF9F5]'
-                    }`}
-                  >
-                    <div className="flex items-center gap-2">
-                      <span className="text-base">🌾</span>
-                      <span>हिंदी</span>
-                    </div>
-                    {language === 'hi' && <Check className="w-4 h-4 text-[#315C45]" />}
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setLanguage('en');
-                      setLangMenuOpen(false);
-                    }}
-                    className={`w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold flex items-center justify-between transition-colors cursor-pointer ${
-                      language === 'en'
-                        ? 'bg-[#EEF5F2] text-[#315C45]'
-                        : 'text-[#26332C] hover:bg-[#FAF9F5]'
-                    }`}
-                  >
-                    <div className="flex items-center gap-2">
-                      <span className="text-base">🌐</span>
-                      <span>English</span>
-                    </div>
-                    {language === 'en' && <Check className="w-4 h-4 text-[#315C45]" />}
-                  </button>
-                </div>
-              )}
+              <button
+                type="button"
+                onClick={() => setLanguage('en')}
+                className={`min-h-[38px] px-3 sm:px-3.5 rounded-lg text-xs sm:text-sm font-black transition-all cursor-pointer ${
+                  language === 'en'
+                    ? 'bg-[#315C45] text-white shadow-xs'
+                    : 'text-[#26332C] hover:bg-white/70'
+                }`}
+              >
+                EN
+              </button>
             </div>
 
             {/* Authentication & User State Actions */}

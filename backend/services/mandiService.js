@@ -174,9 +174,11 @@ async function fetchGovtData(rawUrl, options = {}) {
         try {
           const res = await fetch(url, {
             signal: controller.signal,
+            cache: 'no-store',
             headers: {
               'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
               'Accept': 'application/json, text/plain, */*',
+              'Cache-Control': 'no-cache, no-store, must-revalidate',
               ...(options.headers || {})
             }
           });
@@ -521,24 +523,48 @@ async function getMarketDistrictMapping() {
 }
 
 /**
+ * Parse DD/MM/YYYY or YYYY-MM-DD into a true Date object
+ */
+function parseArrivalDate(raw) {
+  if (!raw || typeof raw !== 'string') return null;
+  const s = raw.trim();
+  if (s.includes('/')) {
+    const parts = s.split('/');
+    if (parts.length === 3) {
+      const d = Number(parts[0]);
+      const m = Number(parts[1]);
+      const y = Number(parts[2]);
+      if (y && m && d) return new Date(Date.UTC(y, m - 1, d));
+    }
+  }
+  const dt = new Date(s);
+  return Number.isNaN(dt.getTime()) ? null : dt;
+}
+
+/**
+ * Sort mandi records descending by parsed arrivalDate so latest available date always appears first
+ */
+function sortRecordsByArrivalDateDesc(records) {
+  if (!Array.isArray(records) || records.length === 0) return [];
+  return [...records].sort((a, b) => {
+    const da = parseArrivalDate(a.arrivalDate || a.arrival_date);
+    const db = parseArrivalDate(b.arrivalDate || b.arrival_date);
+    return (db ? db.getTime() : 0) - (da ? da.getTime() : 0);
+  });
+}
+
+/**
  * Extract latest arrival date across records (handling DD/MM/YYYY and YYYY-MM-DD)
  */
 function extractLatestArrivalDate(records) {
   if (!records || records.length === 0) return null;
-  let latestIso = '';
+  let latestTs = -1;
   let latestDateStr = null;
   for (const r of records) {
     const raw = r.arrivalDate || r.arrival_date;
-    if (!raw) continue;
-    let iso = raw;
-    if (raw.includes('/')) {
-      const parts = raw.split('/');
-      if (parts.length === 3) {
-        iso = `${parts[2]}-${parts[1].padStart(2, '0')}-${parts[0].padStart(2, '0')}`;
-      }
-    }
-    if (iso > latestIso) {
-      latestIso = iso;
+    const dt = parseArrivalDate(raw);
+    if (dt && dt.getTime() > latestTs) {
+      latestTs = dt.getTime();
       latestDateStr = raw;
     }
   }
@@ -548,7 +574,7 @@ function extractLatestArrivalDate(records) {
 /**
  * Fetch real mandi prices from data.gov.in
  */
-async function fetchFromDataGovIn(state, district, commodity, limit = 200) {
+async function fetchFromDataGovIn(state, district, commodity, limit = 500) {
   const apiKey = getDataGovApiKey();
   const keyDiag = getApiKeyDiagnostics();
 
@@ -597,7 +623,7 @@ async function fetchFromDataGovIn(state, district, commodity, limit = 200) {
       return true;
     });
 
-    return validRecords.map((r, index) => {
+    const mapped = validRecords.map((r, index) => {
       const modal = Number(r.modal_price) || 0;
       const min = Number(r.min_price) || modal;
       const max = Number(r.max_price) || modal;
@@ -622,6 +648,7 @@ async function fetchFromDataGovIn(state, district, commodity, limit = 200) {
         source: 'data.gov.in (OGD Platform, Ministry of Agriculture)'
       };
     });
+    return sortRecordsByArrivalDateDesc(mapped);
   };
 
   try {
@@ -1094,7 +1121,7 @@ function filterSnapshotRecords(snapRecords, matchType, cleanDistrict, cleanCommo
  * @param {string} [options.date] - Optional date YYYY-MM-DD
  * @param {number} [options.limit] - Max records
  */
-async function getMandiPrices({ state, district, commodity, date, limit = 200, refresh = false }) {
+async function getMandiPrices({ state, district, commodity, date, limit = 500, refresh = false }) {
   if (!state) {
     throw new Error('State is required to retrieve official government mandi prices.');
   }
@@ -1106,12 +1133,24 @@ async function getMandiPrices({ state, district, commodity, date, limit = 200, r
   // Cache key includes state, district, commodity, and date to prevent cross-contamination
   const cacheKey = `${cleanState.toLowerCase()}:${cleanDistrict.toLowerCase()}:${cleanCommodity || 'all'}:${date || 'latest'}`;
   const now = Date.now();
+  const TWELVE_HOURS_MS = 12 * 60 * 60 * 1000;
 
   if (refresh) {
     cache.delete(cacheKey);
   }
 
   const cached = cache.get(cacheKey);
+  let forceLiveBecauseStale = false;
+  if (cached) {
+    const cachedMaxDateStr = extractLatestArrivalDate(cached.records);
+    const cachedMaxDt = parseArrivalDate(cachedMaxDateStr);
+    const arrivalAgeMs = cachedMaxDt ? (now - cachedMaxDt.getTime()) : Infinity;
+    const cacheAgeMs = now - (cached.cachedAt || 0);
+    if (cacheAgeMs > TWELVE_HOURS_MS || (arrivalAgeMs > TWELVE_HOURS_MS && cacheAgeMs > 2 * 60 * 1000)) {
+      forceLiveBecauseStale = true;
+      cache.delete(cacheKey);
+    }
+  }
 
   let resultRecords = null;
   let source = null;
@@ -1122,24 +1161,24 @@ async function getMandiPrices({ state, district, commodity, date, limit = 200, r
   let isOfflineSnapshot = false;
   let snapshotUpdatedAt = null;
 
-  if (!refresh && cached && now < cached.expiresAt) {
-    resultRecords = cached.records;
+  if (!refresh && !forceLiveBecauseStale && cached && now < cached.expiresAt) {
+    resultRecords = sortRecordsByArrivalDateDesc(cached.records);
     source = cached.source;
-    reportDate = cached.reportDate;
+    reportDate = extractLatestArrivalDate(resultRecords) || cached.reportDate;
     cacheStatus = 'HIT';
     cacheAgeSeconds = Math.round((now - (cached.cachedAt || now)) / 1000);
     apiDurationMs = cached.apiDurationMs || null;
     isOfflineSnapshot = Boolean(cached.isOfflineSnapshot);
     snapshotUpdatedAt = cached.snapshotUpdatedAt || null;
   } else {
-    cacheStatus = refresh ? 'BYPASS' : 'MISS';
+    cacheStatus = (refresh || forceLiveBecauseStale) ? 'BYPASS' : 'MISS';
 
-    // 1. Try Primary: data.gov.in
-    const fetchLimit = cleanDistrict === 'all' && !cleanCommodity ? Math.max(limit, 300) : Math.max(limit, 200);
+    // 1. Try Primary: data.gov.in with limit >= 500
+    const fetchLimit = Math.max(limit, 500);
     const dataGovResult = await fetchFromDataGovIn(cleanState, cleanDistrict, cleanCommodity, fetchLimit);
 
     if (dataGovResult && Array.isArray(dataGovResult.records) && dataGovResult.records.length > 0) {
-      resultRecords = dataGovResult.records;
+      resultRecords = sortRecordsByArrivalDateDesc(dataGovResult.records);
       apiDurationMs = dataGovResult.durationMs;
       source = 'data.gov.in (OGD Platform, Ministry of Agriculture)';
       const latestFromRecords = extractLatestArrivalDate(resultRecords);

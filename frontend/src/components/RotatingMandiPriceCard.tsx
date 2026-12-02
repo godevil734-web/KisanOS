@@ -197,7 +197,7 @@ export const RotatingMandiPriceCard: React.FC<RotatingMandiPriceCardProps> = ({
             {priceData?.mandiName || 'सरकारी मंडी'}
           </span>
           <span className="text-[9px] text-slate-400 shrink-0">
-            {priceData?.marketDate || '30/10/2026'}
+            {priceData?.marketDate ? `Rate as of ${priceData.marketDate}` : '—'}
           </span>
         </div>
 

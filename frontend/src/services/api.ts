@@ -37,20 +37,40 @@ async function request<T>(endpoint: string, options: RequestInit = {}): Promise<
     ...(options.headers || {})
   };
 
-  const response = await fetch(`${API_BASE}${endpoint}`, {
-    credentials: 'include',
-    ...options,
-    headers
-  });
-
-  if (!response.ok) {
-    const errorData = await response.json().catch(() => ({ error: 'Request failed' }));
-    const err: any = new Error(errorData.message || errorData.error || `HTTP ${response.status}`);
-    err.code = errorData.error;
-    throw err;
+  const controller = new AbortController();
+  const callerSignal = options.signal;
+  const onCallerAbort = () => controller.abort();
+  if (callerSignal) {
+    if (callerSignal.aborted) {
+      controller.abort();
+    } else {
+      callerSignal.addEventListener('abort', onCallerAbort, { once: true });
+    }
   }
+  const timeoutId = setTimeout(() => controller.abort(), 15000);
 
-  return response.json();
+  try {
+    const response = await fetch(`${API_BASE}${endpoint}`, {
+      credentials: 'include',
+      ...options,
+      signal: controller.signal,
+      headers
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({ error: 'Request failed' }));
+      const err: any = new Error(errorData.message || errorData.error || `HTTP ${response.status}`);
+      err.code = errorData.error;
+      throw err;
+    }
+
+    return response.json();
+  } finally {
+    clearTimeout(timeoutId);
+    if (callerSignal) {
+      callerSignal.removeEventListener('abort', onCallerAbort);
+    }
+  }
 }
 
 export const api = {
@@ -212,9 +232,23 @@ export const api = {
     if (params.district) q.append('district', params.district);
     if (params.commodity) q.append('commodity', params.commodity);
     if (params.date) q.append('date', params.date);
-    if (params.limit) q.append('limit', String(params.limit));
+    q.append('limit', String(params.limit || 500));
     if (params.refresh) q.append('refresh', 'true');
-    return request<MandiPricesResponse>(`/mandi-prices?${q.toString()}`);
+    return request<MandiPricesResponse>(`/mandi-prices?${q.toString()}`, {
+      cache: 'no-store',
+      headers: { 'Cache-Control': 'no-cache, no-store, must-revalidate' }
+    });
+  },
+  getMlForecast: (canonicalMarket: string, commodity: string, signal?: AbortSignal) => {
+    const q = new URLSearchParams({
+      canonical_market: canonicalMarket,
+      commodity
+    });
+    return request<MlForecastResponse>(`/ml-forecast?${q.toString()}`, {
+      cache: 'no-store',
+      signal,
+      headers: { 'Cache-Control': 'no-cache, no-store, must-revalidate' }
+    });
   },
 
   getWeatherForecast: (params?: { lat?: number; lon?: number }) => {
@@ -409,6 +443,22 @@ export interface MandiPricesResponse {
   lastUpdated: string;
   error?: string;
   message?: string;
+}
+
+export interface MlForecastResponse {
+  success: boolean;
+  available?: boolean;
+  reason?: string;
+  message?: string;
+  canonical_market?: string;
+  commodity?: string;
+  district?: string;
+  as_of_date?: string;
+  current_price?: number;
+  predicted_price_t7?: number;
+  predicted_price_t30?: number;
+  arrival_shock_ratio?: number | null;
+  signal?: 'SELL_NOW' | 'HOLD' | 'CRASH_WARNING';
 }
 
 export interface HourlyWeatherPoint {

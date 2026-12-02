@@ -23,6 +23,8 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { api, MandiLocationState, MandiPriceRecord, MandiCommoditySummary, MandiPricesResponse } from '../services/api';
+import { MandiPortalGapDisclaimer } from './MandiPortalGapDisclaimer';
+import { hasPortalGapDisclaimer } from '../config/mandiMarketGovernance';
 
 interface MandiPricesViewProps {
   user: any;
@@ -245,6 +247,21 @@ export const MandiPricesView: React.FC<MandiPricesViewProps> = ({
 
     return list;
   }, [mandiData, searchQuery, selectedGroup]);
+
+  // Check if any visible or searched mandi is flagged for the portal gap disclaimer
+  const activeDisclaimerMarket = useMemo(() => {
+    if (searchQuery.trim() && hasPortalGapDisclaimer(searchQuery)) {
+      return searchQuery.trim();
+    }
+    if (filteredRecords.length > 0) {
+      for (const r of filteredRecords) {
+        if (hasPortalGapDisclaimer(r.market)) {
+          return r.market;
+        }
+      }
+    }
+    return null;
+  }, [searchQuery, filteredRecords]);
 
   // Unique groups for filter chips
   const availableGroups = useMemo(() => {
@@ -733,6 +750,13 @@ export const MandiPricesView: React.FC<MandiPricesViewProps> = ({
       </div>
 
       {/* ------------------------------------------------------------- */}
+      {/* 5.5 PORTAL MIGRATION DISCLAIMER BANNER (FOR TIER-1 LONG-GAP HUBS) */}
+      {/* ------------------------------------------------------------- */}
+      {activeDisclaimerMarket && (
+        <MandiPortalGapDisclaimer marketName={activeDisclaimerMarket} lang={lang} />
+      )}
+
+      {/* ------------------------------------------------------------- */}
       {/* 6. CONTENT AREA: COMMODITY CARDS OR DETAILED MANDI TABLE */}
       {/* ------------------------------------------------------------- */}
 
@@ -1009,9 +1033,17 @@ export const MandiPricesView: React.FC<MandiPricesViewProps> = ({
               <tbody className="divide-y divide-slate-100 font-medium text-slate-800">
                 {filteredRecords.slice(0, 100).map((record) => (
                   <tr key={record.id} className="hover:bg-slate-50/80 transition-colors">
-                    <td className="py-3 px-3 font-bold text-slate-900 flex items-center gap-1.5">
+                    <td className="py-3 px-3 font-bold text-slate-900 flex items-center gap-1.5 flex-wrap">
                       <Landmark className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
                       <span>{record.market}</span>
+                      {hasPortalGapDisclaimer(record.market) && (
+                        <span 
+                          className="inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-amber-100 text-amber-800 border border-amber-300"
+                          title={lang === 'hi' ? 'Agmarknet 2.0 कटओवर: अंतराल में 0-सिंथेटिक डेटा नीति लागू' : 'Agmarknet 2.0 cutover: Zero synthetic data policy'}
+                        >
+                          Agmarknet 2.0
+                        </span>
+                      )}
                     </td>
                     <td className="py-3 px-3 text-slate-600">
                       <div>{record.district}</div>

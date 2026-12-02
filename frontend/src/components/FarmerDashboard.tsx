@@ -55,6 +55,7 @@ import { FarmerProfileView } from './FarmerProfileView';
 import { CropSelectorPortal } from './CropSelectorPortal';
 import { FarmWeatherCard } from './FarmWeatherCard';
 import { RotatingMandiPriceCard } from './RotatingMandiPriceCard';
+import { MandiForecastCard } from './MandiForecastCard';
 import { useFarmLocation } from '../hooks/useFarmLocation';
 import { useFarmWeather } from '../hooks/useFarmWeather';
 import { useFarmerRegisteredCrops } from '../hooks/useFarmerRegisteredCrops';
@@ -1291,7 +1292,12 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({ currentRole, o
       {/* ========================================================================= */}
       {activeTab === 'home' && (
         <div className="space-y-6 animate-fadeIn">
-          
+          {/* ML Price Forecast & Sell/Hold Advisor (Exp C) */}
+          <MandiForecastCard
+            districtHint={farmLocation?.district || user?.district}
+            defaultCommodity={mandiCurrentCrop || 'Potato'}
+          />
+
           {/* Main Question & Action Grid */}
           <div className="space-y-3">
             <h2 className="text-xl sm:text-2xl font-black text-slate-900">

@@ -1,0 +1,1104 @@
+{
+  "metadata": {
+    "experiment": "Step 4 Exp C (Genuine Mandi Arrivals Walk-Forward Ablation)",
+    "date_executed": "2026-12-02T04:44:17.468778",
+    "arrival_coverage": {
+      "total_eligible_rows": 4974293,
+      "weekly_last_non_null": 4658612,
+      "weekly_last_pct": 93.65,
+      "any_arrival_non_null": 4710228,
+      "any_arrival_pct": 94.69,
+      "by_year_non_null_pct": {
+        "2021": 93.39,
+        "2022": 95.18,
+        "2023": 95.28,
+        "2024": 95.31,
+        "2025": 95.83,
+        "2026": 89.86
+      },
+      "wheat_non_null_pct": 97.83
+    }
+  },
+  "results": {
+    "horizon_7": {
+      "walk_forward_folds": {
+        "Fold 1 (2024 H1)": {
+          "exp_a": {
+            "MAE": 147.23,
+            "RMSE": 309.33,
+            "WAPE": 4.16,
+            "DirAcc": 53.35,
+            "count": 434229
+          },
+          "exp_b2": {
+            "MAE": 148.71,
+            "RMSE": 312.12,
+            "MAPE": 6.33,
+            "WAPE": 4.2,
+            "DirAcc": 53.53,
+            "count": 434229
+          },
+          "exp_b2_locked": {
+            "MAE": 148.71,
+            "RMSE": 312.12,
+            "WAPE": 4.2,
+            "DirAcc": 53.53,
+            "count": 434229
+          },
+          "exp_c": {
+            "MAE": 149.0,
+            "RMSE": 312.74,
+            "MAPE": 6.34,
+            "WAPE": 4.21,
+            "DirAcc": 53.05,
+            "count": 434229
+          },
+          "train_seconds": 86.3
+        },
+        "Fold 2 (2024 H2)": {
+          "exp_a": {
+            "MAE": 195.95,
+            "RMSE": 394.82,
+            "WAPE": 4.8,
+            "DirAcc": 51.09,
+            "count": 437962
+          },
+          "exp_b2": {
+            "MAE": 182.6,
+            "RMSE": 363.01,
+            "MAPE": 6.16,
+            "WAPE": 4.47,
+            "DirAcc": 51.24,
+            "count": 437962
+          },
+          "exp_b2_locked": {
+            "MAE": 182.6,
+            "RMSE": 363.01,
+            "WAPE": 4.47,
+            "DirAcc": 51.24,
+            "count": 437962
+          },
+          "exp_c": {
+            "MAE": 183.19,
+            "RMSE": 362.88,
+            "MAPE": 6.17,
+            "WAPE": 4.49,
+            "DirAcc": 51.34,
+            "count": 437962
+          },
+          "train_seconds": 95.2
+        },
+        "Fold 3 (2025 Full)": {
+          "exp_a": {
+            "MAE": 144.35,
+            "RMSE": 334.8,
+            "WAPE": 4.28,
+            "DirAcc": 51.86,
+            "count": 802313
+          },
+          "exp_b2": {
+            "MAE": 144.61,
+            "RMSE": 339.79,
+            "MAPE": 6.08,
+            "WAPE": 4.29,
+            "DirAcc": 51.73,
+            "count": 802313
+          },
+          "exp_b2_locked": {
+            "MAE": 144.61,
+            "RMSE": 339.79,
+            "WAPE": 4.29,
+            "DirAcc": 51.73,
+            "count": 802313
+          },
+          "exp_c": {
+            "MAE": 144.89,
+            "RMSE": 341.23,
+            "MAPE": 6.08,
+            "WAPE": 4.3,
+            "DirAcc": 51.49,
+            "count": 802313
+          },
+          "train_seconds": 117.9
+        },
+        "Holdout (2026 OOT)": {
+          "exp_a": {
+            "MAE": 199.95,
+            "RMSE": 664.76,
+            "WAPE": 7.75,
+            "DirAcc": 39.96,
+            "count": 223360
+          },
+          "exp_b2": {
+            "MAE": 200.03,
+            "RMSE": 673.62,
+            "MAPE": 7.92,
+            "WAPE": 7.75,
+            "DirAcc": 40.53,
+            "count": 223360
+          },
+          "exp_b2_locked": {
+            "MAE": 200.03,
+            "RMSE": 673.62,
+            "WAPE": 7.75,
+            "DirAcc": 40.53,
+            "count": 223360
+          },
+          "exp_c": {
+            "MAE": 199.79,
+            "RMSE": 671.49,
+            "MAPE": 7.91,
+            "WAPE": 7.74,
+            "DirAcc": 39.8,
+            "count": 223360
+          },
+          "train_seconds": 123.5
+        }
+      },
+      "tier2_arrival_observed_subset": {
+        "Fold 1 (2024 H1)": {
+          "count": 412592,
+          "exp_b2_on_tier2": {
+            "MAE": 149.36,
+            "RMSE": 312.35,
+            "MAPE": 6.3,
+            "WAPE": 4.16,
+            "DirAcc": 53.87,
+            "count": 412592
+          },
+          "exp_c_on_tier2": {
+            "MAE": 149.6,
+            "RMSE": 312.99,
+            "MAPE": 6.31,
+            "WAPE": 4.16,
+            "DirAcc": 53.42,
+            "count": 412592
+          }
+        },
+        "Fold 2 (2024 H2)": {
+          "count": 416864,
+          "exp_b2_on_tier2": {
+            "MAE": 184.87,
+            "RMSE": 366.65,
+            "MAPE": 6.15,
+            "WAPE": 4.46,
+            "DirAcc": 51.45,
+            "count": 416864
+          },
+          "exp_c_on_tier2": {
+            "MAE": 185.48,
+            "RMSE": 366.5,
+            "MAPE": 6.16,
+            "WAPE": 4.48,
+            "DirAcc": 51.59,
+            "count": 416864
+          }
+        },
+        "Fold 3 (2025 Full)": {
+          "count": 767279,
+          "exp_b2_on_tier2": {
+            "MAE": 145.07,
+            "RMSE": 340.29,
+            "MAPE": 6.04,
+            "WAPE": 4.26,
+            "DirAcc": 51.98,
+            "count": 767279
+          },
+          "exp_c_on_tier2": {
+            "MAE": 145.35,
+            "RMSE": 341.76,
+            "MAPE": 6.04,
+            "WAPE": 4.27,
+            "DirAcc": 51.75,
+            "count": 767279
+          }
+        },
+        "Holdout (2026 OOT)": {
+          "count": 194414,
+          "exp_b2_on_tier2": {
+            "MAE": 197.61,
+            "RMSE": 702.62,
+            "MAPE": 7.7,
+            "WAPE": 7.64,
+            "DirAcc": 39.69,
+            "count": 194414
+          },
+          "exp_c_on_tier2": {
+            "MAE": 197.36,
+            "RMSE": 700.35,
+            "MAPE": 7.69,
+            "WAPE": 7.63,
+            "DirAcc": 38.85,
+            "count": 194414
+          }
+        }
+      },
+      "holdout_2026_major_crops": {
+        "Wheat": {
+          "exp_a": {
+            "MAE": 45.02,
+            "RMSE": 86.67,
+            "WAPE": 1.82,
+            "DirAcc": 37.68,
+            "count": 58536
+          },
+          "exp_b2": {
+            "MAE": 43.4,
+            "RMSE": 85.47,
+            "WAPE": 1.75,
+            "DirAcc": 39.97,
+            "count": 58536
+          },
+          "exp_c": {
+            "MAE": 43.89,
+            "RMSE": 85.84,
+            "MAPE": 1.75,
+            "WAPE": 1.77,
+            "DirAcc": 37.51,
+            "count": 58536
+          }
+        },
+        "Rice": {
+          "exp_a": {
+            "MAE": 389.84,
+            "RMSE": 1000.42,
+            "WAPE": 13.22,
+            "DirAcc": 44.32,
+            "count": 9766
+          },
+          "exp_b2": {
+            "MAE": 399.46,
+            "RMSE": 1045.15,
+            "WAPE": 13.55,
+            "DirAcc": 44.94,
+            "count": 9766
+          },
+          "exp_c": {
+            "MAE": 402.05,
+            "RMSE": 1047.35,
+            "MAPE": 10.59,
+            "WAPE": 13.63,
+            "DirAcc": 44.92,
+            "count": 9766
+          }
+        },
+        "Potato": {
+          "exp_a": {
+            "MAE": 66.64,
+            "RMSE": 105.93,
+            "WAPE": 10.79,
+            "DirAcc": 26.87,
+            "count": 22135
+          },
+          "exp_b2": {
+            "MAE": 71.88,
+            "RMSE": 108.04,
+            "WAPE": 11.64,
+            "DirAcc": 26.42,
+            "count": 22135
+          },
+          "exp_c": {
+            "MAE": 70.78,
+            "RMSE": 107.29,
+            "MAPE": 11.9,
+            "WAPE": 11.46,
+            "DirAcc": 26.6,
+            "count": 22135
+          }
+        },
+        "Onion": {
+          "exp_a": {
+            "MAE": 175.76,
+            "RMSE": 354.53,
+            "WAPE": 11.05,
+            "DirAcc": 39.96,
+            "count": 10679
+          },
+          "exp_b2": {
+            "MAE": 173.27,
+            "RMSE": 351.88,
+            "WAPE": 10.89,
+            "DirAcc": 41.12,
+            "count": 10679
+          },
+          "exp_c": {
+            "MAE": 173.54,
+            "RMSE": 353.19,
+            "MAPE": 9.66,
+            "WAPE": 10.91,
+            "DirAcc": 40.72,
+            "count": 10679
+          }
+        },
+        "Tomato": {
+          "exp_a": {
+            "MAE": 240.2,
+            "RMSE": 390.6,
+            "WAPE": 15.49,
+            "DirAcc": 39.95,
+            "count": 12007
+          },
+          "exp_b2": {
+            "MAE": 235.94,
+            "RMSE": 383.65,
+            "WAPE": 15.22,
+            "DirAcc": 40.26,
+            "count": 12007
+          },
+          "exp_c": {
+            "MAE": 235.22,
+            "RMSE": 384.05,
+            "MAPE": 15.92,
+            "WAPE": 15.17,
+            "DirAcc": 40.34,
+            "count": 12007
+          }
+        },
+        "Green Chilli": {
+          "exp_a": {
+            "MAE": 377.32,
+            "RMSE": 658.73,
+            "WAPE": 13.51,
+            "DirAcc": 38.69,
+            "count": 11674
+          },
+          "exp_b2": {
+            "MAE": 378.96,
+            "RMSE": 660.99,
+            "WAPE": 13.56,
+            "DirAcc": 38.62,
+            "count": 11674
+          },
+          "exp_c": {
+            "MAE": 378.48,
+            "RMSE": 665.66,
+            "MAPE": 13.55,
+            "WAPE": 13.55,
+            "DirAcc": 38.2,
+            "count": 11674
+          }
+        }
+      },
+      "feature_importances_fold3": [
+        {
+          "feature": "commodity",
+          "importance_gain": 37370.17
+        },
+        {
+          "feature": "canonical_market",
+          "importance_gain": 26378.87
+        },
+        {
+          "feature": "weekofyear",
+          "importance_gain": 18166.42
+        },
+        {
+          "feature": "rolling_mean_7",
+          "importance_gain": 16579.43
+        },
+        {
+          "feature": "modal_price_per_quintal",
+          "importance_gain": 12170.44
+        },
+        {
+          "feature": "variety",
+          "importance_gain": 11864.25
+        },
+        {
+          "feature": "prod_belt_rain_30d",
+          "importance_gain": 8023.77
+        },
+        {
+          "feature": "lag_14",
+          "importance_gain": 7781.18
+        },
+        {
+          "feature": "prod_belt_sm_root_7d",
+          "importance_gain": 6787.13
+        },
+        {
+          "feature": "district_crop_prev_median",
+          "importance_gain": 5818.41
+        },
+        {
+          "feature": "rolling_mean_30",
+          "importance_gain": 4890.6
+        },
+        {
+          "feature": "prod_belt_rain_norm_dev",
+          "importance_gain": 4093.58
+        },
+        {
+          "feature": "month",
+          "importance_gain": 2751.58
+        },
+        {
+          "feature": "lag_30",
+          "importance_gain": 2110.25
+        },
+        {
+          "feature": "radiation_7d_sum",
+          "importance_gain": 1998.76
+        },
+        {
+          "feature": "lag_7",
+          "importance_gain": 1990.38
+        },
+        {
+          "feature": "min_price_per_quintal",
+          "importance_gain": 1818.2
+        },
+        {
+          "feature": "temp_min",
+          "importance_gain": 1569.59
+        },
+        {
+          "feature": "max_price_per_quintal",
+          "importance_gain": 1284.62
+        },
+        {
+          "feature": "rain_7d_sum",
+          "importance_gain": 1131.07
+        },
+        {
+          "feature": "water_balance_30d",
+          "importance_gain": 960.95
+        },
+        {
+          "feature": "rolling_mean_14",
+          "importance_gain": 957.71
+        },
+        {
+          "feature": "sm_root_norm_dev",
+          "importance_gain": 884.57
+        },
+        {
+          "feature": "arrival_shock_ratio",
+          "importance_gain": 781.82
+        },
+        {
+          "feature": "vpd_norm_dev",
+          "importance_gain": 648.97
+        },
+        {
+          "feature": "water_balance_7d",
+          "importance_gain": 395.5
+        },
+        {
+          "feature": "vpd_7d_mean",
+          "importance_gain": 341.64
+        },
+        {
+          "feature": "temp_max",
+          "importance_gain": 254.92
+        },
+        {
+          "feature": "soil_moisture_7_to_28cm_7d",
+          "importance_gain": 195.96
+        },
+        {
+          "feature": "rain_norm_dev",
+          "importance_gain": 182.21
+        },
+        {
+          "feature": "soil_moisture",
+          "importance_gain": 179.9
+        },
+        {
+          "feature": "cold_stress_days_7d",
+          "importance_gain": 149.56
+        },
+        {
+          "feature": "price_spread",
+          "importance_gain": 133.83
+        },
+        {
+          "feature": "et0",
+          "importance_gain": 106.45
+        },
+        {
+          "feature": "spread_ratio",
+          "importance_gain": 93.84
+        },
+        {
+          "feature": "heat_stress_days_7d",
+          "importance_gain": 88.97
+        },
+        {
+          "feature": "rain_30d_sum",
+          "importance_gain": 75.63
+        },
+        {
+          "feature": "dry_spell_days",
+          "importance_gain": 60.14
+        },
+        {
+          "feature": "days_since_last_obs",
+          "importance_gain": 58.76
+        },
+        {
+          "feature": "arrival_prev_month_tonnes",
+          "importance_gain": 31.53
+        },
+        {
+          "feature": "diurnal_range",
+          "importance_gain": 23.89
+        },
+        {
+          "feature": "arrival_last_weekly",
+          "importance_gain": 23.36
+        },
+        {
+          "feature": "heavy_rain_days_7d",
+          "importance_gain": 17.84
+        },
+        {
+          "feature": "arrival_lag_2w",
+          "importance_gain": 17.3
+        },
+        {
+          "feature": "arrival_roll_30d",
+          "importance_gain": 11.94
+        },
+        {
+          "feature": "arrival_roll_14d",
+          "importance_gain": 11.21
+        },
+        {
+          "feature": "precipitation_sum",
+          "importance_gain": 5.77
+        },
+        {
+          "feature": "arrival_roll_7d",
+          "importance_gain": 2.16
+        },
+        {
+          "feature": "is_post_hiatus",
+          "importance_gain": 0.0
+        },
+        {
+          "feature": "is_high_gap_hub",
+          "importance_gain": 0.0
+        },
+        {
+          "feature": "dayofweek",
+          "importance_gain": 0.0
+        }
+      ]
+    },
+    "horizon_30": {
+      "walk_forward_folds": {
+        "Fold 1 (2024 H1)": {
+          "exp_a": {
+            "MAE": 337.85,
+            "RMSE": 576.34,
+            "WAPE": 9.15,
+            "DirAcc": 61.44,
+            "count": 390835
+          },
+          "exp_b2": {
+            "MAE": 345.18,
+            "RMSE": 600.26,
+            "MAPE": 13.04,
+            "WAPE": 9.35,
+            "DirAcc": 63.16,
+            "count": 390835
+          },
+          "exp_b2_locked": {
+            "MAE": 345.18,
+            "RMSE": 600.26,
+            "WAPE": 9.35,
+            "DirAcc": 63.16,
+            "count": 390835
+          },
+          "exp_c": {
+            "MAE": 337.06,
+            "RMSE": 579.73,
+            "MAPE": 12.88,
+            "WAPE": 9.13,
+            "DirAcc": 63.49,
+            "count": 390835
+          },
+          "train_seconds": 64.0
+        },
+        "Fold 2 (2024 H2)": {
+          "exp_a": {
+            "MAE": 463.97,
+            "RMSE": 889.18,
+            "WAPE": 11.4,
+            "DirAcc": 57.63,
+            "count": 400233
+          },
+          "exp_b2": {
+            "MAE": 447.34,
+            "RMSE": 814.14,
+            "MAPE": 13.44,
+            "WAPE": 11.0,
+            "DirAcc": 57.4,
+            "count": 400233
+          },
+          "exp_b2_locked": {
+            "MAE": 447.34,
+            "RMSE": 814.14,
+            "WAPE": 11.0,
+            "DirAcc": 57.4,
+            "count": 400233
+          },
+          "exp_c": {
+            "MAE": 445.85,
+            "RMSE": 809.91,
+            "MAPE": 13.43,
+            "WAPE": 10.96,
+            "DirAcc": 57.61,
+            "count": 400233
+          },
+          "train_seconds": 76.6
+        },
+        "Fold 3 (2025 Full)": {
+          "exp_a": {
+            "MAE": 309.35,
+            "RMSE": 649.55,
+            "WAPE": 9.17,
+            "DirAcc": 60.71,
+            "count": 663477
+          },
+          "exp_b2": {
+            "MAE": 314.9,
+            "RMSE": 674.97,
+            "MAPE": 12.13,
+            "WAPE": 9.34,
+            "DirAcc": 60.21,
+            "count": 663477
+          },
+          "exp_b2_locked": {
+            "MAE": 314.9,
+            "RMSE": 674.97,
+            "WAPE": 9.34,
+            "DirAcc": 60.21,
+            "count": 663477
+          },
+          "exp_c": {
+            "MAE": 314.02,
+            "RMSE": 682.19,
+            "MAPE": 12.15,
+            "WAPE": 9.31,
+            "DirAcc": 59.94,
+            "count": 663477
+          },
+          "train_seconds": 77.9
+        },
+        "Holdout (2026 OOT)": {
+          "exp_a": {
+            "MAE": 316.02,
+            "RMSE": 805.56,
+            "WAPE": 12.44,
+            "DirAcc": 50.06,
+            "count": 152393
+          },
+          "exp_b2": {
+            "MAE": 318.75,
+            "RMSE": 808.33,
+            "MAPE": 14.89,
+            "WAPE": 12.54,
+            "DirAcc": 49.96,
+            "count": 152393
+          },
+          "exp_b2_locked": {
+            "MAE": 318.75,
+            "RMSE": 808.33,
+            "WAPE": 12.54,
+            "DirAcc": 49.96,
+            "count": 152393
+          },
+          "exp_c": {
+            "MAE": 317.47,
+            "RMSE": 808.94,
+            "MAPE": 14.7,
+            "WAPE": 12.49,
+            "DirAcc": 49.59,
+            "count": 152393
+          },
+          "train_seconds": 90.2
+        }
+      },
+      "tier2_arrival_observed_subset": {
+        "Fold 1 (2024 H1)": {
+          "count": 372464,
+          "exp_b2_on_tier2": {
+            "MAE": 349.02,
+            "RMSE": 604.75,
+            "MAPE": 13.05,
+            "WAPE": 9.3,
+            "DirAcc": 63.61,
+            "count": 372464
+          },
+          "exp_c_on_tier2": {
+            "MAE": 340.65,
+            "RMSE": 583.73,
+            "MAPE": 12.88,
+            "WAPE": 9.08,
+            "DirAcc": 63.88,
+            "count": 372464
+          }
+        },
+        "Fold 2 (2024 H2)": {
+          "count": 382714,
+          "exp_b2_on_tier2": {
+            "MAE": 455.19,
+            "RMSE": 825.04,
+            "MAPE": 13.53,
+            "WAPE": 11.04,
+            "DirAcc": 57.6,
+            "count": 382714
+          },
+          "exp_c_on_tier2": {
+            "MAE": 453.68,
+            "RMSE": 820.76,
+            "MAPE": 13.53,
+            "WAPE": 11.01,
+            "DirAcc": 57.82,
+            "count": 382714
+          }
+        },
+        "Fold 3 (2025 Full)": {
+          "count": 637786,
+          "exp_b2_on_tier2": {
+            "MAE": 317.77,
+            "RMSE": 680.31,
+            "MAPE": 12.12,
+            "WAPE": 9.32,
+            "DirAcc": 60.39,
+            "count": 637786
+          },
+          "exp_c_on_tier2": {
+            "MAE": 316.93,
+            "RMSE": 687.74,
+            "MAPE": 12.14,
+            "WAPE": 9.3,
+            "DirAcc": 60.11,
+            "count": 637786
+          }
+        },
+        "Holdout (2026 OOT)": {
+          "count": 133786,
+          "exp_b2_on_tier2": {
+            "MAE": 318.33,
+            "RMSE": 837.54,
+            "MAPE": 14.97,
+            "WAPE": 12.53,
+            "DirAcc": 49.03,
+            "count": 133786
+          },
+          "exp_c_on_tier2": {
+            "MAE": 316.8,
+            "RMSE": 838.0,
+            "MAPE": 14.77,
+            "WAPE": 12.47,
+            "DirAcc": 48.65,
+            "count": 133786
+          }
+        }
+      },
+      "holdout_2026_major_crops": {
+        "Wheat": {
+          "exp_a": {
+            "MAE": 78.18,
+            "RMSE": 110.88,
+            "WAPE": 3.15,
+            "DirAcc": 48.88,
+            "count": 42244
+          },
+          "exp_b2": {
+            "MAE": 79.34,
+            "RMSE": 113.14,
+            "WAPE": 3.19,
+            "DirAcc": 48.59,
+            "count": 42244
+          },
+          "exp_c": {
+            "MAE": 79.78,
+            "RMSE": 113.56,
+            "MAPE": 3.19,
+            "WAPE": 3.21,
+            "DirAcc": 47.87,
+            "count": 42244
+          }
+        },
+        "Rice": {
+          "exp_a": {
+            "MAE": 436.97,
+            "RMSE": 1083.65,
+            "WAPE": 14.8,
+            "DirAcc": 50.74,
+            "count": 6049
+          },
+          "exp_b2": {
+            "MAE": 439.16,
+            "RMSE": 1092.78,
+            "WAPE": 14.87,
+            "DirAcc": 50.16,
+            "count": 6049
+          },
+          "exp_c": {
+            "MAE": 440.2,
+            "RMSE": 1100.25,
+            "MAPE": 11.62,
+            "WAPE": 14.91,
+            "DirAcc": 48.72,
+            "count": 6049
+          }
+        },
+        "Potato": {
+          "exp_a": {
+            "MAE": 176.51,
+            "RMSE": 211.01,
+            "WAPE": 29.22,
+            "DirAcc": 32.77,
+            "count": 16852
+          },
+          "exp_b2": {
+            "MAE": 181.11,
+            "RMSE": 213.05,
+            "WAPE": 29.98,
+            "DirAcc": 32.32,
+            "count": 16852
+          },
+          "exp_c": {
+            "MAE": 174.85,
+            "RMSE": 204.32,
+            "MAPE": 31.03,
+            "WAPE": 28.95,
+            "DirAcc": 32.35,
+            "count": 16852
+          }
+        },
+        "Onion": {
+          "exp_a": {
+            "MAE": 368.67,
+            "RMSE": 606.5,
+            "WAPE": 22.03,
+            "DirAcc": 58.0,
+            "count": 7177
+          },
+          "exp_b2": {
+            "MAE": 369.94,
+            "RMSE": 608.16,
+            "WAPE": 22.11,
+            "DirAcc": 59.69,
+            "count": 7177
+          },
+          "exp_c": {
+            "MAE": 370.16,
+            "RMSE": 607.72,
+            "MAPE": 18.38,
+            "WAPE": 22.12,
+            "DirAcc": 59.01,
+            "count": 7177
+          }
+        },
+        "Tomato": {
+          "exp_a": {
+            "MAE": 419.85,
+            "RMSE": 575.65,
+            "WAPE": 27.44,
+            "DirAcc": 57.03,
+            "count": 8047
+          },
+          "exp_b2": {
+            "MAE": 399.09,
+            "RMSE": 542.2,
+            "WAPE": 26.09,
+            "DirAcc": 56.7,
+            "count": 8047
+          },
+          "exp_c": {
+            "MAE": 393.75,
+            "RMSE": 534.9,
+            "MAPE": 28.85,
+            "WAPE": 25.74,
+            "DirAcc": 56.69,
+            "count": 8047
+          }
+        },
+        "Green Chilli": {
+          "exp_a": {
+            "MAE": 702.6,
+            "RMSE": 979.19,
+            "WAPE": 26.32,
+            "DirAcc": 56.98,
+            "count": 7942
+          },
+          "exp_b2": {
+            "MAE": 742.49,
+            "RMSE": 1010.92,
+            "WAPE": 27.81,
+            "DirAcc": 56.61,
+            "count": 7942
+          },
+          "exp_c": {
+            "MAE": 730.07,
+            "RMSE": 1000.42,
+            "MAPE": 29.37,
+            "WAPE": 27.35,
+            "DirAcc": 56.95,
+            "count": 7942
+          }
+        }
+      },
+      "feature_importances_fold3": [
+        {
+          "feature": "commodity",
+          "importance_gain": 368531.66
+        },
+        {
+          "feature": "weekofyear",
+          "importance_gain": 162838.97
+        },
+        {
+          "feature": "canonical_market",
+          "importance_gain": 140409.32
+        },
+        {
+          "feature": "modal_price_per_quintal",
+          "importance_gain": 112012.23
+        },
+        {
+          "feature": "prod_belt_rain_30d",
+          "importance_gain": 95005.84
+        },
+        {
+          "feature": "variety",
+          "importance_gain": 89290.35
+        },
+        {
+          "feature": "rolling_mean_14",
+          "importance_gain": 71081.39
+        },
+        {
+          "feature": "prod_belt_sm_root_7d",
+          "importance_gain": 48603.46
+        },
+        {
+          "feature": "max_price_per_quintal",
+          "importance_gain": 27839.99
+        },
+        {
+          "feature": "lag_7",
+          "importance_gain": 26740.83
+        },
+        {
+          "feature": "rolling_mean_30",
+          "importance_gain": 25877.74
+        },
+        {
+          "feature": "month",
+          "importance_gain": 24277.31
+        },
+        {
+          "feature": "lag_30",
+          "importance_gain": 24198.43
+        },
+        {
+          "feature": "rolling_mean_7",
+          "importance_gain": 14188.59
+        },
+        {
+          "feature": "vpd_norm_dev",
+          "importance_gain": 11066.77
+        },
+        {
+          "feature": "water_balance_30d",
+          "importance_gain": 10391.25
+        },
+        {
+          "feature": "min_price_per_quintal",
+          "importance_gain": 10040.06
+        },
+        {
+          "feature": "prod_belt_rain_norm_dev",
+          "importance_gain": 10022.9
+        },
+        {
+          "feature": "lag_14",
+          "importance_gain": 8312.6
+        },
+        {
+          "feature": "sm_root_norm_dev",
+          "importance_gain": 5472.21
+        },
+        {
+          "feature": "district_crop_prev_median",
+          "importance_gain": 5042.82
+        },
+        {
+          "feature": "rain_norm_dev",
+          "importance_gain": 1059.31
+        },
+        {
+          "feature": "arrival_shock_ratio",
+          "importance_gain": 684.38
+        },
+        {
+          "feature": "rain_30d_sum",
+          "importance_gain": 463.72
+        },
+        {
+          "feature": "dry_spell_days",
+          "importance_gain": 288.65
+        },
+        {
+          "feature": "soil_moisture_7_to_28cm_7d",
+          "importance_gain": 164.15
+        },
+        {
+          "feature": "price_spread",
+          "importance_gain": 145.9
+        },
+        {
+          "feature": "arrival_prev_month_tonnes",
+          "importance_gain": 83.94
+        },
+        {
+          "feature": "spread_ratio",
+          "importance_gain": 52.39
+        },
+        {
+          "feature": "arrival_last_weekly",
+          "importance_gain": 37.95
+        },
+        {
+          "feature": "arrival_roll_14d",
+          "importance_gain": 28.45
+        },
+        {
+          "feature": "arrival_roll_30d",
+          "importance_gain": 7.51
+        },
+        {
+          "feature": "days_since_last_obs",
+          "importance_gain": 0.0
+        },
+        {
+          "feature": "is_post_hiatus",
+          "importance_gain": 0.0
+        },
+        {
+          "feature": "is_high_gap_hub",
+          "importance_gain": 0.0
+        },
+        {
+          "feature": "dayofweek",
+          "importance_gain": 0.0
+        },
+        {
+          "feature": "arrival_lag_2w",
+          "importance_gain": 0.0
+        },
+        {
+          "feature": "arrival_roll_7d",
+          "importance_gain": 0.0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1067 @@
+[
+  {
+    "canonical_market": "up::agra::achnera_apmc",
+    "label": "Achnera APMC",
+    "district": "Agra"
+  },
+  {
+    "canonical_market": "up::agra::agra_apmc",
+    "label": "Agra APMC",
+    "district": "Agra"
+  },
+  {
+    "canonical_market": "up::agra::fatehabad_apmc",
+    "label": "Fatehabad APMC",
+    "district": "Agra"
+  },
+  {
+    "canonical_market": "up::agra::fatehpur_sikri_apmc",
+    "label": "Fatehpur Sikri APMC",
+    "district": "Agra"
+  },
+  {
+    "canonical_market": "up::agra::jagnair_apmc",
+    "label": "Jagnair APMC",
+    "district": "Agra"
+  },
+  {
+    "canonical_market": "up::agra::khairagarh_apmc",
+    "label": "Khairagarh APMC",
+    "district": "Agra"
+  },
+  {
+    "canonical_market": "up::agra::samsabad_apmc",
+    "label": "Samsabad APMC",
+    "district": "Agra"
+  },
+  {
+    "canonical_market": "up::aligarh::aligarh_apmc",
+    "label": "Aligarh APMC",
+    "district": "Aligarh"
+  },
+  {
+    "canonical_market": "up::aligarh::atrauli_apmc",
+    "label": "Atrauli APMC",
+    "district": "Aligarh"
+  },
+  {
+    "canonical_market": "up::aligarh::charra_apmc",
+    "label": "Charra APMC",
+    "district": "Aligarh"
+  },
+  {
+    "canonical_market": "up::aligarh::khair_apmc",
+    "label": "Khair APMC",
+    "district": "Aligarh"
+  },
+  {
+    "canonical_market": "up::ambedkarnagar::akbarpur_apmc",
+    "label": "Akbarpur APMC",
+    "district": "Ambedkarnagar"
+  },
+  {
+    "canonical_market": "up::amethi::sultanpur_apmc",
+    "label": "Sultanpur APMC",
+    "district": "Amethi"
+  },
+  {
+    "canonical_market": "up::amroha::amroha_apmc",
+    "label": "Amroha APMC",
+    "district": "Amroha"
+  },
+  {
+    "canonical_market": "up::amroha::hasanpur_apmc",
+    "label": "Hasanpur APMC",
+    "district": "Amroha"
+  },
+  {
+    "canonical_market": "up::auraiya::achalda_apmc",
+    "label": "Achalda APMC",
+    "district": "Auraiya"
+  },
+  {
+    "canonical_market": "up::auraiya::auraiya_apmc",
+    "label": "Auraiya APMC",
+    "district": "Auraiya"
+  },
+  {
+    "canonical_market": "up::auraiya::dibiapur_apmc",
+    "label": "Dibiapur APMC",
+    "district": "Auraiya"
+  },
+  {
+    "canonical_market": "up::ayodhya::ayodhya_apmc",
+    "label": "Ayodhya APMC",
+    "district": "Ayodhya"
+  },
+  {
+    "canonical_market": "up::ayodhya::faizabad_apmc",
+    "label": "Faizabad APMC",
+    "district": "Ayodhya"
+  },
+  {
+    "canonical_market": "up::ayodhya::rudauli_apmc",
+    "label": "Rudauli APMC",
+    "district": "Ayodhya"
+  },
+  {
+    "canonical_market": "up::azamgarh::azamgarh_apmc",
+    "label": "Azamgarh APMC",
+    "district": "Azamgarh"
+  },
+  {
+    "canonical_market": "up::badaun::babrala_apmc",
+    "label": "Babrala APMC",
+    "district": "Badaun"
+  },
+  {
+    "canonical_market": "up::badaun::badayoun_apmc",
+    "label": "Badayoun APMC",
+    "district": "Badaun"
+  },
+  {
+    "canonical_market": "up::badaun::bilsi_apmc",
+    "label": "Bilsi APMC",
+    "district": "Badaun"
+  },
+  {
+    "canonical_market": "up::badaun::bisoli_apmc",
+    "label": "Bisoli APMC",
+    "district": "Badaun"
+  },
+  {
+    "canonical_market": "up::badaun::shahaswan_apmc",
+    "label": "Shahaswan APMC",
+    "district": "Badaun"
+  },
+  {
+    "canonical_market": "up::badaun::ujhani_apmc",
+    "label": "Ujhani APMC",
+    "district": "Badaun"
+  },
+  {
+    "canonical_market": "up::baghpat::bagpat_apmc",
+    "label": "Bagpat APMC",
+    "district": "Baghpat"
+  },
+  {
+    "canonical_market": "up::baghpat::baraut_apmc",
+    "label": "Baraut APMC",
+    "district": "Baghpat"
+  },
+  {
+    "canonical_market": "up::baghpat::khekda_apmc",
+    "label": "Khekda APMC",
+    "district": "Baghpat"
+  },
+  {
+    "canonical_market": "up::bahraich::bahraich_apmc",
+    "label": "Bahraich APMC",
+    "district": "Bahraich"
+  },
+  {
+    "canonical_market": "up::bahraich::naanpara_apmc",
+    "label": "Naanpara APMC",
+    "district": "Bahraich"
+  },
+  {
+    "canonical_market": "up::ballia::ballia_apmc",
+    "label": "Ballia APMC",
+    "district": "Ballia"
+  },
+  {
+    "canonical_market": "up::ballia::chitwadagaon_apmc",
+    "label": "Chitwadagaon APMC",
+    "district": "Ballia"
+  },
+  {
+    "canonical_market": "up::ballia::rasda_apmc",
+    "label": "Rasda APMC",
+    "district": "Ballia"
+  },
+  {
+    "canonical_market": "up::ballia::vilthararoad_apmc",
+    "label": "Vilthararoad APMC",
+    "district": "Ballia"
+  },
+  {
+    "canonical_market": "up::balrampur::balrampur_apmc",
+    "label": "Balrampur APMC",
+    "district": "Balrampur"
+  },
+  {
+    "canonical_market": "up::balrampur::panchpedwa_apmc",
+    "label": "Panchpedwa APMC",
+    "district": "Balrampur"
+  },
+  {
+    "canonical_market": "up::balrampur::tulsipur_apmc",
+    "label": "Tulsipur APMC",
+    "district": "Balrampur"
+  },
+  {
+    "canonical_market": "up::banda::atarra_apmc",
+    "label": "Atarra APMC",
+    "district": "Banda"
+  },
+  {
+    "canonical_market": "up::banda::banda_apmc",
+    "label": "Banda APMC",
+    "district": "Banda"
+  },
+  {
+    "canonical_market": "up::barabanki::barabanki_apmc",
+    "label": "Barabanki APMC",
+    "district": "Barabanki"
+  },
+  {
+    "canonical_market": "up::barabanki::safdarganj_apmc",
+    "label": "Safdarganj APMC",
+    "district": "Barabanki"
+  },
+  {
+    "canonical_market": "up::bareilly::anwala_apmc",
+    "label": "Anwala APMC",
+    "district": "Bareilly"
+  },
+  {
+    "canonical_market": "up::bareilly::baheri_apmc",
+    "label": "Baheri APMC",
+    "district": "Bareilly"
+  },
+  {
+    "canonical_market": "up::bareilly::bareilly_apmc",
+    "label": "Bareilly APMC",
+    "district": "Bareilly"
+  },
+  {
+    "canonical_market": "up::basti::basti_apmc",
+    "label": "Basti APMC",
+    "district": "Basti"
+  },
+  {
+    "canonical_market": "up::bhadohi_sant_ravi_nagar::gopiganj_apmc",
+    "label": "Gopiganj APMC",
+    "district": "Bhadohi(Sant Ravi Nagar)"
+  },
+  {
+    "canonical_market": "up::bijnor::bijnaur_apmc",
+    "label": "Bijnaur APMC",
+    "district": "Bijnor"
+  },
+  {
+    "canonical_market": "up::bijnor::chaandpur_apmc",
+    "label": "Chaandpur APMC",
+    "district": "Bijnor"
+  },
+  {
+    "canonical_market": "up::bijnor::haldaur_apmc",
+    "label": "Haldaur APMC",
+    "district": "Bijnor"
+  },
+  {
+    "canonical_market": "up::bijnor::kiratpur_apmc",
+    "label": "Kiratpur APMC",
+    "district": "Bijnor"
+  },
+  {
+    "canonical_market": "up::bijnor::najibabad_apmc",
+    "label": "Najibabad APMC",
+    "district": "Bijnor"
+  },
+  {
+    "canonical_market": "up::bulandshahar::anoop_shahar_apmc",
+    "label": "Anoop Shahar APMC",
+    "district": "Bulandshahar"
+  },
+  {
+    "canonical_market": "up::bulandshahar::buland_shahr_apmc",
+    "label": "Buland Shahr APMC",
+    "district": "Bulandshahar"
+  },
+  {
+    "canonical_market": "up::bulandshahar::divai_apmc",
+    "label": "Divai APMC",
+    "district": "Bulandshahar"
+  },
+  {
+    "canonical_market": "up::bulandshahar::gulavati_apmc",
+    "label": "Gulavati APMC",
+    "district": "Bulandshahar"
+  },
+  {
+    "canonical_market": "up::bulandshahar::jahangirabad_apmc",
+    "label": "Jahangirabad APMC",
+    "district": "Bulandshahar"
+  },
+  {
+    "canonical_market": "up::bulandshahar::khurja_apmc",
+    "label": "Khurja APMC",
+    "district": "Bulandshahar"
+  },
+  {
+    "canonical_market": "up::bulandshahar::sikanderabad_apmc",
+    "label": "Sikanderabad APMC",
+    "district": "Bulandshahar"
+  },
+  {
+    "canonical_market": "up::bulandshahar::sikarpur_apmc",
+    "label": "Sikarpur APMC",
+    "district": "Bulandshahar"
+  },
+  {
+    "canonical_market": "up::bulandshahar::siyana_apmc",
+    "label": "Siyana APMC",
+    "district": "Bulandshahar"
+  },
+  {
+    "canonical_market": "up::chandauli::chandoli_apmc",
+    "label": "Chandoli APMC",
+    "district": "Chandauli"
+  },
+  {
+    "canonical_market": "up::chitrakut::karvi_apmc",
+    "label": "Karvi APMC",
+    "district": "Chitrakut"
+  },
+  {
+    "canonical_market": "up::deoria::devariya_apmc",
+    "label": "Devariya APMC",
+    "district": "Deoria"
+  },
+  {
+    "canonical_market": "up::etah::aliganj_apmc",
+    "label": "Aliganj APMC",
+    "district": "Etah"
+  },
+  {
+    "canonical_market": "up::etah::awagarh_apmc",
+    "label": "Awagarh APMC",
+    "district": "Etah"
+  },
+  {
+    "canonical_market": "up::etah::etah_apmc",
+    "label": "Etah APMC",
+    "district": "Etah"
+  },
+  {
+    "canonical_market": "up::etawah::bharthna_apmc",
+    "label": "Bharthna APMC",
+    "district": "Etawah"
+  },
+  {
+    "canonical_market": "up::etawah::etawah_apmc",
+    "label": "Etawah APMC",
+    "district": "Etawah"
+  },
+  {
+    "canonical_market": "up::etawah::jasvantnagar_apmc",
+    "label": "Jasvantnagar APMC",
+    "district": "Etawah"
+  },
+  {
+    "canonical_market": "up::farukhabad::farukhabad_apmc",
+    "label": "Farukhabad APMC",
+    "district": "Farukhabad"
+  },
+  {
+    "canonical_market": "up::farukhabad::kamlaganj_apmc",
+    "label": "Kamlaganj APMC",
+    "district": "Farukhabad"
+  },
+  {
+    "canonical_market": "up::farukhabad::kayamganj_apmc",
+    "label": "Kayamganj APMC",
+    "district": "Farukhabad"
+  },
+  {
+    "canonical_market": "up::farukhabad::mohamadabad_apmc",
+    "label": "Mohamadabad APMC",
+    "district": "Farukhabad"
+  },
+  {
+    "canonical_market": "up::fatehpur::bindki_apmc",
+    "label": "Bindki APMC",
+    "district": "Fatehpur"
+  },
+  {
+    "canonical_market": "up::fatehpur::fatehpur_apmc",
+    "label": "Fatehpur APMC",
+    "district": "Fatehpur"
+  },
+  {
+    "canonical_market": "up::fatehpur::jahanabad_apmc",
+    "label": "Jahanabad APMC",
+    "district": "Fatehpur"
+  },
+  {
+    "canonical_market": "up::fatehpur::khaga_apmc",
+    "label": "Khaga APMC",
+    "district": "Fatehpur"
+  },
+  {
+    "canonical_market": "up::firozabad::firozabad_apmc",
+    "label": "Firozabad APMC",
+    "district": "Firozabad"
+  },
+  {
+    "canonical_market": "up::firozabad::shikohabad_apmc",
+    "label": "Shikohabad APMC",
+    "district": "Firozabad"
+  },
+  {
+    "canonical_market": "up::firozabad::tundla_apmc",
+    "label": "Tundla APMC",
+    "district": "Firozabad"
+  },
+  {
+    "canonical_market": "up::gautam_budh_nagar::dadri_apmc",
+    "label": "DADRI APMC",
+    "district": "Gautam Budh Nagar"
+  },
+  {
+    "canonical_market": "up::gautam_budh_nagar::dankaur_apmc",
+    "label": "Dankaur APMC",
+    "district": "Gautam Budh Nagar"
+  },
+  {
+    "canonical_market": "up::ghaziabad::ghaziabad_apmc",
+    "label": "Ghaziabad APMC",
+    "district": "Ghaziabad"
+  },
+  {
+    "canonical_market": "up::ghaziabad::hapur_apmc",
+    "label": "Hapur APMC",
+    "district": "Ghaziabad"
+  },
+  {
+    "canonical_market": "up::ghaziabad::muradnagar_apmc",
+    "label": "Muradnagar APMC",
+    "district": "Ghaziabad"
+  },
+  {
+    "canonical_market": "up::ghaziabad::noida_apmc",
+    "label": "Noida APMC",
+    "district": "Ghaziabad"
+  },
+  {
+    "canonical_market": "up::ghazipur::gazipur_apmc",
+    "label": "Gazipur APMC",
+    "district": "Ghazipur"
+  },
+  {
+    "canonical_market": "up::ghazipur::jamanian_apmc",
+    "label": "Jamanian APMC",
+    "district": "Ghazipur"
+  },
+  {
+    "canonical_market": "up::ghazipur::jangipura_apmc",
+    "label": "Jangipura APMC",
+    "district": "Ghazipur"
+  },
+  {
+    "canonical_market": "up::ghazipur::yusufpur_apmc",
+    "label": "Yusufpur APMC",
+    "district": "Ghazipur"
+  },
+  {
+    "canonical_market": "up::gonda::colonelganj_apmc",
+    "label": "Colonelganj APMC",
+    "district": "Gonda"
+  },
+  {
+    "canonical_market": "up::gonda::gonda_apmc",
+    "label": "Gonda APMC",
+    "district": "Gonda"
+  },
+  {
+    "canonical_market": "up::gonda::nawabganj_apmc",
+    "label": "Nawabganj APMC",
+    "district": "Gonda"
+  },
+  {
+    "canonical_market": "up::gorakhpur::chorichora_apmc",
+    "label": "Chorichora APMC",
+    "district": "Gorakhpur"
+  },
+  {
+    "canonical_market": "up::gorakhpur::gorakhpur_apmc",
+    "label": "Gorakhpur APMC",
+    "district": "Gorakhpur"
+  },
+  {
+    "canonical_market": "up::hamirpur::bharuasumerpur_apmc",
+    "label": "Bharuasumerpur APMC",
+    "district": "Hamirpur"
+  },
+  {
+    "canonical_market": "up::hamirpur::muskara_apmc",
+    "label": "Muskara APMC",
+    "district": "Hamirpur"
+  },
+  {
+    "canonical_market": "up::hardoi::hardoi_apmc",
+    "label": "Hardoi APMC",
+    "district": "Hardoi"
+  },
+  {
+    "canonical_market": "up::hardoi::madhoganj_apmc",
+    "label": "Madhoganj APMC",
+    "district": "Hardoi"
+  },
+  {
+    "canonical_market": "up::hardoi::sandi_apmc",
+    "label": "Sandi APMC",
+    "district": "Hardoi"
+  },
+  {
+    "canonical_market": "up::hardoi::sandila_apmc",
+    "label": "Sandila APMC",
+    "district": "Hardoi"
+  },
+  {
+    "canonical_market": "up::hardoi::shahabad_new_mandi_apmc",
+    "label": "Shahabad(New Mandi) APMC",
+    "district": "Hardoi"
+  },
+  {
+    "canonical_market": "up::hathras::haathras_apmc",
+    "label": "Haathras APMC",
+    "district": "Hathras"
+  },
+  {
+    "canonical_market": "up::hathras::shadabad_apmc",
+    "label": "Shadabad APMC",
+    "district": "Hathras"
+  },
+  {
+    "canonical_market": "up::hathras::sikandraraau_apmc",
+    "label": "Sikandraraau APMC",
+    "district": "Hathras"
+  },
+  {
+    "canonical_market": "up::jalaun_orai::jalaun_apmc",
+    "label": "Jalaun APMC",
+    "district": "Jalaun (Orai)"
+  },
+  {
+    "canonical_market": "up::jalaun_orai::kalpi_apmc",
+    "label": "Kalpi APMC",
+    "district": "Jalaun (Orai)"
+  },
+  {
+    "canonical_market": "up::jalaun_orai::konch_apmc",
+    "label": "Konch APMC",
+    "district": "Jalaun (Orai)"
+  },
+  {
+    "canonical_market": "up::jalaun_orai::madhogarh_apmc",
+    "label": "Madhogarh APMC",
+    "district": "Jalaun (Orai)"
+  },
+  {
+    "canonical_market": "up::jalaun_orai::orai_apmc",
+    "label": "Orai APMC",
+    "district": "Jalaun (Orai)"
+  },
+  {
+    "canonical_market": "up::jaunpur::jaunpur_apmc",
+    "label": "Jaunpur APMC",
+    "district": "Jaunpur"
+  },
+  {
+    "canonical_market": "up::jaunpur::mugrabaadshahpur_apmc",
+    "label": "Mugrabaadshahpur APMC",
+    "district": "Jaunpur"
+  },
+  {
+    "canonical_market": "up::jaunpur::shahganj_apmc",
+    "label": "Shahganj APMC",
+    "district": "Jaunpur"
+  },
+  {
+    "canonical_market": "up::jhansi::baruwasagar_apmc",
+    "label": "Baruwasagar APMC",
+    "district": "Jhansi"
+  },
+  {
+    "canonical_market": "up::jhansi::gurusarai_apmc",
+    "label": "Gurusarai APMC",
+    "district": "Jhansi"
+  },
+  {
+    "canonical_market": "up::jhansi::jhansi_apmc",
+    "label": "Jhansi APMC",
+    "district": "Jhansi"
+  },
+  {
+    "canonical_market": "up::jhansi::jhansi_grain_apmc",
+    "label": "Jhansi Grain APMC",
+    "district": "Jhansi"
+  },
+  {
+    "canonical_market": "up::jhansi::mauranipur_apmc",
+    "label": "Mauranipur APMC",
+    "district": "Jhansi"
+  },
+  {
+    "canonical_market": "up::jhansi::moth_apmc",
+    "label": "Moth APMC",
+    "district": "Jhansi"
+  },
+  {
+    "canonical_market": "up::kannuj::chhibramau_apmc",
+    "label": "Chhibramau APMC",
+    "district": "Kannuj"
+  },
+  {
+    "canonical_market": "up::kannuj::kannauj_apmc",
+    "label": "Kannauj APMC",
+    "district": "Kannuj"
+  },
+  {
+    "canonical_market": "up::kanpur::baripaal_apmc",
+    "label": "Baripaal APMC",
+    "district": "Kanpur"
+  },
+  {
+    "canonical_market": "up::kanpur::choubepur_apmc",
+    "label": "Choubepur APMC",
+    "district": "Kanpur"
+  },
+  {
+    "canonical_market": "up::kanpur::kanpur_grain_apmc",
+    "label": "Kanpur(Grain) APMC",
+    "district": "Kanpur"
+  },
+  {
+    "canonical_market": "up::kanpur::uttaripura_apmc",
+    "label": "Uttaripura APMC",
+    "district": "Kanpur"
+  },
+  {
+    "canonical_market": "up::kanpur::varipaal_apmc",
+    "label": "Varipaal APMC",
+    "district": "Kanpur"
+  },
+  {
+    "canonical_market": "up::kanpur_dehat::pukharayan_apmc",
+    "label": "Pukharayan APMC",
+    "district": "Kanpur Dehat"
+  },
+  {
+    "canonical_market": "up::kanpur_dehat::rura_apmc",
+    "label": "Rura APMC",
+    "district": "Kanpur Dehat"
+  },
+  {
+    "canonical_market": "up::kasganj::kasganj_apmc",
+    "label": "Kasganj APMC",
+    "district": "Kasganj"
+  },
+  {
+    "canonical_market": "up::kaushambi::manjhanpur_apmc",
+    "label": "Manjhanpur APMC",
+    "district": "Kaushambi"
+  },
+  {
+    "canonical_market": "up::khiri_lakhimpur::maigalganj_apmc",
+    "label": "Maigalganj APMC",
+    "district": "Khiri (Lakhimpur)"
+  },
+  {
+    "canonical_market": "up::khiri_lakhimpur::mohammdi_apmc",
+    "label": "Mohammdi APMC",
+    "district": "Khiri (Lakhimpur)"
+  },
+  {
+    "canonical_market": "up::khiri_lakhimpur::tikonia_apmc",
+    "label": "Tikonia APMC",
+    "district": "Khiri (Lakhimpur)"
+  },
+  {
+    "canonical_market": "up::kushinagar::tamkuhi_road_apmc",
+    "label": "Tamkuhi road APMC",
+    "district": "Kushinagar"
+  },
+  {
+    "canonical_market": "up::lakhimpur::golagokarnath_apmc",
+    "label": "Golagokarnath APMC",
+    "district": "Lakhimpur"
+  },
+  {
+    "canonical_market": "up::lakhimpur::lakhimpur_apmc",
+    "label": "Lakhimpur APMC",
+    "district": "Lakhimpur"
+  },
+  {
+    "canonical_market": "up::lalitpur::lalitpur_apmc",
+    "label": "Lalitpur APMC",
+    "district": "Lalitpur"
+  },
+  {
+    "canonical_market": "up::lucknow::banthara_apmc",
+    "label": "Banthara APMC",
+    "district": "Lucknow"
+  },
+  {
+    "canonical_market": "up::lucknow::lucknow_apmc",
+    "label": "Lucknow APMC",
+    "district": "Lucknow"
+  },
+  {
+    "canonical_market": "up::maharajganj::anandnagar_apmc",
+    "label": "Anandnagar APMC",
+    "district": "Maharajganj"
+  },
+  {
+    "canonical_market": "up::maharajganj::gadaura_apmc",
+    "label": "Gadaura APMC",
+    "district": "Maharajganj"
+  },
+  {
+    "canonical_market": "up::maharajganj::nautnava_apmc",
+    "label": "Nautnava APMC",
+    "district": "Maharajganj"
+  },
+  {
+    "canonical_market": "up::maharajganj::partaval_apmc",
+    "label": "Partaval APMC",
+    "district": "Maharajganj"
+  },
+  {
+    "canonical_market": "up::mahoba::charkhari_apmc",
+    "label": "Charkhari APMC",
+    "district": "Mahoba"
+  },
+  {
+    "canonical_market": "up::mahoba::mahoba_apmc",
+    "label": "Mahoba APMC",
+    "district": "Mahoba"
+  },
+  {
+    "canonical_market": "up::mainpuri::bewar_apmc",
+    "label": "Bewar APMC",
+    "district": "Mainpuri"
+  },
+  {
+    "canonical_market": "up::mainpuri::ghiraur_apmc",
+    "label": "Ghiraur APMC",
+    "district": "Mainpuri"
+  },
+  {
+    "canonical_market": "up::mainpuri::mainpuri_apmc",
+    "label": "Mainpuri APMC",
+    "district": "Mainpuri"
+  },
+  {
+    "canonical_market": "up::mathura::kosikalan_apmc",
+    "label": "Kosikalan APMC",
+    "district": "Mathura"
+  },
+  {
+    "canonical_market": "up::mathura::mathura_apmc",
+    "label": "Mathura APMC",
+    "district": "Mathura"
+  },
+  {
+    "canonical_market": "up::mau_maunathbhanjan::doharighat_apmc",
+    "label": "Doharighat APMC",
+    "district": "Mau(Maunathbhanjan)"
+  },
+  {
+    "canonical_market": "up::mau_maunathbhanjan::kopaganj_apmc",
+    "label": "Kopaganj APMC",
+    "district": "Mau(Maunathbhanjan)"
+  },
+  {
+    "canonical_market": "up::meerut::mawana_apmc",
+    "label": "Mawana APMC",
+    "district": "Meerut"
+  },
+  {
+    "canonical_market": "up::meerut::meerut_apmc",
+    "label": "Meerut APMC",
+    "district": "Meerut"
+  },
+  {
+    "canonical_market": "up::meerut::parikshitgarh_apmc",
+    "label": "Parikshitgarh APMC",
+    "district": "Meerut"
+  },
+  {
+    "canonical_market": "up::mirzapur::ahirora_apmc",
+    "label": "Ahirora APMC",
+    "district": "Mirzapur"
+  },
+  {
+    "canonical_market": "up::mirzapur::mirzapur_apmc",
+    "label": "Mirzapur APMC",
+    "district": "Mirzapur"
+  },
+  {
+    "canonical_market": "up::muzaffarnagar::khatauli_apmc",
+    "label": "Khatauli APMC",
+    "district": "Muzaffarnagar"
+  },
+  {
+    "canonical_market": "up::muzaffarnagar::muzzafarnagar_apmc",
+    "label": "Muzzafarnagar APMC",
+    "district": "Muzaffarnagar"
+  },
+  {
+    "canonical_market": "up::muzaffarnagar::shahpur_apmc",
+    "label": "Shahpur APMC",
+    "district": "Muzaffarnagar"
+  },
+  {
+    "canonical_market": "up::pillibhit::bishalpur_apmc",
+    "label": "Bishalpur APMC",
+    "district": "Pillibhit"
+  },
+  {
+    "canonical_market": "up::pillibhit::pilibhit_apmc",
+    "label": "Pilibhit APMC",
+    "district": "Pillibhit"
+  },
+  {
+    "canonical_market": "up::pillibhit::puranpur_apmc",
+    "label": "Puranpur APMC",
+    "district": "Pillibhit"
+  },
+  {
+    "canonical_market": "up::pratapgarh::pratapgarh_apmc",
+    "label": "Pratapgarh APMC",
+    "district": "Pratapgarh"
+  },
+  {
+    "canonical_market": "up::prayagraj::ajuha_apmc",
+    "label": "Ajuha APMC",
+    "district": "Prayagraj"
+  },
+  {
+    "canonical_market": "up::prayagraj::allahabad_apmc",
+    "label": "Allahabad APMC",
+    "district": "Prayagraj"
+  },
+  {
+    "canonical_market": "up::prayagraj::jasra_apmc",
+    "label": "Jasra APMC",
+    "district": "Prayagraj"
+  },
+  {
+    "canonical_market": "up::prayagraj::lediyari_apmc",
+    "label": "Lediyari APMC",
+    "district": "Prayagraj"
+  },
+  {
+    "canonical_market": "up::prayagraj::prayagraj_apmc",
+    "label": "Prayagraj APMC",
+    "district": "Prayagraj"
+  },
+  {
+    "canonical_market": "up::prayagraj::sirsa_apmc",
+    "label": "Sirsa APMC",
+    "district": "Prayagraj"
+  },
+  {
+    "canonical_market": "up::raebarelli::bachranwa_apmc",
+    "label": "Bachranwa APMC",
+    "district": "Raebarelli"
+  },
+  {
+    "canonical_market": "up::raebarelli::jayas_apmc",
+    "label": "Jayas APMC",
+    "district": "Raebarelli"
+  },
+  {
+    "canonical_market": "up::raebarelli::lalganj_apmc",
+    "label": "Lalganj APMC",
+    "district": "Raebarelli"
+  },
+  {
+    "canonical_market": "up::raebarelli::raibareilly_apmc",
+    "label": "Raibareilly APMC",
+    "district": "Raebarelli"
+  },
+  {
+    "canonical_market": "up::raebarelli::salon_apmc",
+    "label": "Salon APMC",
+    "district": "Raebarelli"
+  },
+  {
+    "canonical_market": "up::rampur::bilaspur_apmc",
+    "label": "Bilaspur APMC",
+    "district": "Rampur"
+  },
+  {
+    "canonical_market": "up::rampur::milak_apmc",
+    "label": "Milak APMC",
+    "district": "Rampur"
+  },
+  {
+    "canonical_market": "up::rampur::rampur_apmc",
+    "label": "Rampur APMC",
+    "district": "Rampur"
+  },
+  {
+    "canonical_market": "up::saharanpur::chhutmalpur_apmc",
+    "label": "CHHUTMALPUR APMC",
+    "district": "Saharanpur"
+  },
+  {
+    "canonical_market": "up::saharanpur::chutmalpur_apmc",
+    "label": "Chutmalpur APMC",
+    "district": "Saharanpur"
+  },
+  {
+    "canonical_market": "up::saharanpur::gangoh_apmc",
+    "label": "Gangoh APMC",
+    "district": "Saharanpur"
+  },
+  {
+    "canonical_market": "up::saharanpur::saharanpur_apmc",
+    "label": "Saharanpur APMC",
+    "district": "Saharanpur"
+  },
+  {
+    "canonical_market": "up::sambhal::bhehjoi_apmc",
+    "label": "Bhehjoi APMC",
+    "district": "Sambhal"
+  },
+  {
+    "canonical_market": "up::sambhal::chandausi_apmc",
+    "label": "Chandausi APMC",
+    "district": "Sambhal"
+  },
+  {
+    "canonical_market": "up::sambhal::muradabad_apmc",
+    "label": "Muradabad APMC",
+    "district": "Sambhal"
+  },
+  {
+    "canonical_market": "up::sambhal::sambhal_apmc",
+    "label": "Sambhal APMC",
+    "district": "Sambhal"
+  },
+  {
+    "canonical_market": "up::sant_kabir_nagar::khalilabad_apmc",
+    "label": "Khalilabad APMC",
+    "district": "Sant Kabir Nagar"
+  },
+  {
+    "canonical_market": "up::shahjahanpur::jalalabad_apmc",
+    "label": "Jalalabad APMC",
+    "district": "Shahjahanpur"
+  },
+  {
+    "canonical_market": "up::shahjahanpur::puwaha_apmc",
+    "label": "Puwaha APMC",
+    "district": "Shahjahanpur"
+  },
+  {
+    "canonical_market": "up::shahjahanpur::shahjahanpur_apmc",
+    "label": "Shahjahanpur APMC",
+    "district": "Shahjahanpur"
+  },
+  {
+    "canonical_market": "up::shahjahanpur::tilhar_apmc",
+    "label": "Tilhar APMC",
+    "district": "Shahjahanpur"
+  },
+  {
+    "canonical_market": "up::shamli::kairana_apmc",
+    "label": "Kairana APMC",
+    "district": "Shamli"
+  },
+  {
+    "canonical_market": "up::shamli::khandhla_apmc",
+    "label": "Khandhla APMC",
+    "district": "Shamli"
+  },
+  {
+    "canonical_market": "up::shamli::shamli_apmc",
+    "label": "Shamli APMC",
+    "district": "Shamli"
+  },
+  {
+    "canonical_market": "up::shamli::thanabhavan_apmc",
+    "label": "Thanabhavan APMC",
+    "district": "Shamli"
+  },
+  {
+    "canonical_market": "up::shamli::thanabhawan_apmc",
+    "label": "Thanabhawan APMC",
+    "district": "Shamli"
+  },
+  {
+    "canonical_market": "up::shravasti::bhinga_apmc",
+    "label": "Bhinga APMC",
+    "district": "Shravasti"
+  },
+  {
+    "canonical_market": "up::shravasti::payagpur_apmc",
+    "label": "Payagpur APMC",
+    "district": "Shravasti"
+  },
+  {
+    "canonical_market": "up::siddharth_nagar::bansi_apmc",
+    "label": "Bansi APMC",
+    "district": "Siddharth Nagar"
+  },
+  {
+    "canonical_market": "up::siddharth_nagar::naugarh_apmc",
+    "label": "Naugarh APMC",
+    "district": "Siddharth Nagar"
+  },
+  {
+    "canonical_market": "up::siddharth_nagar::sahiyapur_apmc",
+    "label": "Sahiyapur APMC",
+    "district": "Siddharth Nagar"
+  },
+  {
+    "canonical_market": "up::sitapur::hargaon_laharpur_apmc",
+    "label": "Hargaon (Laharpur) APMC",
+    "district": "Sitapur"
+  },
+  {
+    "canonical_market": "up::sitapur::mehmoodabad_apmc",
+    "label": "Mehmoodabad APMC",
+    "district": "Sitapur"
+  },
+  {
+    "canonical_market": "up::sitapur::sitapur_apmc",
+    "label": "Sitapur APMC",
+    "district": "Sitapur"
+  },
+  {
+    "canonical_market": "up::sitapur::viswan_apmc",
+    "label": "Viswan APMC",
+    "district": "Sitapur"
+  },
+  {
+    "canonical_market": "up::sonbhadra::robertsganj_apmc",
+    "label": "Robertsganj APMC",
+    "district": "Sonbhadra"
+  },
+  {
+    "canonical_market": "up::unnao::bangarmau_apmc",
+    "label": "Bangarmau APMC",
+    "district": "Unnao"
+  },
+  {
+    "canonical_market": "up::unnao::purwa_apmc",
+    "label": "Purwa APMC",
+    "district": "Unnao"
+  },
+  {
+    "canonical_market": "up::unnao::unnao_apmc",
+    "label": "Unnao APMC",
+    "district": "Unnao"
+  },
+  {
+    "canonical_market": "up::varanasi::varanasi_f_v_apmc",
+    "label": "Varanasi(F&V) APMC",
+    "district": "Varanasi"
+  }
+]

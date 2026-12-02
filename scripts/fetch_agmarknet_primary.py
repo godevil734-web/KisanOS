@@ -52,7 +52,11 @@ PRIMARY_DIR.mkdir(parents=True, exist_ok=True)
 JSON_MONTHLY_DIR.mkdir(parents=True, exist_ok=True)
 JSON_WEEKLY_DIR.mkdir(parents=True, exist_ok=True)
 
-ALIAS_DICT_PATH = Path("step2_4_alias_dictionary.json")
+ALIAS_DICT_PATH = (
+    Path("step2_4_alias_dictionary.json")
+    if Path("step2_4_alias_dictionary.json").exists()
+    else Path("frontend/src/data/step2_4_alias_dictionary.json")
+)
 QUEUE_PATH = Path("artifacts/queued_up_commodities.json")
 
 HEADERS = {

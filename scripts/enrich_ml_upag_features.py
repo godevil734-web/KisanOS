@@ -533,6 +533,9 @@ def main():
     parser.add_argument("--dry-run", action="store_true", help="Verify UPAG tables, crosswalks & sample join without modifying kisan_os_ml_ready.parquet")
     args = parser.parse_args()
 
+    (ROOT_DIR / "artifacts").mkdir(parents=True, exist_ok=True)
+    (ROOT_DIR / ".cache").mkdir(parents=True, exist_ok=True)
+
     asset_sizes = validate_local_upag_assets()
     print(f"[Pre-Flight] Verified {len(asset_sizes)}/7 local UPAG & crosswalk assets (non-zero bytes).")
 
@@ -549,7 +552,19 @@ def main():
     build_compact_upag_snapshot(msp_df, apy_df, cal_df)
 
     if not ML_PARQUET_PATH.exists():
-        print(f"[UPAG] {ML_PARQUET_PATH.name} not present locally; saved compact UPAG lookup to {UPAG_LOOKUP_PARQUET}.")
+        manifest = {
+            "updated_at_utc": datetime.now(timezone.utc).isoformat(),
+            "status": "bootstrap_lookup_only",
+            "base_parquet_present": False,
+            "total_rows": 0,
+            "columns_added": ENGINEERED_COLS,
+            "upag_up_districts": int(apy_df["upag_district"].nunique()),
+            "priority_crosswalk": priority_check,
+        }
+        if not args.dry_run:
+            MANIFEST_PATH.parent.mkdir(parents=True, exist_ok=True)
+            MANIFEST_PATH.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+        print(f"[UPAG] {ML_PARQUET_PATH.name} not present locally; saved compact UPAG lookup to {UPAG_LOOKUP_PARQUET} and bootstrap manifest.")
         return
 
     pf = pq.ParquetFile(ML_PARQUET_PATH)

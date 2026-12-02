@@ -24,6 +24,7 @@ import argparse
 import json
 import os
 import sys
+import time
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -42,12 +43,14 @@ from scripts.fetch_agmarknet_primary import (
     sanitize_crop_name,
 )
 
+ARTIFACTS_DIR = ROOT_DIR / "artifacts"
+CACHE_DIR = ROOT_DIR / ".cache"
 ENV_PATH = ROOT_DIR / "backend" / ".env"
-QUEUE_PATH = ROOT_DIR / "artifacts" / "queued_up_commodities.json"
-PRIMARY_ARRIVALS_PARQUET = ROOT_DIR / "artifacts" / "up_mandi_arrivals_primary.parquet"
-AGRO_WEATHER_PARQUET = ROOT_DIR / "artifacts" / "up_districts_agro_weather_2021_2026.parquet"
-DAILY_PRICES_PARQUET = ROOT_DIR / "artifacts" / "up_daily_prices_latest.parquet"
-CACHE_MANIFEST_PATH = ROOT_DIR / "artifacts" / "live_mandi_cache_manifest.json"
+QUEUE_PATH = ARTIFACTS_DIR / "queued_up_commodities.json"
+PRIMARY_ARRIVALS_PARQUET = ARTIFACTS_DIR / "up_mandi_arrivals_primary.parquet"
+AGRO_WEATHER_PARQUET = ARTIFACTS_DIR / "up_districts_agro_weather_2021_2026.parquet"
+DAILY_PRICES_PARQUET = ARTIFACTS_DIR / "up_daily_prices_latest.parquet"
+CACHE_MANIFEST_PATH = ARTIFACTS_DIR / "live_mandi_cache_manifest.json"
 
 
 def load_env_key(name: str) -> str:
@@ -77,8 +80,12 @@ def sync_daily_prices(dry_run: bool = False) -> dict:
     })
     url = f"https://api.data.gov.in/resource/{rid}?{params}"
     req = urllib.request.Request(url, headers={"User-Agent": "KisanOS-DailySync/1.0"})
-    with urllib.request.urlopen(req, timeout=25) as resp:
-        payload = json.loads(resp.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(req, timeout=25) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+    except Exception as exc:
+        print(f"[DailySync] data.gov.in fetch warning (non-fatal): {exc}")
+        return {"rows": 0, "latest_arrival_date": None, "warning": str(exc)}
 
     records = payload.get("records", [])
     if not records:
@@ -91,6 +98,7 @@ def sync_daily_prices(dry_run: bool = False) -> dict:
     latest_date = str(df["arrival_date"].iloc[0])
 
     if not dry_run:
+        ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
         df.to_parquet(DAILY_PRICES_PARQUET, index=False)
         manifest = {
             "latest_arrival_date": latest_date,
@@ -128,8 +136,12 @@ def sync_7d_open_meteo_weather(dry_run: bool = False) -> dict:
             f"soil_moisture_7_to_28cm_mean,shortwave_radiation_sum,vapour_pressure_deficit_max"
             f"&timezone=Asia/Kolkata"
         )
-        with urllib.request.urlopen(url, timeout=30) as resp:
-            payload = json.loads(resp.read().decode("utf-8"))
+        try:
+            with urllib.request.urlopen(url, timeout=30) as resp:
+                payload = json.loads(resp.read().decode("utf-8"))
+        except Exception as exc:
+            print(f"[DailySync] Open-Meteo batch warning (non-fatal): {exc}")
+            continue
         items = payload if isinstance(payload, list) else [payload]
         for row_meta, wdata in zip(batch.itertuples(), items):
             daily = wdata.get("daily", {})
@@ -170,10 +182,21 @@ def sync_7d_open_meteo_weather(dry_run: bool = False) -> dict:
     return {"rows": int(len(delta_df)), "max_date": max_dt}
 
 
-def sync_agmarknet_arrivals(dry_run: bool = False, max_crops: int | None = None) -> dict:
-    if not QUEUE_PATH.exists() or not PRIMARY_ARRIVALS_PARQUET.exists():
-        print("[DailySync] Queue or primary arrivals parquet missing; skipping Agmarknet delta.")
-        return {"upserted_rows": 0, "total_rows": 0}
+PRIMARY_ARRIVALS_COLS = [
+    "observation_date", "state", "district", "canonical_market",
+    "commodity", "variety", "arrival_quantity_tonnes",
+    "raw_arrival_value", "raw_arrival_unit", "source_name", "published_at",
+]
+
+
+def sync_agmarknet_arrivals(
+    dry_run: bool = False,
+    max_crops: int | None = None,
+    time_budget_sec: int = 900,
+) -> dict:
+    if not QUEUE_PATH.exists():
+        print("[DailySync] Queue metadata missing; skipping Agmarknet delta.")
+        return {"fetched_rows": 0, "total_rows": 0}
 
     queue = json.loads(QUEUE_PATH.read_text(encoding="utf-8"))
     up_crops = [c for c in queue if c["ml_rows"] > 0]
@@ -185,9 +208,8 @@ def sync_agmarknet_arrivals(dry_run: bool = False, max_crops: int | None = None)
     target_ym = [(prev_month_dt.year, prev_month_dt.month), (now.year, now.month)]
     today_tag = now.strftime("%Y-%m-%d")
 
-    cache_dir = ROOT_DIR / ".cache"
-    cache_dir.mkdir(parents=True, exist_ok=True)
-    ckpt_path = cache_dir / f"agmarknet_delta_{today_tag}.json"
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    ckpt_path = CACHE_DIR / f"agmarknet_delta_{today_tag}.json"
     ckpt_data: dict[str, list] = {}
     if ckpt_path.exists():
         try:
@@ -196,39 +218,64 @@ def sync_agmarknet_arrivals(dry_run: bool = False, max_crops: int | None = None)
             ckpt_data = {}
 
     delta_recs = []
+    start_mono = time.monotonic()
+    consecutive_empty = 0
     for item in up_crops:
+        if time_budget_sec > 0 and (time.monotonic() - start_mono) >= time_budget_sec:
+            print(f"[DailySync] Reached Agmarknet time budget ({time_budget_sec}s); checkpointed remaining crops.")
+            break
+        if consecutive_empty >= 12:
+            print("[DailySync] Consecutive empty/blocked Agmarknet responses circuit-breaker triggered; stopping delta cleanly.")
+            break
+
         cname = item["commodity_name"]
         sc = sanitize_crop_name(cname)
         cid = item["agmarknet_id"]
 
+        crop_had_data = False
         for yr, mo in target_ym:
             ckpt_key = f"{cid}:{yr}-{mo:02d}"
             if ckpt_key in ckpt_data:
-                delta_recs.extend(ckpt_data[ckpt_key])
+                cached_recs = ckpt_data[ckpt_key]
+                delta_recs.extend(cached_recs)
+                if cached_recs:
+                    crop_had_data = True
                 continue
 
             recs_for_key = []
-            # Monthly (state=34, >=1.65s throttle enforced inside fetch_json_with_retry)
-            m_url = (
-                f"https://api.agmarknet.gov.in/v1/price-trend/wholesale-arrivals-monthly"
-                f"?report_mode=MarketwiseAll&commodity={cid}&year={yr}&month={mo}&state=34&district=0&export=false"
-            )
-            m_data = fetch_json_with_retry(m_url)
-            if isinstance(m_data, dict) and "rows" in m_data:
-                recs_for_key.extend(parse_arrivals_table(m_data, cname, f"{yr}-{mo:02d}-01"))
+            try:
+                # Monthly (state=34, >=1.65s throttle enforced inside fetch_json_with_retry)
+                m_url = (
+                    f"https://api.agmarknet.gov.in/v1/price-trend/wholesale-arrivals-monthly"
+                    f"?report_mode=MarketwiseAll&commodity={cid}&year={yr}&month={mo}&state=34&district=0&export=false"
+                )
+                m_data = fetch_json_with_retry(m_url)
+                if isinstance(m_data, dict) and "rows" in m_data:
+                    recs_for_key.extend(parse_arrivals_table(m_data, cname, f"{yr}-{mo:02d}-01"))
 
-            # Weekly (paired wk2 + wk4 -> covers weeks 1..4)
-            w_recs, _ = fetch_weekly_month(cname, sc, cid, yr, mo)
-            recs_for_key.extend(w_recs)
+                # Weekly (paired wk2 + wk4 -> covers weeks 1..4)
+                w_recs, _ = fetch_weekly_month(cname, sc, cid, yr, mo)
+                recs_for_key.extend(w_recs)
+            except Exception as exc:
+                print(f"[DailySync] Agmarknet slice warning ({cname} {yr}-{mo:02d}): {exc}")
 
+            if recs_for_key:
+                crop_had_data = True
             delta_recs.extend(recs_for_key)
             if not dry_run:
                 ckpt_data[ckpt_key] = recs_for_key
                 ckpt_path.write_text(json.dumps(ckpt_data), encoding="utf-8")
 
+        consecutive_empty = 0 if crop_had_data else (consecutive_empty + 1)
+
     total_rows = 0
     if delta_recs and not dry_run:
-        pri_df = pd.read_parquet(PRIMARY_ARRIVALS_PARQUET)
+        ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
+        pri_df = (
+            pd.read_parquet(PRIMARY_ARRIVALS_PARQUET)
+            if PRIMARY_ARRIVALS_PARQUET.exists()
+            else pd.DataFrame(columns=PRIMARY_ARRIVALS_COLS)
+        )
         d_df = pd.DataFrame(delta_recs)
         d_df["state"] = "Uttar Pradesh"
         # Align columns to canonical 11-column schema
@@ -255,13 +302,17 @@ def main():
     parser = argparse.ArgumentParser(description="Kisan OS Automated Daily Delta Sync")
     parser.add_argument("--dry-run", action="store_true", help="Probe live APIs without modifying parquet files")
     parser.add_argument("--max-arrival-crops", type=int, default=None, help="Limit Agmarknet delta crops (for fast testing)")
+    parser.add_argument("--time-budget-sec", type=int, default=900, help="Wall-clock budget for Agmarknet delta loop")
     args = parser.parse_args()
+
+    ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
     print(f"=== KISAN OS DAILY SYNC START (dry_run={args.dry_run}) ===")
     price_res = sync_daily_prices(dry_run=args.dry_run)
     weather_res = sync_7d_open_meteo_weather(dry_run=args.dry_run)
     arr_limit = args.max_arrival_crops if args.max_arrival_crops is not None else (6 if args.dry_run else None)
-    arr_res = sync_agmarknet_arrivals(dry_run=args.dry_run, max_crops=arr_limit)
+    arr_res = sync_agmarknet_arrivals(dry_run=args.dry_run, max_crops=arr_limit, time_budget_sec=args.time_budget_sec)
 
     summary = {
         "dry_run": args.dry_run,

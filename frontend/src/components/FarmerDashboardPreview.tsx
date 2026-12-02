@@ -64,6 +64,7 @@ import { FarmTraceabilityModal } from './FarmTraceabilityModal';
 import { FieldActivityLoggerModal } from './FieldActivityLoggerModal';
 import { farmerDashboardTranslations, DashboardLang } from '../i18n/farmerDashboardTranslations';
 import { CropSelectorPortal } from './CropSelectorPortal';
+import { CommoditySellCatalog } from './CommoditySellCatalog';
 import { FarmWeatherCard } from './FarmWeatherCard';
 import { RotatingMandiPriceCard } from './RotatingMandiPriceCard';
 import { MandiForecastCard } from './MandiForecastCard';
@@ -2240,6 +2241,36 @@ export const FarmerDashboardPreview: React.FC<FarmerDashboardPreviewProps> = ({
                 )}
               </div>
 
+              {/* COMMODITY DIRECTORY: Browse & Click Any Crop to Sell */}
+              <CommoditySellCatalog
+                mode="directory"
+                lang={lang === 'hi' ? 'hi' : 'en'}
+                selectedCrop={wizardForm.cropName}
+                customCropName={wizardForm.customCropName}
+                onSelectCommodity={(commodity) => {
+                  setWizardForm((prev) => ({
+                    ...prev,
+                    cropName: commodity.id,
+                    customCropName: '',
+                    variety: commodity.defaultVariety || prev.variety,
+                    expectedPricePerKg: commodity.suggestedPricePerKg || prev.expectedPricePerKg,
+                  }));
+                  setWizardStep(2);
+                  setShowAddWizard(true);
+                }}
+                onSelectCustomCrop={(customName) => {
+                  const trimmed = customName.trim();
+                  setWizardForm((prev) => ({
+                    ...prev,
+                    cropName: 'Other',
+                    customCropName: trimmed,
+                    variety: trimmed ? 'Standard' : prev.variety,
+                  }));
+                  setWizardStep(trimmed ? 2 : 1);
+                  setShowAddWizard(true);
+                }}
+              />
+
               {/* ACTIVE CROPS */}
               {listingFilterTab === 'active' && (
                 <>
@@ -3618,7 +3649,7 @@ export const FarmerDashboardPreview: React.FC<FarmerDashboardPreviewProps> = ({
       {/* ========================================================================= */}
       {showAddWizard && (
         <div className="fixed inset-0 z-50 bg-[#17251D]/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-          <div className="bg-white rounded-xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4 my-auto max-h-[92vh] overflow-y-auto border border-[#E5E0D5] animate-fadeIn">
+          <div className={`bg-white rounded-xl w-full p-5 sm:p-6 shadow-2xl space-y-4 my-auto max-h-[92vh] overflow-y-auto border border-[#E5E0D5] animate-fadeIn transition-all ${wizardStep === 1 ? 'max-w-3xl' : 'max-w-lg'}`}>
             
             <div className="flex items-center justify-between border-b border-[#FAF6ED] pb-3">
               <div>
@@ -3648,28 +3679,28 @@ export const FarmerDashboardPreview: React.FC<FarmerDashboardPreviewProps> = ({
                   <p className="text-xs text-[#657468]">{t.wizard.cropSelect}:</p>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2.5">
-                  {[
-                    { id: 'Potato', name: t.crops.potato, icon: '🥔' },
-                    { id: 'Tomato', name: t.crops.tomato, icon: '🍅' },
-                    { id: 'Mustard', name: t.crops.mustard, icon: '🌾' },
-                    { id: 'Wheat', name: t.crops.wheat, icon: '🌾' }
-                  ].map((c) => (
-                    <button
-                      key={c.id}
-                      type="button"
-                      onClick={() => setWizardForm({ ...wizardForm, cropName: c.id })}
-                      className={`p-3.5 rounded-xl border-2 text-center transition-all flex flex-col items-center gap-1 cursor-pointer ${
-                        wizardForm.cropName === c.id
-                          ? 'bg-[#E8F1E5] border-[#176B45] ring-2 ring-[#176B45]/20'
-                          : 'bg-white border-[#E5E0D5] hover:border-[#37A86B]'
-                      }`}
-                    >
-                      <span className="text-2xl">{c.icon}</span>
-                      <span className="text-xs font-black text-[#17251D]">{c.name}</span>
-                    </button>
-                  ))}
-                </div>
+                <CommoditySellCatalog
+                  mode="picker"
+                  lang={lang === 'hi' ? 'hi' : 'en'}
+                  selectedCrop={wizardForm.cropName}
+                  customCropName={wizardForm.customCropName}
+                  onSelectCommodity={(commodity) => {
+                    setWizardForm((prev) => ({
+                      ...prev,
+                      cropName: commodity.id,
+                      customCropName: '',
+                      variety: commodity.defaultVariety || prev.variety,
+                      expectedPricePerKg: commodity.suggestedPricePerKg || prev.expectedPricePerKg,
+                    }));
+                  }}
+                  onSelectCustomCrop={(customName) => {
+                    setWizardForm((prev) => ({
+                      ...prev,
+                      cropName: 'Other',
+                      customCropName: customName,
+                    }));
+                  }}
+                />
 
                 <div>
                   <label className="text-xs font-bold text-[#17251D] block mb-1">

@@ -53,6 +53,7 @@ import { FieldActivityLoggerModal } from './FieldActivityLoggerModal';
 import { MandiPricesView } from './MandiPricesView';
 import { FarmerProfileView } from './FarmerProfileView';
 import { CropSelectorPortal } from './CropSelectorPortal';
+import { CommoditySellCatalog } from './CommoditySellCatalog';
 import { FarmWeatherCard } from './FarmWeatherCard';
 import { RotatingMandiPriceCard } from './RotatingMandiPriceCard';
 import { MandiForecastCard } from './MandiForecastCard';
@@ -288,16 +289,6 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({ currentRole, o
   };
 
   const [wizardForm, setWizardForm] = useState(initialListingState);
-
-  // Common visual crop cards
-  const standardCrops = [
-    { id: 'Potato', nameHi: 'आलू', nameEn: 'Potato', icon: '🥔', defaultVariety: 'Kufri Jyoti' },
-    { id: 'Onion', nameHi: 'प्याज', nameEn: 'Onion', icon: '🧅', defaultVariety: 'Nashik Red' },
-    { id: 'Tomato', nameHi: 'टमाटर', nameEn: 'Tomato', icon: '🍅', defaultVariety: 'Himsona' },
-    { id: 'Wheat', nameHi: 'गेहूं', nameEn: 'Wheat', icon: '🌾', defaultVariety: 'Sharbati' },
-    { id: 'Maize', nameHi: 'मक्का', nameEn: 'Maize', icon: '🌽', defaultVariety: 'Yellow Corn' },
-    { id: 'Mango', nameHi: 'आम', nameEn: 'Mango', icon: '🥭', defaultVariety: 'Dasheri' },
-  ];
 
   // Fetch farmer data from API
   const fetchData = async () => {
@@ -1622,6 +1613,36 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({ currentRole, o
               />
             </div>
           )}
+
+          {/* COMMODITY DIRECTORY: Browse & Click Any Crop to Sell */}
+          <CommoditySellCatalog
+            mode="directory"
+            lang="hinglish"
+            selectedCrop={wizardForm.cropName}
+            customCropName={wizardForm.customCropName}
+            onSelectCommodity={(commodity) => {
+              setWizardForm((prev) => ({
+                ...prev,
+                cropName: commodity.id,
+                customCropName: '',
+                variety: commodity.defaultVariety || prev.variety,
+                expectedPricePerKg: commodity.suggestedPricePerKg || prev.expectedPricePerKg,
+              }));
+              setWizardStep(2);
+              setShowAddWizard(true);
+            }}
+            onSelectCustomCrop={(customName) => {
+              const trimmed = customName.trim();
+              setWizardForm((prev) => ({
+                ...prev,
+                cropName: 'Other',
+                customCropName: trimmed,
+                variety: trimmed ? 'Standard' : prev.variety,
+              }));
+              setWizardStep(trimmed ? 2 : 1);
+              setShowAddWizard(true);
+            }}
+          />
 
           {/* SECTION 1: ACTIVE LISTINGS */}
           {cropSubTab === 'active' && (
@@ -3540,7 +3561,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({ currentRole, o
       {/* ========================================================================= */}
       {showAddWizard && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-7 shadow-2xl space-y-5 my-auto max-h-[92vh] overflow-y-auto border border-slate-100">
+          <div className={`bg-white rounded-3xl w-full p-5 sm:p-7 shadow-2xl space-y-5 my-auto max-h-[92vh] overflow-y-auto border border-slate-100 transition-all ${wizardStep === 1 ? 'max-w-3xl' : 'max-w-lg'}`}>
             
             {/* Wizard Header */}
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -3575,61 +3596,31 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({ currentRole, o
                   <h4 className="text-base sm:text-lg font-black text-slate-900">
                     कौन सी फसल बेचना चाहते हैं?
                   </h4>
-                  <p className="text-xs text-slate-500">नीचे अपनी फसल चुनें:</p>
+                  <p className="text-xs text-slate-500">श्रेणी के अनुसार खोजें या नीचे अपनी फसल चुनें:</p>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                  {standardCrops.map((c) => {
-                    const isSelected = wizardForm.cropName === c.id;
-                    return (
-                      <button
-                        key={c.id}
-                        type="button"
-                        onClick={() => {
-                          setWizardForm({
-                            ...wizardForm,
-                            cropName: c.id,
-                            variety: c.defaultVariety
-                          });
-                        }}
-                        className={`p-3.5 rounded-2xl border-2 text-center transition-all flex flex-col items-center justify-center gap-1.5 min-h-[95px] ${
-                          isSelected
-                            ? 'bg-emerald-50 border-emerald-600 shadow-xs ring-2 ring-emerald-500/20'
-                            : 'bg-white border-slate-200 hover:border-slate-300'
-                        }`}
-                      >
-                        <span className="text-3xl">{c.icon}</span>
-                        <div className="text-xs font-black text-slate-900">
-                          {c.nameHi} <span className="text-[10px] text-slate-500 block font-normal">({c.nameEn})</span>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Other Crop Option */}
-                <div className="pt-1">
-                  <button
-                    type="button"
-                    onClick={() => setWizardForm({ ...wizardForm, cropName: 'Other' })}
-                    className={`w-full py-2.5 px-3 rounded-xl border text-xs font-bold transition-all text-center ${
-                      wizardForm.cropName === 'Other'
-                        ? 'bg-emerald-50 border-emerald-600 text-emerald-900'
-                        : 'bg-slate-50 border-slate-200 text-slate-700'
-                    }`}
-                  >
-                    ➕ अन्य फसल (Other Crop)
-                  </button>
-                  {wizardForm.cropName === 'Other' && (
-                    <input
-                      type="text"
-                      placeholder="फसल का नाम लिखें (e.g. सरसो / Mustard)"
-                      value={wizardForm.customCropName}
-                      onChange={(e) => setWizardForm({ ...wizardForm, customCropName: e.target.value })}
-                      className="mt-2 w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold"
-                    />
-                  )}
-                </div>
+                <CommoditySellCatalog
+                  mode="picker"
+                  lang="hinglish"
+                  selectedCrop={wizardForm.cropName}
+                  customCropName={wizardForm.customCropName}
+                  onSelectCommodity={(commodity) => {
+                    setWizardForm((prev) => ({
+                      ...prev,
+                      cropName: commodity.id,
+                      customCropName: '',
+                      variety: commodity.defaultVariety || prev.variety,
+                      expectedPricePerKg: commodity.suggestedPricePerKg || prev.expectedPricePerKg,
+                    }));
+                  }}
+                  onSelectCustomCrop={(customName) => {
+                    setWizardForm((prev) => ({
+                      ...prev,
+                      cropName: 'Other',
+                      customCropName: customName,
+                    }));
+                  }}
+                />
               </div>
             )}
 

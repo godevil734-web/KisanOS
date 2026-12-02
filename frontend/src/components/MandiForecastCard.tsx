@@ -126,9 +126,18 @@ export const MandiForecastCard: React.FC<MandiForecastCardProps> = ({
   const t7 = safeNum(forecast?.predicted_price_t7);
   const t30 = safeNum(forecast?.predicted_price_t30);
   const shock = safeNum(forecast?.arrival_shock_ratio);
+  const msp = safeNum(forecast?.official_msp);
+  const mspRatio = safeNum(forecast?.price_to_msp_ratio);
 
   const delta7 = cur !== null && t7 !== null ? Math.round(t7 - cur) : null;
   const delta30 = cur !== null && t30 !== null ? Math.round(t30 - cur) : null;
+  const pct7 =
+    safeNum(forecast?.pct_change_t7) ??
+    (cur !== null && cur > 0 && t7 !== null ? Math.round(((t7 - cur) / cur) * 1000) / 10 : null);
+  const pct30 =
+    safeNum(forecast?.pct_change_t30) ??
+    (cur !== null && cur > 0 && t30 !== null ? Math.round(((t30 - cur) / cur) * 1000) / 10 : null);
+  const modelLabel = forecast?.model_version || 'Exp D • LightGBM';
 
   const signalConfig = useMemo(() => {
     const sig = forecast?.signal;
@@ -214,8 +223,8 @@ export const MandiForecastCard: React.FC<MandiForecastCardProps> = ({
             </h3>
             <p className="text-xs text-[#637067]">
               {isHi
-                ? 'Kisan OS Exp C मॉडल (7-दिन और 30-दिन मंडी भाव + आवक विश्लेषण)'
-                : 'Powered by Kisan OS Exp C (7-day & 30-day mandi arrivals + agro-weather)'}
+                ? `${modelLabel} (7-दिन और 30-दिन मंडी भाव + UPAG MSP व आवक विश्लेषण)`
+                : `Powered by ${modelLabel} (UPAG MSP, 7-day & 30-day arrivals + agro-weather)`}
             </p>
           </div>
         </div>
@@ -263,7 +272,7 @@ export const MandiForecastCard: React.FC<MandiForecastCardProps> = ({
       {/* Loading State */}
       {isLoading && (
         <div className="p-6 rounded-xl bg-[#F7F5EF] border border-[#E5E0D5] text-center text-sm font-bold text-[#637067] animate-pulse">
-          {isHi ? 'ML पूर्वानुमान तैयार हो रहा है...' : 'Running Exp C forecast model...'}
+          {isHi ? 'Exp D ML पूर्वानुमान तैयार हो रहा है...' : 'Loading Exp D forecast...'}
         </div>
       )}
 
@@ -304,6 +313,12 @@ export const MandiForecastCard: React.FC<MandiForecastCardProps> = ({
                 ₹{Math.round(cur).toLocaleString('en-IN')}
                 <span className="text-xs font-semibold text-[#637067] ml-1">/क्विंटल</span>
               </div>
+              {msp !== null && (
+                <div className="mt-1.5 text-[11px] font-bold text-[#315C45]">
+                  {isHi ? 'सरकारी MSP:' : 'CACP MSP:'} ₹{Math.round(msp).toLocaleString('en-IN')}
+                  {mspRatio !== null ? ` (${mspRatio.toFixed(2)}x)` : ''}
+                </div>
+              )}
             </div>
 
             {/* 7-Day Forecast */}
@@ -323,6 +338,7 @@ export const MandiForecastCard: React.FC<MandiForecastCardProps> = ({
                   >
                     {delta7 >= 0 ? <ArrowUpRight className="h-3.5 w-3.5" /> : <ArrowDownRight className="h-3.5 w-3.5" />}
                     {delta7 >= 0 ? `+₹${delta7}` : `-₹${Math.abs(delta7)}`}
+                    {pct7 !== null ? ` (${pct7 >= 0 ? '+' : ''}${pct7.toFixed(1)}%)` : ''}
                   </span>
                 )}
               </div>
@@ -345,6 +361,7 @@ export const MandiForecastCard: React.FC<MandiForecastCardProps> = ({
                   >
                     {delta30 >= 0 ? <ArrowUpRight className="h-3.5 w-3.5" /> : <ArrowDownRight className="h-3.5 w-3.5" />}
                     {delta30 >= 0 ? `+₹${delta30}` : `-₹${Math.abs(delta30)}`}
+                    {pct30 !== null ? ` (${pct30 >= 0 ? '+' : ''}${pct30.toFixed(1)}%)` : ''}
                   </span>
                 )}
               </div>

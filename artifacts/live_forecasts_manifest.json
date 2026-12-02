@@ -1,0 +1,15 @@
+{
+  "generated_at_utc": "2026-12-02T12:40:44.137644+00:00",
+  "model": "Exp D \u2022 LightGBM",
+  "total_forecasts": 3016,
+  "markets_covered": 211,
+  "latest_as_of_date": "2026-11-09",
+  "output_path": "frontend/public/data/live_forecasts.json",
+  "file_size_kb": 1250.6,
+  "signal_distribution": {
+    "SELL_NOW": 1069,
+    "HOLD": 758,
+    "CRASH_WARNING": 1189
+  },
+  "elapsed_seconds": 5.99
+}

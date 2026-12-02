@@ -73,7 +73,44 @@ async function request<T>(endpoint: string, options: RequestInit = {}): Promise<
   }
 }
 
-export const api = {
+interface LiveForecastBundle {
+  metadata?: {
+    model?: string;
+    experiment?: string;
+    latest_as_of_date?: string;
+  };
+  forecasts?: Record<string, Partial<MlForecastResponse>>;
+}
+
+let cachedForecastBundle: LiveForecastBundle | null = null;
+let inFlightForecastPromise: Promise<LiveForecastBundle | null> | null = null;
+
+async function loadLiveForecastsBundle(signal?: AbortSignal): Promise<LiveForecastBundle | null> {
+  if (cachedForecastBundle) return cachedForecastBundle;
+  if (signal?.aborted) {
+    throw new DOMException('Aborted', 'AbortError');
+  }
+
+  if (!inFlightForecastPromise) {
+    inFlightForecastPromise = fetch('/data/live_forecasts.json', { cache: 'no-cache' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && data.forecasts) {
+          cachedForecastBundle = data;
+          return data;
+        }
+        return null;
+      })
+      .catch(() => null)
+      .finally(() => {
+        inFlightForecastPromise = null;
+      });
+  }
+
+  return inFlightForecastPromise;
+}
+
+  export const api = {
   // Auth
   sendOtp: (identifier: string) => 
     request<any>('/auth/otp/send', { 
@@ -239,7 +276,45 @@ export const api = {
       headers: { 'Cache-Control': 'no-cache, no-store, must-revalidate' }
     });
   },
-  getMlForecast: (canonicalMarket: string, commodity: string, signal?: AbortSignal) => {
+  getMlForecast: async (canonicalMarket: string, commodity: string, signal?: AbortSignal): Promise<MlForecastResponse> => {
+    const bundle = await loadLiveForecastsBundle(signal);
+    if (signal?.aborted) {
+      throw new DOMException('Aborted', 'AbortError');
+    }
+
+    if (bundle?.forecasts) {
+      const entry = bundle.forecasts[`${canonicalMarket}::${commodity}`];
+      const modelVer = bundle.metadata?.model || 'Exp D • LightGBM';
+      if (entry && typeof entry.current_price === 'number') {
+        return {
+          success: true,
+          available: true,
+          model_version: modelVer,
+          canonical_market: entry.canonical_market || canonicalMarket,
+          commodity: entry.commodity || commodity,
+          district: entry.district,
+          as_of_date: entry.as_of_date,
+          current_price: entry.current_price,
+          predicted_price_t7: entry.predicted_price_t7,
+          predicted_price_t30: entry.predicted_price_t30,
+          pct_change_t7: entry.pct_change_t7,
+          pct_change_t30: entry.pct_change_t30,
+          arrival_shock_ratio: entry.arrival_shock_ratio ?? null,
+          normalized_arrival_per_market: entry.normalized_arrival_per_market ?? null,
+          official_msp: entry.official_msp ?? null,
+          price_to_msp_ratio: entry.price_to_msp_ratio ?? null,
+          signal: entry.signal || 'SELL_NOW'
+        };
+      }
+      return {
+        success: true,
+        available: false,
+        reason: 'NO_HISTORY',
+        message: 'No historical forecast data available for this market and commodity.',
+        model_version: modelVer
+      };
+    }
+
     const q = new URLSearchParams({
       canonical_market: canonicalMarket,
       commodity
@@ -450,6 +525,7 @@ export interface MlForecastResponse {
   available?: boolean;
   reason?: string;
   message?: string;
+  model_version?: string;
   canonical_market?: string;
   commodity?: string;
   district?: string;
@@ -457,7 +533,12 @@ export interface MlForecastResponse {
   current_price?: number;
   predicted_price_t7?: number;
   predicted_price_t30?: number;
+  pct_change_t7?: number;
+  pct_change_t30?: number;
   arrival_shock_ratio?: number | null;
+  normalized_arrival_per_market?: number | null;
+  official_msp?: number | null;
+  price_to_msp_ratio?: number | null;
   signal?: 'SELL_NOW' | 'HOLD' | 'CRASH_WARNING';
 }
 

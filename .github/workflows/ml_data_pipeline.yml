@@ -52,6 +52,10 @@ jobs:
         run: |
           python scripts/enrich_ml_upag_features.py
 
+      - name: Generate Exp D live forecast JSON bundle for frontend
+        run: |
+          python scripts/generate_live_forecasts.py
+
       - name: Commit updated ML/data artifacts (<100MB) with [skip ci]
         run: |
           git config user.name "kisan-os-ml-bot"
@@ -62,7 +66,9 @@ jobs:
             artifacts/up_districts_agro_weather_2021_2026.parquet \
             artifacts/up_mandi_arrivals_primary.parquet \
             artifacts/upag_up_lookup.parquet \
-            artifacts/upag_features_manifest.json; do
+            artifacts/upag_features_manifest.json \
+            artifacts/live_forecasts_manifest.json \
+            frontend/public/data/live_forecasts.json; do
             if [ -e "$f" ]; then
               git add "$f"
             fi

@@ -186,9 +186,19 @@ function buildForecastIndex(bundle: LiveForecastBundle): IndexedForecastBundle {
     const dist = entry.district ? normDistrict(entry.district) : (parts[1] ? normDistrict(parts[1].replace(/_/g, ' ')) : '');
     if (dist) {
       const dcKey = `${dist}::${normText(rawCrop)}`;
-      // Prefer main city/sadar APMC entry for district-level fallback
+      const existing = byDistrictCrop.get(dcKey);
+      const entryFresh = entry.available !== false;
+      const existingFresh = existing ? existing.available !== false : false;
       const isMainHub = rawMkt.endsWith(`::${dist.replace(/\s+/g, '_')}_apmc`);
-      if (!byDistrictCrop.has(dcKey) || isMainHub) {
+      const existingIsMainHub = existing?.canonical_market
+        ? String(existing.canonical_market).endsWith(`::${dist.replace(/\s+/g, '_')}_apmc`)
+        : false;
+      // Always prefer fresh entries over stale entries; tie-break main district APMC only within same freshness tier
+      const shouldReplace =
+        !existing ||
+        (entryFresh && !existingFresh) ||
+        (entryFresh === existingFresh && isMainHub && !existingIsMainHub);
+      if (shouldReplace) {
         byDistrictCrop.set(dcKey, entry);
       }
     }
@@ -431,10 +441,12 @@ export function resolveForecastEntry(
     if (indexed?.bundle?.forecasts) {
       const entry = resolveForecastEntry(indexed, canonicalMarket, commodity);
       const modelVer = indexed.bundle.metadata?.model || 'Exp D • LightGBM';
-      if (entry && typeof entry.current_price === 'number') {
+      if (entry && entry.available !== false && typeof entry.current_price === 'number') {
         return {
           success: true,
           available: true,
+          freshness: entry.freshness || 'FRESH',
+          age_days: entry.age_days,
           model_version: modelVer,
           canonical_market: entry.canonical_market || canonicalMarket,
           commodity: entry.commodity || commodity,
@@ -450,6 +462,36 @@ export function resolveForecastEntry(
           official_msp: entry.official_msp ?? null,
           price_to_msp_ratio: entry.price_to_msp_ratio ?? null,
           signal: entry.signal || 'SELL_NOW'
+        };
+      }
+      if (entry && entry.available === false) {
+        const distKey = entry.district ? `${normDistrict(entry.district)}::${normText(entry.commodity || commodity)}` : '';
+        const alt = distKey ? indexed.byDistrictCrop.get(distKey) : undefined;
+        const freshAlt =
+          alt && alt.available !== false && alt.canonical_market && alt.canonical_market !== (entry.canonical_market || canonicalMarket)
+            ? {
+                canonical_market: String(alt.canonical_market),
+                commodity: String(alt.commodity || commodity),
+                district: alt.district,
+                as_of_date: alt.as_of_date,
+                current_price: alt.current_price,
+              }
+            : undefined;
+        return {
+          success: true,
+          available: false,
+          reason: entry.reason || 'STALE_DATA',
+          message: entry.as_of_date
+            ? `Latest mandi report is from ${entry.as_of_date} (${entry.age_days ?? '?'} days old); prediction paused until fresh arrivals arrive.`
+            : 'Mandi data is currently stale; prediction paused until fresh arrivals arrive.',
+          model_version: modelVer,
+          canonical_market: entry.canonical_market || canonicalMarket,
+          commodity: entry.commodity || commodity,
+          district: entry.district,
+          as_of_date: entry.as_of_date,
+          age_days: entry.age_days,
+          last_observed_price: entry.last_observed_price,
+          district_fresh_alternative: freshAlt,
         };
       }
       return {
@@ -669,6 +711,8 @@ export interface MandiPricesResponse {
 export interface MlForecastResponse {
   success: boolean;
   available?: boolean;
+  freshness?: string;
+  age_days?: number;
   reason?: string;
   message?: string;
   model_version?: string;
@@ -677,6 +721,14 @@ export interface MlForecastResponse {
   district?: string;
   as_of_date?: string;
   current_price?: number;
+  last_observed_price?: number;
+  district_fresh_alternative?: {
+    canonical_market: string;
+    commodity: string;
+    district?: string;
+    as_of_date?: string;
+    current_price?: number;
+  };
   predicted_price_t7?: number;
   predicted_price_t30?: number;
   pct_change_t7?: number;

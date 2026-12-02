@@ -283,6 +283,59 @@ def compute_actionable_signal(
     return "SELL_NOW"
 
 
+MAX_OBSERVATION_AGE_DAYS = 7
+MIN_PAIR_HISTORY_ROWS = 30
+LOG_RETURN_CLIP_BOUNDS = {
+    "t7": (-0.35, 0.35),
+    "t30": (-0.50, 0.50),
+}
+
+
+def select_dominant_latest_rows(
+    df: pd.DataFrame,
+    min_history_rows: int = MIN_PAIR_HISTORY_ROWS,
+) -> pd.DataFrame:
+    """
+    Pick one representative latest row per (canonical_market, commodity), preferring:
+      1. Pairs with sufficient history (>= min_history_rows) and ml_train_eligible rows when present.
+      2. Each pair's exact latest observation_date.
+      3. The historically most frequent (modal) variety on that latest date rather than alphabetical tail(1).
+    """
+    if df.empty:
+        return df.copy()
+
+    work = df.copy()
+    if "ml_train_eligible" in work.columns:
+        eligible = work[work["ml_train_eligible"] == True]
+        if not eligible.empty:
+            work = eligible
+
+    pair_counts = work.groupby(["canonical_market", "commodity"], sort=False)["observation_date"].transform("size")
+    work = work[pair_counts >= min_history_rows].copy()
+    if work.empty:
+        return work
+
+    work["_var_hist_count"] = work.groupby(["canonical_market", "commodity", "variety"], sort=False)[
+        "observation_date"
+    ].transform("size")
+    work["_max_pair_date"] = work.groupby(["canonical_market", "commodity"], sort=False)[
+        "observation_date"
+    ].transform("max")
+    on_latest = work[work["observation_date"] == work["_max_pair_date"]].copy()
+    sort_cols = ["canonical_market", "commodity", "_var_hist_count"]
+    if "id" in on_latest.columns:
+        sort_cols.append("id")
+    selected = on_latest.sort_values(sort_cols).groupby(["canonical_market", "commodity"], as_index=False, sort=False).tail(1)
+    return selected.drop(columns=["_var_hist_count", "_max_pair_date"]).reset_index(drop=True)
+
+
+def clip_log_returns(pred_log_t7, pred_log_t30):
+    """Clamp predicted log-returns to conservative agronomic stability bounds."""
+    lo7, hi7 = LOG_RETURN_CLIP_BOUNDS["t7"]
+    lo30, hi30 = LOG_RETURN_CLIP_BOUNDS["t30"]
+    return np.clip(pred_log_t7, lo7, hi7), np.clip(pred_log_t30, lo30, hi30)
+
+
 def load_preloaded_state() -> dict:
     """Load serialized Exp C models and reference tables once for warm worker serving."""
     if not MODEL_T7_PATH.exists() or not MODEL_T30_PATH.exists():
@@ -331,11 +384,28 @@ def predict_mandi_forecast(
         ],
     )
     if sub.empty:
-        raise ValueError(f"NO_HISTORY")
+        raise ValueError("NO_HISTORY")
 
-    sub = sub.sort_values("observation_date").tail(1).copy()
+    sub = select_dominant_latest_rows(sub, min_history_rows=1)
+    if sub.empty:
+        raise ValueError("NO_HISTORY")
     district = str(sub["district"].iloc[0])
     obs_date = str(sub["observation_date"].iloc[0])
+    ref_today = pd.Timestamp.now(tz="Asia/Kolkata").tz_localize(None).normalize()
+    age_days = max(0, int((ref_today - pd.to_datetime(obs_date)).days))
+    if age_days > MAX_OBSERVATION_AGE_DAYS:
+        cur_price = float(sub["modal_price_per_quintal"].iloc[0])
+        return {
+            "available": False,
+            "reason": "STALE_DATA",
+            "canonical_market": canonical_market,
+            "commodity": commodity,
+            "district": district,
+            "as_of_date": obs_date,
+            "age_days": age_days,
+            "last_observed_price": round(cur_price, 2),
+            "message": f"Latest mandi report is {age_days} days old ({obs_date}); awaiting fresh arrival update.",
+        }
 
     # District crop previous median from same commodity/district
     dist_sub = pd.read_parquet(
@@ -380,8 +450,11 @@ def predict_mandi_forecast(
         sub[col] = pd.Categorical(sub[col], categories=cats[col])
 
     cur_price = float(sub["modal_price_per_quintal"].iloc[0])
-    pred_t7 = float(cur_price * np.exp(bundle_t7["model"].predict(sub[bundle_t7["features"]])[0]))
-    pred_t30 = float(cur_price * np.exp(bundle_t30["model"].predict(sub[bundle_t30["features"]])[0]))
+    raw_log_t7 = float(bundle_t7["model"].predict(sub[bundle_t7["features"]])[0])
+    raw_log_t30 = float(bundle_t30["model"].predict(sub[bundle_t30["features"]])[0])
+    clipped_t7, clipped_t30 = clip_log_returns(raw_log_t7, raw_log_t30)
+    pred_t7 = float(cur_price * np.exp(clipped_t7))
+    pred_t30 = float(cur_price * np.exp(clipped_t30))
     shock_raw = sub["arrival_shock_ratio"].iloc[0]
     shock_val = None if pd.isna(shock_raw) else round(float(shock_raw), 3)
 

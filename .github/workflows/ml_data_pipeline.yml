@@ -48,6 +48,10 @@ jobs:
         run: |
           python scripts/daily_sync.py --time-budget-sec 900
 
+      - name: Bridge fresh daily UP prices into ML-ready time-series panel
+        run: |
+          python scripts/bridge_daily_prices_to_ml.py
+
       - name: Rebuild ML features with UPAG + Agmarknet + Agro-Weather (non-destructive join)
         run: |
           python scripts/enrich_ml_upag_features.py
@@ -62,6 +66,9 @@ jobs:
           git config user.email "ml-bot@kisanos.local"
           for f in \
             artifacts/up_daily_prices_latest.parquet \
+            artifacts/up_daily_prices_history.parquet \
+            artifacts/daily_unmatched_markets.json \
+            artifacts/bridge_daily_manifest.json \
             artifacts/live_mandi_cache_manifest.json \
             artifacts/up_districts_agro_weather_2021_2026.parquet \
             artifacts/up_mandi_arrivals_primary.parquet \

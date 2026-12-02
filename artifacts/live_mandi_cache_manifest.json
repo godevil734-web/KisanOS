@@ -1,0 +1,10 @@
+{
+  "latest_arrival_date": "02/12/2026",
+  "total_records": 320,
+  "mapped_records": 284,
+  "unmatched_records": 36,
+  "history_total_records": 594,
+  "synced_at_utc": "2026-12-02T14:01:41.163348+00:00",
+  "cache_bust_ts": 1796220101,
+  "source": "data.gov.in:9ef84268"
+}

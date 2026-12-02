@@ -30,10 +30,14 @@ from artifacts.models.feature_pipeline import (
     AGRO_WEATHER_PATH,
     ARRIVALS_PATH,
     DATA_PATH,
+    MAX_OBSERVATION_AGE_DAYS,
+    MIN_PAIR_HISTORY_ROWS,
     attach_leak_free_arrivals,
     build_agro_weather_table,
     build_arrival_tables,
+    clip_log_returns,
     compute_actionable_signal,
+    select_dominant_latest_rows,
 )
 from scripts.run_exp_d_upag import UPAG_FEATURES
 
@@ -122,9 +126,11 @@ def main():
         .astype("float32")
     )
 
-    # Keep exact latest observation row per (canonical_market, commodity)
-    latest = df.groupby(["canonical_market", "commodity"], as_index=False, sort=False).tail(1).copy()
+    # Keep exact latest dominant-variety observation row per (canonical_market, commodity)
+    latest = select_dominant_latest_rows(df, min_history_rows=MIN_PAIR_HISTORY_ROWS)
     del df
+    if latest.empty:
+        raise RuntimeError("No eligible (canonical_market, commodity) pairs met minimum history requirement.")
 
     latest = latest.merge(
         dist_daily[["district", "commodity", "observation_date", "district_crop_prev_median"]],
@@ -163,31 +169,59 @@ def main():
     for col in ["canonical_market", "commodity", "variety"]:
         latest[col] = pd.Categorical(latest[col], categories=cats[col])
 
-    # Run vectorized Exp D t+7 & t+30 predictions (identical log-return transform to training)
+    # Run vectorized Exp D t+7 & t+30 predictions (identical log-return transform + conservative bounds)
     cur_prices = latest["modal_price_per_quintal"].astype(float).to_numpy()
-    pred_log_t7 = m_t7["model"].predict(latest[m_t7["features"]])
-    pred_log_t30 = m_t30["model"].predict(latest[m_t30["features"]])
+    raw_log_t7 = m_t7["model"].predict(latest[m_t7["features"]])
+    raw_log_t30 = m_t30["model"].predict(latest[m_t30["features"]])
+    pred_log_t7, pred_log_t30 = clip_log_returns(raw_log_t7, raw_log_t30)
     pred_t7_arr = cur_prices * np.exp(pred_log_t7)
     pred_t30_arr = cur_prices * np.exp(pred_log_t30)
 
+    ref_date_str = str(latest["observation_date"].max())
+    age_days_arr = (
+        (pd.to_datetime(ref_date_str) - pd.to_datetime(latest["observation_date"])).dt.days
+        .clip(lower=0)
+        .astype(int)
+        .to_numpy()
+    )
+
     forecasts = {}
     signal_counts = {"SELL_NOW": 0, "HOLD": 0, "CRASH_WARNING": 0}
-    max_as_of = ""
+    active_count = 0
+    stale_count = 0
+    max_as_of = ref_date_str
 
     for idx, row in enumerate(latest.itertuples(index=False)):
         cur = float(cur_prices[idx])
         if not np.isfinite(cur) or cur <= 0:
             continue
+
+        as_of = str(row.observation_date)
+        age_d = int(age_days_arr[idx])
+        mkt = mkt_strs[idx]
+        crop = crop_strs[idx]
+
+        if age_d > MAX_OBSERVATION_AGE_DAYS:
+            stale_count += 1
+            forecasts[f"{mkt}::{crop}"] = {
+                "available": False,
+                "reason": "STALE_DATA",
+                "canonical_market": mkt,
+                "commodity": crop,
+                "district": str(row.district),
+                "as_of_date": as_of,
+                "age_days": age_d,
+                "last_observed_price": round(cur, 2),
+            }
+            continue
+
+        active_count += 1
         p7 = float(pred_t7_arr[idx])
         p30 = float(pred_t30_arr[idx])
         shock_raw = row.arrival_shock_ratio
         shock_val = None if pd.isna(shock_raw) else round(float(shock_raw), 3)
         sig = compute_actionable_signal(cur, p7, p30, shock_val)
         signal_counts[sig] = signal_counts.get(sig, 0) + 1
-
-        as_of = str(row.observation_date)
-        if as_of > max_as_of:
-            max_as_of = as_of
 
         msp_val = None if pd.isna(row.official_msp) else round(float(row.official_msp), 2)
         msp_ratio = None if pd.isna(row.price_to_msp_ratio) else round(float(row.price_to_msp_ratio), 3)
@@ -197,9 +231,10 @@ def main():
             else round(float(row.normalized_arrival_per_market), 2)
         )
 
-        mkt = mkt_strs[idx]
-        crop = crop_strs[idx]
         forecasts[f"{mkt}::{crop}"] = {
+            "available": True,
+            "freshness": "FRESH",
+            "age_days": age_d,
             "canonical_market": mkt,
             "commodity": crop,
             "district": str(row.district),
@@ -223,9 +258,12 @@ def main():
             "promoted_at_utc": bundle.get("promoted_at_utc"),
             "generated_at_utc": datetime.now(timezone.utc).isoformat(),
             "latest_as_of_date": max_as_of,
-            "total_forecasts": len(forecasts),
-            "markets_covered": int(latest["canonical_market"].nunique()),
-            "commodities_covered": sorted({v["commodity"] for v in forecasts.values()}),
+            "max_observation_age_days": MAX_OBSERVATION_AGE_DAYS,
+            "total_forecasts": active_count,
+            "stale_pairs_flagged": stale_count,
+            "total_entries": len(forecasts),
+            "markets_covered": int(latest.loc[age_days_arr <= MAX_OBSERVATION_AGE_DAYS, "canonical_market"].nunique()),
+            "commodities_covered": sorted({v["commodity"] for v in forecasts.values() if v.get("available", True)}),
         },
         "forecasts": forecasts,
     }
@@ -238,9 +276,12 @@ def main():
     manifest = {
         "generated_at_utc": out_payload["metadata"]["generated_at_utc"],
         "model": out_payload["metadata"]["model"],
-        "total_forecasts": len(forecasts),
+        "total_forecasts": active_count,
+        "stale_pairs_flagged": stale_count,
+        "total_entries": len(forecasts),
         "markets_covered": out_payload["metadata"]["markets_covered"],
         "latest_as_of_date": max_as_of,
+        "max_observation_age_days": MAX_OBSERVATION_AGE_DAYS,
         "output_path": str(OUT_JSON_PATH.relative_to(ROOT_DIR)),
         "file_size_kb": size_kb,
         "signal_distribution": signal_counts,
@@ -248,7 +289,10 @@ def main():
     }
     MANIFEST_PATH.parent.mkdir(parents=True, exist_ok=True)
     MANIFEST_PATH.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-    print(f"[LiveForecasts] Wrote {len(forecasts):,} Exp D forecasts to {OUT_JSON_PATH} ({size_kb} KB) in {manifest['elapsed_seconds']}s.")
+    print(
+        f"[LiveForecasts] Wrote {active_count:,} fresh + {stale_count:,} stale Exp D entries to "
+        f"{OUT_JSON_PATH} ({size_kb} KB) in {manifest['elapsed_seconds']}s."
+    )
     print(f"[LiveForecasts] Signals: {signal_counts}")
 
 

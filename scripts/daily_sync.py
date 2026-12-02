@@ -21,6 +21,7 @@ Strict Constraints:
 """
 
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -39,6 +40,7 @@ sys.path.insert(0, str(ROOT_DIR))
 from scripts.fetch_agmarknet_primary import (
     fetch_json_with_retry,
     fetch_weekly_month,
+    map_market_to_canonical,
     parse_arrivals_table,
     sanitize_crop_name,
 )
@@ -50,6 +52,8 @@ QUEUE_PATH = ARTIFACTS_DIR / "queued_up_commodities.json"
 PRIMARY_ARRIVALS_PARQUET = ARTIFACTS_DIR / "up_mandi_arrivals_primary.parquet"
 AGRO_WEATHER_PARQUET = ARTIFACTS_DIR / "up_districts_agro_weather_2021_2026.parquet"
 DAILY_PRICES_PARQUET = ARTIFACTS_DIR / "up_daily_prices_latest.parquet"
+DAILY_HISTORY_PARQUET = ARTIFACTS_DIR / "up_daily_prices_history.parquet"
+UNMATCHED_DAILY_JSON = ARTIFACTS_DIR / "daily_unmatched_markets.json"
 CACHE_MANIFEST_PATH = ARTIFACTS_DIR / "live_mandi_cache_manifest.json"
 
 
@@ -65,6 +69,73 @@ def load_env_key(name: str) -> str:
     return ""
 
 
+def _deterministic_obs_id(
+    state: str, district: str, market_key: str, commodity: str, variety: str, obs_date: str
+) -> str:
+    v_norm = variety.strip().lower() if variety and variety.strip() else "__null__"
+    raw = f"{state.strip().lower()}::{district.strip().lower()}::{market_key.strip().lower()}::{commodity.strip().lower()}::{v_norm}::{obs_date}"
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
+def _normalize_daily_records(raw_df: pd.DataFrame, ingested_at: str) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Filter strictly to Uttar Pradesh, validate prices/dates, map canonical markets, and isolate unmatched."""
+    if raw_df.empty:
+        return pd.DataFrame(), pd.DataFrame()
+
+    df = raw_df.copy()
+    df["state"] = df["state"].astype(str).str.strip()
+    df = df[df["state"].str.lower() == "uttar pradesh"].copy()
+    if df.empty:
+        return pd.DataFrame(), pd.DataFrame()
+
+    df["raw_arrival_date"] = df["arrival_date"].astype(str).str.strip()
+    parsed_dt = pd.to_datetime(df["raw_arrival_date"], dayfirst=True, errors="coerce")
+    df["observation_date"] = parsed_dt.dt.strftime("%Y-%m-%d")
+    df = df[df["observation_date"].notna()].copy()
+
+    for col in ("modal_price", "min_price", "max_price"):
+        df[col] = pd.to_numeric(df.get(col), errors="coerce")
+    df = df[df["modal_price"].notna() & (df["modal_price"] > 0)].copy()
+    if df.empty:
+        return pd.DataFrame(), pd.DataFrame()
+
+    df["raw_market"] = df["market"].astype(str).str.strip()
+    df["district"] = df["district"].astype(str).str.strip()
+    df["commodity"] = df["commodity"].astype(str).str.strip()
+    df["variety"] = df.get("variety", "Standard").fillna("Standard").astype(str).str.strip()
+    df.loc[df["variety"] == "", "variety"] = "Standard"
+    df["grade"] = df.get("grade", "FAQ").fillna("FAQ").astype(str).str.strip()
+    df.loc[df["grade"] == "", "grade"] = "FAQ"
+
+    df["canonical_market"] = df["raw_market"].map(map_market_to_canonical)
+    df["source"] = "data.gov.in:9ef84268"
+    df["ingested_at_utc"] = ingested_at
+
+    unmatched = df[df["canonical_market"].isna()][
+        ["raw_market", "district", "commodity", "observation_date", "modal_price"]
+    ].copy()
+    matched = df[df["canonical_market"].notna()].copy()
+    if not matched.empty:
+        matched["min_price"] = np.where(
+            matched["min_price"].notna() & (matched["min_price"] > 0), matched["min_price"], matched["modal_price"]
+        )
+        matched["max_price"] = np.where(
+            matched["max_price"].notna() & (matched["max_price"] > 0), matched["max_price"], matched["modal_price"]
+        )
+        matched["id"] = [
+            _deterministic_obs_id(r.state, r.district, r.canonical_market, r.commodity, r.variety, r.observation_date)
+            for r in matched.itertuples(index=False)
+        ]
+        matched = matched.rename(
+            columns={
+                "modal_price": "modal_price_per_quintal",
+                "min_price": "min_price_per_quintal",
+                "max_price": "max_price_per_quintal",
+            }
+        )
+    return matched, unmatched
+
+
 def sync_daily_prices(dry_run: bool = False) -> dict:
     api_key = load_env_key("DATA_GOV_API_KEY") or load_env_key("DATA_GOV_IN_API_KEY")
     rid = load_env_key("DATA_GOV_RESOURCE_ID") or "9ef84268-d588-465a-a308-a864a43d0070"
@@ -72,45 +143,132 @@ def sync_daily_prices(dry_run: bool = False) -> dict:
         print("[DailySync] DATA_GOV_API_KEY missing; skipping data.gov.in sync.")
         return {"rows": 0, "latest_arrival_date": None}
 
-    params = urllib.parse.urlencode({
-        "api-key": api_key,
-        "format": "json",
-        "limit": "500",
-        "filters[state]": "Uttar Pradesh",
-    })
-    url = f"https://api.data.gov.in/resource/{rid}?{params}"
-    req = urllib.request.Request(url, headers={"User-Agent": "KisanOS-DailySync/1.0"})
-    try:
-        with urllib.request.urlopen(req, timeout=25) as resp:
-            payload = json.loads(resp.read().decode("utf-8"))
-    except Exception as exc:
-        print(f"[DailySync] data.gov.in fetch warning (non-fatal): {exc}")
-        return {"rows": 0, "latest_arrival_date": None, "warning": str(exc)}
+    all_records = []
+    offset = 0
+    total_upstream = None
+    while True:
+        params = urllib.parse.urlencode({
+            "api-key": api_key,
+            "format": "json",
+            "limit": "500",
+            "offset": str(offset),
+            "filters[state.keyword]": "Uttar Pradesh",
+        })
+        url = f"https://api.data.gov.in/resource/{rid}?{params}"
+        req = urllib.request.Request(url, headers={"User-Agent": "KisanOS-DailySync/1.0"})
+        try:
+            with urllib.request.urlopen(req, timeout=25) as resp:
+                payload = json.loads(resp.read().decode("utf-8"))
+        except Exception as exc:
+            print(f"[DailySync] data.gov.in fetch warning (non-fatal): {exc}")
+            if not all_records:
+                return {"rows": 0, "latest_arrival_date": None, "warning": str(exc)}
+            break
 
-    records = payload.get("records", [])
-    if not records:
+        if total_upstream is None:
+            total_upstream = int(payload.get("total", 0) or 0)
+        recs = payload.get("records", [])
+        all_records.extend(recs)
+        if not recs or (total_upstream and len(all_records) >= total_upstream) or len(recs) < 500:
+            break
+        offset += len(recs)
+
+    if not all_records:
         print("[DailySync] data.gov.in returned 0 UP records.")
         return {"rows": 0, "latest_arrival_date": None}
 
-    df = pd.DataFrame(records)
-    df["_parsed_dt"] = pd.to_datetime(df["arrival_date"], dayfirst=True, errors="coerce")
-    df = df.sort_values("_parsed_dt", ascending=False).drop(columns=["_parsed_dt"]).reset_index(drop=True)
-    latest_date = str(df["arrival_date"].iloc[0])
+    ingested_at = datetime.now(timezone.utc).isoformat()
+    raw_df = pd.DataFrame(all_records)
+    raw_df = raw_df[raw_df["state"].astype(str).str.strip().str.lower() == "uttar pradesh"].copy()
+    raw_df["_parsed_dt"] = pd.to_datetime(raw_df["arrival_date"], dayfirst=True, errors="coerce")
+    raw_df = raw_df.sort_values("_parsed_dt", ascending=False).drop(columns=["_parsed_dt"]).reset_index(drop=True)
+    latest_date = str(raw_df["arrival_date"].iloc[0]) if not raw_df.empty else None
 
+    matched_live, unmatched_live = _normalize_daily_records(raw_df, ingested_at)
+
+    history_total = 0
     if not dry_run:
         ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
-        df.to_parquet(DAILY_PRICES_PARQUET, index=False)
+        # Accumulate historical daily UP increments without losing prior days
+        parts = []
+        if DAILY_HISTORY_PARQUET.exists():
+            parts.append(pd.read_parquet(DAILY_HISTORY_PARQUET))
+        elif DAILY_PRICES_PARQUET.exists():
+            # Salvage any pre-upgrade UP records currently in up_daily_prices_latest.parquet before overwriting it
+            try:
+                prior_raw = pd.read_parquet(DAILY_PRICES_PARQUET)
+                if "state" in prior_raw.columns:
+                    prior_up = prior_raw[
+                        prior_raw["state"].astype(str).str.strip().str.lower() == "uttar pradesh"
+                    ].copy()
+                    if not prior_up.empty:
+                        prior_matched, _ = _normalize_daily_records(prior_up, ingested_at)
+                        if not prior_matched.empty:
+                            parts.append(prior_matched)
+            except Exception as exc:
+                print(f"[DailySync] Warning salvaging prior {DAILY_PRICES_PARQUET.name}: {exc}")
+
+        # Keep up_daily_prices_latest.parquet strictly UP-only
+        tmp_latest = DAILY_PRICES_PARQUET.with_suffix(".parquet.tmp")
+        raw_df.to_parquet(tmp_latest, index=False)
+        os.replace(tmp_latest, DAILY_PRICES_PARQUET)
+
+        if not matched_live.empty:
+            parts.append(matched_live)
+
+        if parts:
+            hist_cols = [
+                "id", "state", "district", "canonical_market", "raw_market", "commodity",
+                "variety", "grade", "observation_date", "raw_arrival_date",
+                "modal_price_per_quintal", "min_price_per_quintal", "max_price_per_quintal",
+                "source", "ingested_at_utc",
+            ]
+            hist = pd.concat(parts, ignore_index=True)
+            for hc in hist_cols:
+                if hc not in hist.columns:
+                    hist[hc] = ""
+            hist = hist[hist_cols]
+            hist = hist.sort_values(["observation_date", "ingested_at_utc"]).drop_duplicates(
+                subset=["canonical_market", "commodity", "variety", "grade", "observation_date"],
+                keep="last",
+            ).reset_index(drop=True)
+            tmp_hist = DAILY_HISTORY_PARQUET.with_suffix(".parquet.tmp")
+            hist.to_parquet(tmp_hist, index=False)
+            os.replace(tmp_hist, DAILY_HISTORY_PARQUET)
+            history_total = int(len(hist))
+
+        # Quarantine unmatched UP markets (never silently drop)
+        unmatched_summary = {
+            "updated_at_utc": ingested_at,
+            "total_unmatched_rows": int(len(unmatched_live)),
+            "distinct_unmatched_markets": sorted(unmatched_live["raw_market"].unique().tolist()) if not unmatched_live.empty else [],
+            "sample_records": unmatched_live.head(25).to_dict(orient="records") if not unmatched_live.empty else [],
+        }
+        UNMATCHED_DAILY_JSON.write_text(json.dumps(unmatched_summary, indent=2), encoding="utf-8")
+
         manifest = {
             "latest_arrival_date": latest_date,
-            "total_records": int(len(df)),
-            "synced_at_utc": datetime.now(timezone.utc).isoformat(),
+            "total_records": int(len(raw_df)),
+            "mapped_records": int(len(matched_live)),
+            "unmatched_records": int(len(unmatched_live)),
+            "history_total_records": history_total,
+            "synced_at_utc": ingested_at,
             "cache_bust_ts": int(datetime.now(timezone.utc).timestamp()),
-            "source": "data.gov.in",
+            "source": "data.gov.in:9ef84268",
         }
         CACHE_MANIFEST_PATH.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 
-    print(f"[DailySync] data.gov.in UP prices: {len(df)} rows | latest arrival_date={latest_date} (dry_run={dry_run})")
-    return {"rows": int(len(df)), "latest_arrival_date": latest_date}
+    print(
+        f"[DailySync] data.gov.in UP prices: {len(raw_df)} UP rows (mapped={len(matched_live)}, unmatched={len(unmatched_live)}) "
+        f"| latest arrival_date={latest_date} | history_total={history_total} (dry_run={dry_run})"
+    )
+    return {
+        "rows": int(len(raw_df)),
+        "mapped_rows": int(len(matched_live)),
+        "unmatched_rows": int(len(unmatched_live)),
+        "history_total": history_total,
+        "latest_arrival_date": latest_date,
+    }
 
 
 def sync_7d_open_meteo_weather(dry_run: bool = False) -> dict:

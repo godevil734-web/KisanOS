@@ -117,6 +117,7 @@ export const MandiForecastCard: React.FC<MandiForecastCardProps> = ({
   const [selectedCommodity, setSelectedCommodity] = useState<string>(() => normalizeCommodityOption(defaultCommodity));
   const [userChangedMarket, setUserChangedMarket] = useState<boolean>(false);
   const [forecast, setForecast] = useState<MlForecastResponse | null>(null);
+  const [staleInfo, setStaleInfo] = useState<MlForecastResponse | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const abortRef = useRef<AbortController | null>(null);
@@ -134,12 +135,28 @@ export const MandiForecastCard: React.FC<MandiForecastCardProps> = ({
 
     setIsLoading(true);
     setErrorMsg(null);
+    setStaleInfo(null);
     try {
       const res = await api.getMlForecast(mkt, crop, controller.signal);
       if (controller.signal.aborted) return;
 
       if (res && res.success && res.available !== false && safeNum(res.current_price) !== null) {
         setForecast(res);
+      } else if (res && res.reason === 'STALE_DATA') {
+        const altMkt = res.district_fresh_alternative?.canonical_market;
+        if (
+          !defaultMarket &&
+          !userChangedMarket &&
+          altMkt &&
+          altMkt !== mkt &&
+          marketsList.some((m) => m.canonical_market === altMkt)
+        ) {
+          setSelectedMarket(altMkt);
+          return;
+        }
+        setForecast(null);
+        setStaleInfo(res);
+        setErrorMsg(null);
       } else {
         setForecast(null);
         setErrorMsg(
@@ -151,6 +168,7 @@ export const MandiForecastCard: React.FC<MandiForecastCardProps> = ({
     } catch (err: any) {
       if (err?.name === 'AbortError' || controller.signal.aborted) return;
       setForecast(null);
+      setStaleInfo(null);
       setErrorMsg(
         isHi
           ? 'इस मंडी/फसल का पूर्वानुमान डेटा उपलब्ध नहीं है — ऊपर लाइव मंडी भाव देखें।'
@@ -328,8 +346,41 @@ export const MandiForecastCard: React.FC<MandiForecastCardProps> = ({
         </div>
       )}
 
+      {/* Stale Data Guard Banner (never present old month/year quotes as current prices) */}
+      {!isLoading && staleInfo && (
+        <div className="p-4 rounded-xl bg-amber-50 border-2 border-amber-300 space-y-2.5 text-sm text-[#17251D]">
+          <div className="font-black flex flex-wrap items-center gap-2 text-amber-900">
+            <AlertTriangle className="h-4 w-4 text-amber-700 shrink-0" />
+            <span>
+              {isHi
+                ? `ताज़ा आवक भाव प्रतीक्षारत — अंतिम दर्ज भाव: ${staleInfo.as_of_date || 'अज्ञात'} (${staleInfo.age_days ?? '?'} दिन पुराना)`
+                : `Awaiting fresh arrival quote — last reported on ${staleInfo.as_of_date || 'unknown'} (${staleInfo.age_days ?? '?'} days ago)`}
+            </span>
+          </div>
+          <p className="text-xs font-semibold text-[#4B5850]">
+            {isHi
+              ? `गलत अनुमान से बचाने के लिए 7 दिनों से पुराने डेटा पर पूर्वानुमान रोका गया है।${safeNum(staleInfo.last_observed_price) !== null ? ` अंतिम दर्ज भाव: ₹${Math.round(safeNum(staleInfo.last_observed_price)!).toLocaleString('en-IN')}/क्विंटल।` : ''}`
+              : `To prevent inaccurate signals, automated forecasts are paused when mandi reports are over 7 days old.${safeNum(staleInfo.last_observed_price) !== null ? ` Last reported modal price: ₹${Math.round(safeNum(staleInfo.last_observed_price)!).toLocaleString('en-IN')}/quintal.` : ''}`}
+          </p>
+          {staleInfo.district_fresh_alternative?.canonical_market && (
+            <button
+              type="button"
+              onClick={() => {
+                setUserChangedMarket(true);
+                setSelectedMarket(staleInfo.district_fresh_alternative!.canonical_market);
+              }}
+              className="px-3.5 py-2 rounded-lg bg-[#315C45] hover:bg-[#264A37] text-white text-xs font-black cursor-pointer transition-colors"
+            >
+              {isHi
+                ? `जिले की सक्रिय मंडी देखें (${staleInfo.district_fresh_alternative.as_of_date || 'ताज़ा भाव'})`
+                : `Switch to active ${staleInfo.district || 'district'} mandi (${staleInfo.district_fresh_alternative.as_of_date || 'fresh'})`}
+            </button>
+          )}
+        </div>
+      )}
+
       {/* Resilient Fallback if unavailable or empty (never render blank) */}
-      {!isLoading && (errorMsg || !forecast || cur === null) && (
+      {!isLoading && !staleInfo && (errorMsg || !forecast || cur === null) && (
         <div className="p-4 rounded-xl bg-[#F7F5EF] border border-[#D8D2C4] text-sm font-bold text-[#26332C]">
           {errorMsg || (
             isHi
@@ -353,7 +404,7 @@ export const MandiForecastCard: React.FC<MandiForecastCardProps> = ({
             </div>
             {forecast.as_of_date && (
               <span className="text-xs font-bold text-[#637067] shrink-0">
-                {isHi ? `डेटा दिनांक: ${forecast.as_of_date}` : `Model as of ${forecast.as_of_date}`}
+                {isHi ? `दर्ज भाव दिनांक: ${forecast.as_of_date}` : `Latest Observed: ${forecast.as_of_date}`}
               </span>
             )}
           </div>
@@ -363,7 +414,9 @@ export const MandiForecastCard: React.FC<MandiForecastCardProps> = ({
             {/* Current Price */}
             <div className="p-4 rounded-xl bg-[#FAF9F5] border border-[#E5E0D5]">
               <div className="text-xs font-bold text-[#637067]">
-                {isHi ? 'आज का भाव (Aaj Ka Bhav)' : 'Current Price'}
+                {isHi
+                  ? `दर्ज मंडी भाव (${forecast.as_of_date || 'ताज़ा'})`
+                  : `Latest Observed (${forecast.as_of_date || 'Latest'})`}
               </div>
               <div className="text-2xl font-black text-[#17251D] mt-1">
                 ₹{Math.round(cur).toLocaleString('en-IN')}

@@ -23,8 +23,13 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { api, MandiLocationState, MandiPriceRecord, MandiCommoditySummary, MandiPricesResponse } from '../services/api';
-import { MandiPortalGapDisclaimer } from './MandiPortalGapDisclaimer';
-import { hasPortalGapDisclaimer } from '../config/mandiMarketGovernance';
+
+const hasValidModalPrice = (val: unknown, status?: unknown): boolean => {
+  if (String(status || '').toUpperCase() === 'UNAVAILABLE') return false;
+  if (val === null || val === undefined || String(val).toUpperCase() === 'UNAVAILABLE') return false;
+  const num = Number(val);
+  return Number.isFinite(num) && num > 0;
+};
 
 interface MandiPricesViewProps {
   user: any;
@@ -192,10 +197,12 @@ export const MandiPricesView: React.FC<MandiPricesViewProps> = ({
     fetchPrices(selectedState, selectedDistrict, selectedCommodity);
   }, [selectedState, selectedDistrict, selectedCommodity]);
 
-  // Filtered commodity summaries
+  // Filtered commodity summaries (exclude empty / missing / UNAVAILABLE modal prices)
   const filteredCommodities = useMemo(() => {
     if (!mandiData?.commoditySummaries) return [];
-    let list = mandiData.commoditySummaries;
+    let list = mandiData.commoditySummaries.filter((c) =>
+      hasValidModalPrice(c.avgModalPrice, (c as any).priceStatus)
+    );
 
     // Search query filter
     if (searchQuery.trim()) {
@@ -226,10 +233,12 @@ export const MandiPricesView: React.FC<MandiPricesViewProps> = ({
     });
   }, [mandiData, searchQuery, selectedGroup, sortBy]);
 
-  // Filtered raw mandi records
+  // Filtered raw mandi records (exclude missing / 0 / UNAVAILABLE modal prices)
   const filteredRecords = useMemo(() => {
     if (!mandiData?.records) return [];
-    let list = mandiData.records;
+    let list = mandiData.records.filter((r) =>
+      hasValidModalPrice(r.modalPrice, (r as any).priceStatus)
+    );
 
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase().trim();
@@ -247,21 +256,6 @@ export const MandiPricesView: React.FC<MandiPricesViewProps> = ({
 
     return list;
   }, [mandiData, searchQuery, selectedGroup]);
-
-  // Check if any visible or searched mandi is flagged for the portal gap disclaimer
-  const activeDisclaimerMarket = useMemo(() => {
-    if (searchQuery.trim() && hasPortalGapDisclaimer(searchQuery)) {
-      return searchQuery.trim();
-    }
-    if (filteredRecords.length > 0) {
-      for (const r of filteredRecords) {
-        if (hasPortalGapDisclaimer(r.market)) {
-          return r.market;
-        }
-      }
-    }
-    return null;
-  }, [searchQuery, filteredRecords]);
 
   // Unique groups for filter chips
   const availableGroups = useMemo(() => {
@@ -752,13 +746,6 @@ export const MandiPricesView: React.FC<MandiPricesViewProps> = ({
       </div>
 
       {/* ------------------------------------------------------------- */}
-      {/* 5.5 PORTAL MIGRATION DISCLAIMER BANNER (FOR TIER-1 LONG-GAP HUBS) */}
-      {/* ------------------------------------------------------------- */}
-      {activeDisclaimerMarket && (
-        <MandiPortalGapDisclaimer marketName={activeDisclaimerMarket} lang={lang} />
-      )}
-
-      {/* ------------------------------------------------------------- */}
       {/* 6. CONTENT AREA: COMMODITY CARDS OR DETAILED MANDI TABLE */}
       {/* ------------------------------------------------------------- */}
 
@@ -858,7 +845,9 @@ export const MandiPricesView: React.FC<MandiPricesViewProps> = ({
       )}
 
       {/* Zero Records Case */}
-      {!isLoadingPrices && (!errorMessage || (mandiData && mandiData.records.length === 0)) && mandiData && mandiData.records.length === 0 && (
+      {!isLoadingPrices && mandiData && (
+        (viewMode === 'commodities' ? filteredCommodities.length === 0 : filteredRecords.length === 0)
+      ) && !errorMessage && (
         <div className="bg-white rounded-2xl p-12 text-center border border-slate-200 space-y-4">
           <Landmark className="h-12 w-12 text-slate-300 mx-auto" />
           <h3 className="text-base font-bold text-slate-800">
@@ -891,7 +880,7 @@ export const MandiPricesView: React.FC<MandiPricesViewProps> = ({
       )}
 
       {/* VIEW MODE 1: COMMODITY CARDS VIEW */}
-      {!isLoadingPrices && mandiData && mandiData.records.length > 0 && viewMode === 'commodities' && (
+      {!isLoadingPrices && mandiData && filteredCommodities.length > 0 && viewMode === 'commodities' && (
         <div className="space-y-4">
           <div className="flex items-center justify-between text-xs text-slate-500 px-1">
             <span>
@@ -955,14 +944,6 @@ export const MandiPricesView: React.FC<MandiPricesViewProps> = ({
                       </div>
                     </div>
 
-                    {/* Arrivals Volume if available */}
-                    {item.totalArrivals !== null && item.totalArrivals !== undefined && (
-                      <div className="mt-3 text-xs text-slate-500 flex items-center justify-between pt-2 border-t border-slate-100">
-                        <span>{lang === 'hi' ? 'दैनिक आवक:' : 'Daily Arrivals:'}</span>
-                        <span className="font-bold text-slate-700">{item.totalArrivals} {item.arrivalsUnit || 'MT'}</span>
-                      </div>
-                    )}
-
                     {/* Location, Date & Official Source Metadata */}
                     <div className="mt-3 pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between text-[11px] text-slate-500 gap-1.5">
                       <div className="flex items-center gap-1 font-medium">
@@ -1004,7 +985,7 @@ export const MandiPricesView: React.FC<MandiPricesViewProps> = ({
       )}
 
       {/* VIEW MODE 2: DETAILED MANDIS TABLE VIEW */}
-      {!isLoadingPrices && mandiData && mandiData.records.length > 0 && viewMode === 'mandis' && (
+      {!isLoadingPrices && mandiData && filteredRecords.length > 0 && viewMode === 'mandis' && (
         <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
           <div className="p-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between text-xs text-slate-600">
             <span className="font-bold">
@@ -1020,63 +1001,40 @@ export const MandiPricesView: React.FC<MandiPricesViewProps> = ({
               <thead>
                 <tr className="bg-slate-100/70 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider text-[11px]">
                   <th className="py-3 px-3">{lang === 'hi' ? 'मंडी केंद्र (Market)' : 'Mandi Market'}</th>
-                  <th className="py-3 px-3">{lang === 'hi' ? 'राज्य व ज़िला (Location)' : 'State & District'}</th>
                   <th className="py-3 px-3">{lang === 'hi' ? 'फसल (Commodity)' : 'Commodity'}</th>
-                  <th className="py-3 px-3">{lang === 'hi' ? 'किस्म (Variety)' : 'Variety'}</th>
                   <th className="py-3 px-3 text-right">{lang === 'hi' ? 'न्यूनतम भाव (Min)' : 'Min Price'}</th>
-                  <th className="py-3 px-3 text-right">{lang === 'hi' ? 'मॉडल भाव (Modal)' : 'Modal Price'}</th>
+                  <th className="py-3 px-3 text-right">{lang === 'hi' ? 'मॉडल भाव (₹/क्विंटल)' : 'Modal Price (₹/Q)'}</th>
                   <th className="py-3 px-3 text-right">{lang === 'hi' ? 'अधिकतम भाव (Max)' : 'Max Price'}</th>
-                  <th className="py-3 px-3 text-center">{lang === 'hi' ? 'रिपोर्ट दिनांक' : 'Reported Date'}</th>
-                  <th className="py-3 px-3 text-right">{lang === 'hi' ? 'आवक (Arrivals)' : 'Arrivals'}</th>
-                  <th className="py-3 px-3 text-center">{lang === 'hi' ? 'डेटा स्रोत' : 'Source'}</th>
+                  <th className="py-3 px-3 text-center">{lang === 'hi' ? 'दिनांक' : 'Date'}</th>
                   <th className="py-3 px-3 text-center">{lang === 'hi' ? 'कार्यवाही' : 'Action'}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 font-medium text-slate-800">
                 {filteredRecords.slice(0, 100).map((record) => (
                   <tr key={record.id} className="hover:bg-slate-50/80 transition-colors">
-                    <td className="py-3 px-3 font-bold text-slate-900 flex items-center gap-1.5 flex-wrap">
-                      <Landmark className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
-                      <span>{record.market}</span>
-                      {hasPortalGapDisclaimer(record.market) && (
-                        <span 
-                          className="inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-amber-100 text-amber-800 border border-amber-300"
-                          title={lang === 'hi' ? 'Agmarknet 2.0 कटओवर: अंतराल में 0-सिंथेटिक डेटा नीति लागू' : 'Agmarknet 2.0 cutover: Zero synthetic data policy'}
-                        >
-                          Agmarknet 2.0
-                        </span>
-                      )}
-                    </td>
-                    <td className="py-3 px-3 text-slate-600">
-                      <div>{record.district}</div>
-                      <div className="text-[10px] text-slate-400">{record.state}</div>
+                    <td className="py-3 px-3 font-bold text-slate-900">
+                      <div className="flex items-center gap-1.5">
+                        <Landmark className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                        <span>{record.market}</span>
+                      </div>
+                      <div className="text-[10px] font-normal text-slate-500 pl-5">
+                        {record.district}, {record.state}
+                      </div>
                     </td>
                     <td className="py-3 px-3 font-bold text-emerald-950">
                       {record.commodity}
                     </td>
-                    <td className="py-3 px-3 text-slate-500">{record.variety || 'Standard'}</td>
                     <td className="py-3 px-3 text-right text-slate-600 font-semibold">
-                      ₹{record.minPrice.toLocaleString()}
-                      <div className="text-[10px] text-slate-400">₹{record.minPricePerKg || (record.minPrice / 100).toFixed(1)}/kg</div>
+                      {hasValidModalPrice(record.minPrice) ? `₹${record.minPrice.toLocaleString()}` : '—'}
                     </td>
                     <td className="py-3 px-3 text-right font-black text-slate-900">
-                      ₹{record.modalPrice.toLocaleString()} / Q
-                      <div className="text-[10px] font-bold text-emerald-700">₹{record.modalPricePerKg}/kg</div>
+                      ₹{record.modalPrice.toLocaleString()} /क्विंटल
                     </td>
                     <td className="py-3 px-3 text-right text-slate-600 font-semibold">
-                      ₹{record.maxPrice.toLocaleString()}
-                      <div className="text-[10px] text-slate-400">₹{record.maxPricePerKg || (record.maxPrice / 100).toFixed(1)}/kg</div>
+                      {hasValidModalPrice(record.maxPrice) ? `₹${record.maxPrice.toLocaleString()}` : '—'}
                     </td>
                     <td className="py-3 px-3 text-center text-slate-600 font-mono text-[11px]">
                       {record.arrivalDate || mandiData.reportDate}
-                    </td>
-                    <td className="py-3 px-3 text-right text-slate-600">
-                      {record.arrivals ? `${record.arrivals} ${record.arrivalsUnit || 'MT'}` : '-'}
-                    </td>
-                    <td className="py-3 px-3 text-center text-[10px] text-slate-500 font-medium">
-                      <span className="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200">
-                        {record.source || mandiData.source || 'data.gov.in'}
-                      </span>
                     </td>
                     <td className="py-3 px-3 text-center">
                       <div className="flex items-center justify-center gap-1">

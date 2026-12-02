@@ -73,9 +73,14 @@ export const RotatingMandiPriceCard: React.FC<RotatingMandiPriceCardProps> = ({
     );
   }
 
-  const isVerified = priceData?.priceStatus === 'VERIFIED';
-  const isUnavailable = priceData?.priceStatus === 'UNAVAILABLE';
-  const isFetching = priceData?.priceStatus === 'FETCHING';
+  const hasValidModal = Boolean(
+    priceData &&
+      priceData.priceStatus === 'VERIFIED' &&
+      typeof priceData.modalPrice === 'number' &&
+      Number.isFinite(priceData.modalPrice) &&
+      priceData.modalPrice > 0
+  );
+  const isUnavailable = priceData?.priceStatus === 'UNAVAILABLE' || (!priceData?.priceStatus && !hasValidModal);
 
   // Format last fetched time
   const formattedFetchTime = lastFetchTime
@@ -175,14 +180,14 @@ export const RotatingMandiPriceCard: React.FC<RotatingMandiPriceCardProps> = ({
 
         {/* Modal Price & Unit */}
         <div className="h-6 flex items-center">
-          {isVerified && priceData?.modalPrice ? (
+          {hasValidModal && priceData?.modalPrice ? (
             <div className="text-sm sm:text-base font-black text-[#17251D] flex items-baseline gap-1 truncate leading-none">
               <span>₹{priceData.modalPrice.toLocaleString('en-IN')}</span>
               <span className="text-[10px] text-[#657468] font-normal">/क्विंटल</span>
             </div>
           ) : isUnavailable ? (
-            <div className="text-xs font-bold text-slate-500 truncate" title="मूल्य अनुपलब्ध (Price unavailable)">
-              मूल्य अनुपलब्ध (N/A)
+            <div className="text-xs font-semibold text-slate-500 truncate">
+              ताज़ा भाव उपलब्ध नहीं
             </div>
           ) : (
             <div className="text-xs font-bold text-slate-400 animate-pulse truncate">

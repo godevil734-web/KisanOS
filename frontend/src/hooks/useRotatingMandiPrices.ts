@@ -19,6 +19,15 @@ export interface MandiCropPriceData {
 
 const ROTATION_INTERVAL_MS = 5000;
 
+const isCropPriceValid = (data?: MandiCropPriceData | null): boolean =>
+  Boolean(
+    data &&
+      data.priceStatus === 'VERIFIED' &&
+      typeof data.modalPrice === 'number' &&
+      Number.isFinite(data.modalPrice) &&
+      data.modalPrice > 0
+  );
+
 export function useRotatingMandiPrices(
   registeredCrops: string[] = [],
   locationState: string = 'Uttar Pradesh',
@@ -34,14 +43,20 @@ export function useRotatingMandiPrices(
   const isMounted = useRef<boolean>(true);
   const hasInitializedRef = useRef<boolean>(false);
 
-  // Keep index within bounds if registered crops array changes
+  // Skip crops with missing/unavailable prices during rotation whenever valid priced crops exist
+  const visibleCrops = useMemo(() => {
+    const valid = registeredCrops.filter((crop) => isCropPriceValid(priceMap[crop]));
+    return valid.length > 0 ? valid : registeredCrops;
+  }, [registeredCrops, priceMap]);
+
+  // Keep index within bounds if visible crops array changes
   useEffect(() => {
-    if (registeredCrops.length === 0) {
+    if (visibleCrops.length === 0) {
       setCurrentIndex(0);
-    } else if (currentIndex >= registeredCrops.length) {
+    } else if (currentIndex >= visibleCrops.length) {
       setCurrentIndex(0);
     }
-  }, [registeredCrops.length, currentIndex]);
+  }, [visibleCrops.length, currentIndex]);
 
   useEffect(() => {
     isMounted.current = true;
@@ -161,25 +176,25 @@ export function useRotatingMandiPrices(
     fetchAllCropPrices(false);
   }, [registeredCrops, fetchAllCropPrices]);
 
-  // 5-second rotation timer (Cycles through existing in-memory price map with ZERO API requests)
+  // 5-second rotation timer (Cycles through existing in-memory valid crops with ZERO API requests)
   useEffect(() => {
-    if (registeredCrops.length <= 1) return;
+    if (visibleCrops.length <= 1) return;
 
     const timer5s = setInterval(() => {
       // Pause rotation when browser tab is inactive or hidden
       if (typeof document !== 'undefined' && document.hidden) {
         return;
       }
-      setCurrentIndex(prev => (prev + 1) % registeredCrops.length);
+      setCurrentIndex(prev => (prev + 1) % visibleCrops.length);
     }, ROTATION_INTERVAL_MS);
 
     return () => {
       clearInterval(timer5s);
     };
-  }, [registeredCrops.length]);
+  }, [visibleCrops.length]);
 
   // Current crop and its mandi data (read purely from in-memory priceMap)
-  const currentCrop = registeredCrops[currentIndex] || '';
+  const currentCrop = visibleCrops[currentIndex] || '';
   const currentPriceData: MandiCropPriceData | null = useMemo(() => {
     if (!currentCrop) return null;
     return priceMap[currentCrop] || {
@@ -198,24 +213,24 @@ export function useRotatingMandiPrices(
 
   // Manual navigation controls
   const nextCrop = useCallback(() => {
-    if (registeredCrops.length <= 1) return;
-    setCurrentIndex(prev => (prev + 1) % registeredCrops.length);
-  }, [registeredCrops.length]);
+    if (visibleCrops.length <= 1) return;
+    setCurrentIndex(prev => (prev + 1) % visibleCrops.length);
+  }, [visibleCrops.length]);
 
   const prevCrop = useCallback(() => {
-    if (registeredCrops.length <= 1) return;
-    setCurrentIndex(prev => (prev - 1 + registeredCrops.length) % registeredCrops.length);
-  }, [registeredCrops.length]);
+    if (visibleCrops.length <= 1) return;
+    setCurrentIndex(prev => (prev - 1 + visibleCrops.length) % visibleCrops.length);
+  }, [visibleCrops.length]);
 
   const selectCrop = useCallback((index: number) => {
-    if (index >= 0 && index < registeredCrops.length) {
+    if (index >= 0 && index < visibleCrops.length) {
       setCurrentIndex(index);
     }
-  }, [registeredCrops.length]);
+  }, [visibleCrops.length]);
 
   return {
     currentIndex,
-    totalCrops: registeredCrops.length,
+    totalCrops: visibleCrops.length,
     currentCrop,
     currentPriceData,
     priceMap,

@@ -228,10 +228,17 @@ def build_up_crop_calendar_table() -> pd.DataFrame:
     return grid
 
 
-def build_normalized_arrivals_table(crosswalk_map: dict[str, dict]) -> pd.DataFrame:
-    """Compute leak-free daily total_arrivals / active_markets per commodity from primary arrivals."""
+def build_normalized_arrivals_table(crosswalk_map: dict[str, dict]) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """
+    Compute multi-frequency leak-free (total_arrivals * factor / active_markets) from weekly & monthly
+    Agmarknet 2.0 primary arrivals:
+      - Weekly:  avail_dt = observation_date + 1 day (strictly D-1 after week end, 14-day tolerance)
+      - Monthly: avail_dt = MonthEnd(observation_date) + 1 day (strictly post-month-end, 45-day tolerance,
+                 divided by 4.0 for weekly-equivalent scale fallback when weekly slice is absent)
+    """
+    empty_df = pd.DataFrame(columns=["avail_dt", "commodity", "normalized_arrival_per_market"])
     if not PRIMARY_ARRIVALS_PATH.exists():
-        return pd.DataFrame(columns=["avail_dt", "commodity", "normalized_arrival_per_market"])
+        return empty_df, empty_df.copy()
 
     arr = pd.read_parquet(
         PRIMARY_ARRIVALS_PATH,
@@ -240,31 +247,43 @@ def build_normalized_arrivals_table(crosswalk_map: dict[str, dict]) -> pd.DataFr
     arr = arr.dropna(subset=["observation_date", "canonical_market", "commodity", "arrival_quantity_tonnes"]).copy()
     arr = arr.drop_duplicates(subset=["observation_date", "canonical_market", "commodity"], keep="last")
 
-    agg = (
-        arr.groupby(["observation_date", "commodity"], as_index=False)
-        .agg(
-            total_arrivals=("arrival_quantity_tonnes", "sum"),
-            active_markets=("canonical_market", "nunique"),
-        )
-    )
-    agg = agg[agg["active_markets"] > 0].copy()
-
-    # Apply crosswalk arrival_to_production_factor (e.g. 0.67 milled rice equiv for Paddy)
     def _get_factor(crop_name: str) -> float:
         entry = crosswalk_map.get(_normalize_crop_key(crop_name))
         if entry and pd.notna(entry["arrival_factor"]):
             return float(entry["arrival_factor"])
         return 1.0
 
-    factors = agg["commodity"].map(_get_factor).astype("float64")
-    agg["normalized_arrival_per_market"] = (
-        (agg["total_arrivals"] * factors) / agg["active_markets"]
-    ).astype("float32")
+    def _agg_granularity(sub_df: pd.DataFrame, is_monthly_gran: bool) -> pd.DataFrame:
+        if sub_df.empty:
+            return empty_df.copy()
+        agg = (
+            sub_df.groupby(["observation_date", "commodity"], as_index=False)
+            .agg(
+                total_arrivals=("arrival_quantity_tonnes", "sum"),
+                active_markets=("canonical_market", "nunique"),
+            )
+        )
+        agg = agg[agg["active_markets"] > 0].copy()
+        factors = agg["commodity"].map(_get_factor).astype("float64")
+        scale = 4.0 if is_monthly_gran else 1.0
+        agg["normalized_arrival_per_market"] = (
+            (agg["total_arrivals"] * factors) / (agg["active_markets"] * scale)
+        ).astype("float32")
+        rep_dt = pd.to_datetime(agg["observation_date"])
+        if is_monthly_gran:
+            agg["avail_dt"] = rep_dt + pd.offsets.MonthEnd(0) + pd.Timedelta(days=1)
+        else:
+            agg["avail_dt"] = rep_dt + pd.Timedelta(days=1)
+        return (
+            agg[["avail_dt", "commodity", "normalized_arrival_per_market"]]
+            .sort_values("avail_dt")
+            .reset_index(drop=True)
+        )
 
-    # Enforce strict D-1 availability: arrivals reported on date D become available on D + 1 day
-    agg["avail_dt"] = pd.to_datetime(agg["observation_date"]) + pd.Timedelta(days=1)
-    agg = agg[["avail_dt", "commodity", "normalized_arrival_per_market"]].sort_values("avail_dt").reset_index(drop=True)
-    return agg
+    is_monthly = arr["observation_date"].astype(str).str.endswith("-01")
+    wk_norm_df = _agg_granularity(arr.loc[~is_monthly], is_monthly_gran=False)
+    mo_norm_df = _agg_granularity(arr.loc[is_monthly], is_monthly_gran=True)
+    return wk_norm_df, mo_norm_df
 
 
 def build_compact_upag_snapshot(
@@ -291,7 +310,7 @@ def enrich_batch(
     msp_df: pd.DataFrame,
     apy_df: pd.DataFrame,
     cal_df: pd.DataFrame,
-    norm_arr_df: pd.DataFrame,
+    norm_arr_tables: tuple[pd.DataFrame, pd.DataFrame],
 ) -> pd.DataFrame:
     # Drop previously added engineered columns to remain 100% idempotent on rebuilds
     df = batch_df.drop(columns=[c for c in ENGINEERED_COLS if c in batch_df.columns]).copy()
@@ -390,31 +409,46 @@ def enrich_batch(
     df["is_harvest_month"] = df["is_harvest_month"].astype("float32")
     df["is_sowing_month"] = df["is_sowing_month"].astype("float32")
 
-    # 4. normalized_arrival_per_market (D-1 safe backward asof within 7 days)
-    if not norm_arr_df.empty:
-        left_arr = df[["_orig_idx", "_obs_dt", "commodity"]].copy()
-        left_arr["commodity"] = left_arr["commodity"].astype(str)
-        left_arr = left_arr.sort_values("_obs_dt")
-        right_arr = norm_arr_df.sort_values("avail_dt")
-        joined_arr = pd.merge_asof(
+    # 4. normalized_arrival_per_market (multi-frequency backward asof: weekly <=14d, monthly fallback <=45d)
+    wk_norm_df, mo_norm_df = norm_arr_tables
+    left_arr = df[["_orig_idx", "_obs_dt", "commodity"]].copy()
+    left_arr["commodity"] = left_arr["commodity"].astype(str)
+    left_arr = left_arr.sort_values("_obs_dt")
+
+    if not wk_norm_df.empty:
+        joined_wk = pd.merge_asof(
             left_arr,
-            right_arr,
+            wk_norm_df.sort_values("avail_dt").rename(columns={"normalized_arrival_per_market": "_wk_norm"}),
             left_on="_obs_dt",
             right_on="avail_dt",
             by="commodity",
             direction="backward",
-            tolerance=pd.Timedelta(days=7),
+            tolerance=pd.Timedelta(days=14),
             allow_exact_matches=True,
         )
-        df = df.merge(
-            joined_arr[["_orig_idx", "normalized_arrival_per_market"]],
-            on="_orig_idx",
-            how="left",
-        )
+        df = df.merge(joined_wk[["_orig_idx", "_wk_norm"]], on="_orig_idx", how="left")
     else:
-        df["normalized_arrival_per_market"] = np.nan
+        df["_wk_norm"] = np.nan
 
-    df["normalized_arrival_per_market"] = df["normalized_arrival_per_market"].astype("float32")
+    if not mo_norm_df.empty:
+        joined_mo = pd.merge_asof(
+            left_arr,
+            mo_norm_df.sort_values("avail_dt").rename(columns={"normalized_arrival_per_market": "_mo_norm"}),
+            left_on="_obs_dt",
+            right_on="avail_dt",
+            by="commodity",
+            direction="backward",
+            tolerance=pd.Timedelta(days=45),
+            allow_exact_matches=True,
+        )
+        df = df.merge(joined_mo[["_orig_idx", "_mo_norm"]], on="_orig_idx", how="left")
+    else:
+        df["_mo_norm"] = np.nan
+
+    df["normalized_arrival_per_market"] = (
+        df["_wk_norm"].combine_first(df["_mo_norm"])
+    ).astype("float32")
+    df = df.drop(columns=["_wk_norm", "_mo_norm"])
 
     # Restore exact original row order and drop helper keys
     df = df.sort_values("_orig_idx").drop(
@@ -506,10 +540,10 @@ def main():
     msp_df = build_msp_table()
     apy_df = build_up_apy_district_table()
     cal_df = build_up_crop_calendar_table()
-    norm_arr_df = build_normalized_arrivals_table(crosswalk_map)
+    norm_arr_tables = build_normalized_arrivals_table(crosswalk_map)
 
     priority_check = verify_priority_crosswalks(crosswalk_map, cal_df)
-    print(f"[UPAG] Loaded MSP={len(msp_df)} rows, UP APY_district={len(apy_df)} rows ({apy_df['upag_district'].nunique()} districts), UP crop_calendar={len(cal_df)} rows, norm_arrivals={len(norm_arr_df)} rows")
+    print(f"[UPAG] Loaded MSP={len(msp_df)} rows, UP APY_district={len(apy_df)} rows ({apy_df['upag_district'].nunique()} districts), UP crop_calendar={len(cal_df)} rows, norm_arrivals_weekly={len(norm_arr_tables[0])} rows, norm_arrivals_monthly={len(norm_arr_tables[1])} rows")
     print("[UPAG] Priority crop mapping:", json.dumps(priority_check, indent=2))
 
     build_compact_upag_snapshot(msp_df, apy_df, cal_df)
@@ -523,7 +557,7 @@ def main():
 
     if args.dry_run:
         sample_batch = next(pf.iter_batches(batch_size=25000)).to_pandas()
-        enriched_sample = enrich_batch(sample_batch, crosswalk_map, msp_df, apy_df, cal_df, norm_arr_df)
+        enriched_sample = enrich_batch(sample_batch, crosswalk_map, msp_df, apy_df, cal_df, norm_arr_tables)
         cov = {c: round(float(enriched_sample[c].notna().mean() * 100), 2) for c in ENGINEERED_COLS}
         print(f"[UPAG Dry-Run] Sample batch rows preserved: {len(sample_batch)} -> {len(enriched_sample)}")
         print("[UPAG Dry-Run] Non-null coverage (%):", json.dumps(cov))
@@ -536,7 +570,7 @@ def main():
 
     for rg_idx in range(pf.num_row_groups):
         batch_df = pf.read_row_group(rg_idx).to_pandas()
-        enriched = enrich_batch(batch_df, crosswalk_map, msp_df, apy_df, cal_df, norm_arr_df)
+        enriched = enrich_batch(batch_df, crosswalk_map, msp_df, apy_df, cal_df, norm_arr_tables)
         total_written += len(enriched)
         for c in ENGINEERED_COLS:
             non_null_counts[c] += int(enriched[c].notna().sum())

@@ -37,6 +37,7 @@ import pandas as pd
 ROOT_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT_DIR))
 
+from scripts.backfill_agmarknet_daily import run_backfill as sync_market_details_window
 from scripts.fetch_agmarknet_primary import (
     fetch_json_with_retry,
     fetch_weekly_month,
@@ -570,6 +571,17 @@ def main():
 
     print(f"=== KISAN OS DAILY SYNC START (dry_run={args.dry_run}) ===")
     price_res = sync_daily_prices(dry_run=args.dry_run)
+    # Sync captcha-free market_details_sp daily prices + daily arrivals for today & past 2 days
+    today_dt = datetime.now().date()
+    md_from = (today_dt - timedelta(days=2)).isoformat()
+    md_to = today_dt.isoformat()
+    try:
+        market_details_res = sync_market_details_window(
+            md_from, md_to, dry_run=args.dry_run, refresh=not args.dry_run
+        )
+    except Exception as exc:
+        print(f"[DailySync] market_details_sp warning (non-fatal): {exc}")
+        market_details_res = {"warning": str(exc)}
     weather_res = sync_7d_open_meteo_weather(dry_run=args.dry_run)
     arr_limit = args.max_arrival_crops if args.max_arrival_crops is not None else (6 if args.dry_run else None)
     arr_res = sync_agmarknet_arrivals(
@@ -584,6 +596,7 @@ def main():
     summary = {
         "dry_run": args.dry_run,
         "daily_prices": price_res,
+        "market_details_daily": market_details_res,
         "agro_weather": weather_res,
         "agmarknet_arrivals": arr_res,
         **({"monthly_prices": monthly_res} if monthly_res is not None else {}),

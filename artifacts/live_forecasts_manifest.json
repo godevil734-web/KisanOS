@@ -1,20 +1,20 @@
 {
-  "generated_at_utc": "2026-12-02T16:35:23.046722+00:00",
+  "generated_at_utc": "2026-12-02T16:49:09.695250+00:00",
   "model": "Exp D \u2022 LightGBM",
-  "total_forecasts": 1583,
-  "fresh_daily_forecasts": 219,
-  "monthly_anchored_forecasts": 1364,
-  "stale_pairs_flagged": 1200,
+  "total_forecasts": 1587,
+  "fresh_daily_forecasts": 1118,
+  "monthly_anchored_forecasts": 469,
+  "stale_pairs_flagged": 1196,
   "total_entries": 2783,
   "markets_covered": 201,
   "latest_as_of_date": "2026-12-02",
   "max_observation_age_days": 7,
   "output_path": "frontend/public/data/live_forecasts.json",
-  "file_size_kb": 1097.3,
+  "file_size_kb": 1081.9,
   "signal_distribution": {
-    "SELL_NOW": 448,
-    "HOLD": 238,
-    "CRASH_WARNING": 897
+    "SELL_NOW": 474,
+    "HOLD": 262,
+    "CRASH_WARNING": 851
   },
-  "elapsed_seconds": 14.1
+  "elapsed_seconds": 13.86
 }

@@ -67,6 +67,7 @@ jobs:
           for f in \
             artifacts/up_daily_prices_latest.parquet \
             artifacts/up_daily_prices_history.parquet \
+            artifacts/up_daily_arrivals_agmarknet.parquet \
             artifacts/up_monthly_prices_2026.parquet \
             artifacts/daily_unmatched_markets.json \
             artifacts/bridge_daily_manifest.json \

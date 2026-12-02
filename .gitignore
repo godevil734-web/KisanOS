@@ -20,3 +20,15 @@ backend/data/db.json
 *.log
 logs/
 .DS_Store
+
+# Python caches
+**/__pycache__/
+*.pyc
+
+# Large ML datasets & local data exports (>100 MB / >10K files)
+data/
+kisan_os_ml_ready.csv
+kisan_os_ml_ready.parquet
+artifacts/ceda_arrivals_cache/
+artifacts/up_mandi_arrivals.parquet
+artifacts/up_mandi_arrivals_ceda.parquet

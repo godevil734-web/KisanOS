@@ -88,6 +88,7 @@ interface IndexedForecastBundle {
   bundle: LiveForecastBundle;
   exactLower: Map<string, Partial<MlForecastResponse>>;
   byDistrictCrop: Map<string, Partial<MlForecastResponse>>;
+  byMarketActiveCrops: Map<string, string[]>;
 }
 
 const DISTRICT_NORM_ALIASES: Record<string, string> = {
@@ -175,7 +176,13 @@ let inFlightForecastPromise: Promise<IndexedForecastBundle | null> | null = null
 function buildForecastIndex(bundle: LiveForecastBundle): IndexedForecastBundle {
   const exactLower = new Map<string, Partial<MlForecastResponse>>();
   const byDistrictCrop = new Map<string, Partial<MlForecastResponse>>();
+  const byMarketActiveCropsMap = new Map<string, Set<string>>();
   const forecasts = bundle.forecasts || {};
+
+  const freshnessRank = (e?: Partial<MlForecastResponse>): number => {
+    if (!e || e.available === false) return 0;
+    return e.freshness === 'MONTHLY_ANCHORED' ? 1 : 2;
+  };
 
   for (const [k, entry] of Object.entries(forecasts)) {
     const parts = k.split('::');
@@ -183,27 +190,39 @@ function buildForecastIndex(bundle: LiveForecastBundle): IndexedForecastBundle {
     const rawMkt = parts.slice(0, parts.length - 1).join('::') || entry.canonical_market || '';
     exactLower.set(`${normText(rawMkt)}::${normText(rawCrop)}`, entry);
 
+    if (entry.available !== false && rawCrop) {
+      const mkKey = normText(rawMkt);
+      if (!byMarketActiveCropsMap.has(mkKey)) {
+        byMarketActiveCropsMap.set(mkKey, new Set<string>());
+      }
+      byMarketActiveCropsMap.get(mkKey)!.add(String(entry.commodity || rawCrop));
+    }
+
     const dist = entry.district ? normDistrict(entry.district) : (parts[1] ? normDistrict(parts[1].replace(/_/g, ' ')) : '');
     if (dist) {
       const dcKey = `${dist}::${normText(rawCrop)}`;
       const existing = byDistrictCrop.get(dcKey);
-      const entryFresh = entry.available !== false;
-      const existingFresh = existing ? existing.available !== false : false;
+      const entryRank = freshnessRank(entry);
+      const existingRank = freshnessRank(existing);
       const isMainHub = rawMkt.endsWith(`::${dist.replace(/\s+/g, '_')}_apmc`);
       const existingIsMainHub = existing?.canonical_market
         ? String(existing.canonical_market).endsWith(`::${dist.replace(/\s+/g, '_')}_apmc`)
         : false;
-      // Always prefer fresh entries over stale entries; tie-break main district APMC only within same freshness tier
+      // Prefer FRESH daily > MONTHLY_ANCHORED > STALE_DATA; tie-break main district APMC within same tier
       const shouldReplace =
         !existing ||
-        (entryFresh && !existingFresh) ||
-        (entryFresh === existingFresh && isMainHub && !existingIsMainHub);
+        entryRank > existingRank ||
+        (entryRank === existingRank && isMainHub && !existingIsMainHub);
       if (shouldReplace) {
         byDistrictCrop.set(dcKey, entry);
       }
     }
   }
-  return { bundle, exactLower, byDistrictCrop };
+  const byMarketActiveCrops = new Map<string, string[]>();
+  for (const [mk, cropsSet] of byMarketActiveCropsMap.entries()) {
+    byMarketActiveCrops.set(mk, Array.from(cropsSet).sort());
+  }
+  return { bundle, exactLower, byDistrictCrop, byMarketActiveCrops };
 }
 
 async function loadLiveForecastsBundle(signal?: AbortSignal): Promise<IndexedForecastBundle | null> {
@@ -446,6 +465,7 @@ export function resolveForecastEntry(
           success: true,
           available: true,
           freshness: entry.freshness || 'FRESH',
+          price_source: entry.price_source || 'daily_spot',
           age_days: entry.age_days,
           model_version: modelVer,
           canonical_market: entry.canonical_market || canonicalMarket,
@@ -464,6 +484,8 @@ export function resolveForecastEntry(
           signal: entry.signal || 'SELL_NOW'
         };
       }
+      const mNormKey = normText(MARKET_ALIAS_TO_CANONICAL.get(normText(canonicalMarket)) || canonicalMarket);
+      const activeCropsInMkt = indexed.byMarketActiveCrops.get(mNormKey) || [];
       if (entry && entry.available === false) {
         const distKey = entry.district ? `${normDistrict(entry.district)}::${normText(entry.commodity || commodity)}` : '';
         const alt = distKey ? indexed.byDistrictCrop.get(distKey) : undefined;
@@ -492,6 +514,7 @@ export function resolveForecastEntry(
           age_days: entry.age_days,
           last_observed_price: entry.last_observed_price,
           district_fresh_alternative: freshAlt,
+          active_commodities_in_market: activeCropsInMkt,
         };
       }
       return {
@@ -499,7 +522,8 @@ export function resolveForecastEntry(
         available: false,
         reason: 'NO_HISTORY',
         message: 'No historical forecast data available for this market and commodity.',
-        model_version: modelVer
+        model_version: modelVer,
+        active_commodities_in_market: activeCropsInMkt,
       };
     }
 
@@ -712,6 +736,7 @@ export interface MlForecastResponse {
   success: boolean;
   available?: boolean;
   freshness?: string;
+  price_source?: string;
   age_days?: number;
   reason?: string;
   message?: string;
@@ -729,6 +754,7 @@ export interface MlForecastResponse {
     as_of_date?: string;
     current_price?: number;
   };
+  active_commodities_in_market?: string[];
   predicted_price_t7?: number;
   predicted_price_t30?: number;
   pct_change_t7?: number;

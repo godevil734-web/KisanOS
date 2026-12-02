@@ -32,12 +32,22 @@ from artifacts.models.feature_pipeline import (
     DATA_PATH,
     MAX_OBSERVATION_AGE_DAYS,
     MIN_PAIR_HISTORY_ROWS,
+    MONTHLY_PRICES_PATH,
+    _expand_arrival_commodity_aliases,
     attach_leak_free_arrivals,
     build_agro_weather_table,
     build_arrival_tables,
     clip_log_returns,
     compute_actionable_signal,
     select_dominant_latest_rows,
+)
+from scripts.enrich_ml_upag_features import (
+    build_msp_table,
+    build_normalized_arrivals_table,
+    build_up_apy_district_table,
+    build_up_crop_calendar_table,
+    enrich_batch,
+    load_crosswalk_lookup,
 )
 from scripts.run_exp_d_upag import UPAG_FEATURES
 
@@ -87,6 +97,7 @@ def main():
 
     alias_data = json.loads(ALIAS_DICT_PATH.read_text(encoding="utf-8"))
     canon_mkts = sorted({p["canonical_market"] for p in alias_data["approved_pairs"]})
+    mkt_to_district = {p["canonical_market"]: p["district"] for p in alias_data["approved_pairs"]}
 
     cols = [
         "id", "district", "canonical_market", "commodity", "variety", "observation_date",
@@ -127,8 +138,19 @@ def main():
     )
 
     # Keep exact latest dominant-variety observation row per (canonical_market, commodity)
-    latest = select_dominant_latest_rows(df, min_history_rows=MIN_PAIR_HISTORY_ROWS)
-    del df
+    latest = select_dominant_latest_rows(df, min_history_rows=MIN_PAIR_HISTORY_ROWS, exclude_high_gap_only=True)
+    # Map historical dominant varieties for fallback when anchoring monthly prices
+    var_counts = (
+        df.groupby(["canonical_market", "commodity", "variety"], as_index=False)["observation_date"]
+        .size()
+        .sort_values(["canonical_market", "commodity", "size"])
+        .groupby(["canonical_market", "commodity"], as_index=False)
+        .tail(1)
+    )
+    dom_var_map = {
+        (r.canonical_market, r.commodity): r.variety for r in var_counts.itertuples(index=False)
+    }
+    del df, var_counts
     if latest.empty:
         raise RuntimeError("No eligible (canonical_market, commodity) pairs met minimum history requirement.")
 
@@ -137,6 +159,117 @@ def main():
         on=["district", "commodity", "observation_date"],
         how="left",
     )
+    latest["freshness_tier"] = "FRESH"
+    latest["price_source_tag"] = "daily_spot"
+
+    # Tier-2 anchor: rescue >7d daily pairs using official Agmarknet recent monthly clearing prices
+    ref_daily_max = str(latest["observation_date"].max())
+    if MONTHLY_PRICES_PATH.exists():
+        mp_raw = pd.read_parquet(MONTHLY_PRICES_PATH)
+        mp_exp = _expand_arrival_commodity_aliases(
+            mp_raw.assign(observation_date=mp_raw["report_month"])
+        )
+        mp_exp = mp_exp[
+            mp_exp["commodity"].isin(TARGET_COMMODITIES) & mp_exp["canonical_market"].isin(canon_mkts)
+        ].copy()
+        if not mp_exp.empty:
+            mp_exp["anchor_date"] = (
+                pd.to_datetime(mp_exp["report_month"] + "-01") + pd.offsets.MonthEnd(0)
+            ).dt.strftime("%Y-%m-%d")
+            mp_exp = mp_exp.sort_values("anchor_date").drop_duplicates(
+                subset=["canonical_market", "commodity"], keep="last"
+            )
+            mp_exp["district"] = mp_exp["canonical_market"].map(mkt_to_district).fillna("")
+            mp_dist_prev = (
+                mp_exp.groupby(["district", "commodity"], as_index=False)["prev_month_modal_price"]
+                .median()
+                .rename(columns={"prev_month_modal_price": "mp_dist_prev"})
+            )
+            mp_exp = mp_exp.merge(mp_dist_prev, on=["district", "commodity"], how="left")
+
+            latest_idx = {(r.canonical_market, r.commodity): i for i, r in enumerate(latest.itertuples(index=False))}
+            extra_rows = []
+            for mr in mp_exp.itertuples(index=False):
+                pair = (mr.canonical_market, mr.commodity)
+                anchor_dt = str(mr.anchor_date)
+                anchor_age = max(0, int((pd.to_datetime(ref_daily_max) - pd.to_datetime(anchor_dt)).days))
+                if anchor_age > MAX_OBSERVATION_AGE_DAYS:
+                    continue
+                cur_m = float(mr.monthly_modal_price)
+                prev_m = float(mr.prev_month_modal_price) if pd.notna(mr.prev_month_modal_price) else np.nan
+                roll30_m = float(np.nanmean([prev_m, cur_m])) if np.isfinite(prev_m) else cur_m
+                dist_prev_m = float(mr.mp_dist_prev) if pd.notna(mr.mp_dist_prev) else np.nan
+
+                if pair in latest_idx:
+                    idx_l = latest_idx[pair]
+                    old_dt = str(latest.at[idx_l, "observation_date"])
+                    old_age = max(0, int((pd.to_datetime(ref_daily_max) - pd.to_datetime(old_dt)).days))
+                    if old_age <= MAX_OBSERVATION_AGE_DAYS or anchor_dt <= old_dt:
+                        continue
+                    gap_d = float(max(1, (pd.to_datetime(anchor_dt) - pd.to_datetime(old_dt)).days))
+                    latest.at[idx_l, "observation_date"] = anchor_dt
+                    latest.at[idx_l, "days_since_last_obs"] = gap_d
+                    latest.at[idx_l, "is_post_hiatus"] = bool(gap_d >= 8.0)
+                    latest.at[idx_l, "modal_price_per_quintal"] = cur_m
+                    latest.at[idx_l, "min_price_per_quintal"] = cur_m
+                    latest.at[idx_l, "max_price_per_quintal"] = cur_m
+                    latest.at[idx_l, "lag_7"] = np.nan
+                    latest.at[idx_l, "lag_14"] = np.nan
+                    latest.at[idx_l, "lag_30"] = prev_m
+                    latest.at[idx_l, "rolling_mean_7"] = cur_m
+                    latest.at[idx_l, "rolling_mean_14"] = cur_m
+                    latest.at[idx_l, "rolling_mean_30"] = roll30_m
+                    if np.isfinite(dist_prev_m):
+                        latest.at[idx_l, "district_crop_prev_median"] = dist_prev_m
+                    latest.at[idx_l, "freshness_tier"] = "MONTHLY_ANCHORED"
+                    latest.at[idx_l, "price_source_tag"] = "agmarknet_monthly"
+                else:
+                    extra_rows.append({
+                        "id": f"monthly-{mr.canonical_market}-{mr.commodity}-{anchor_dt}",
+                        "district": mr.district,
+                        "canonical_market": mr.canonical_market,
+                        "commodity": mr.commodity,
+                        "variety": dom_var_map.get(pair, "Other"),
+                        "observation_date": anchor_dt,
+                        "modal_price_per_quintal": cur_m,
+                        "min_price_per_quintal": cur_m,
+                        "max_price_per_quintal": cur_m,
+                        "days_since_last_obs": 30.0,
+                        "is_post_hiatus": True,
+                        "gap_segment_id": 1,
+                        "is_high_gap_hub": False,
+                        "ml_train_eligible": True,
+                        "lag_7": np.nan,
+                        "lag_14": np.nan,
+                        "lag_30": prev_m,
+                        "rolling_mean_7": cur_m,
+                        "rolling_mean_14": cur_m,
+                        "rolling_mean_30": roll30_m,
+                        "district_crop_prev_median": dist_prev_m,
+                        "freshness_tier": "MONTHLY_ANCHORED",
+                        "price_source_tag": "agmarknet_monthly",
+                    })
+            if extra_rows:
+                latest = pd.concat([latest, pd.DataFrame(extra_rows)], ignore_index=True)
+
+            # Recompute UPAG features strictly aligned to observation_date on all MONTHLY_ANCHORED rows
+            m_mask = latest["freshness_tier"] == "MONTHLY_ANCHORED"
+            if m_mask.any():
+                crosswalk_map = load_crosswalk_lookup()
+                msp_df = build_msp_table()
+                apy_df = build_up_apy_district_table()
+                cal_df = build_up_crop_calendar_table()
+                norm_arr_tables = build_normalized_arrivals_table(crosswalk_map)
+                anchored_enriched = enrich_batch(
+                    latest.loc[m_mask].copy(),
+                    crosswalk_map,
+                    msp_df,
+                    apy_df,
+                    cal_df,
+                    norm_arr_tables,
+                )
+                for uc in UPAG_FEATURES:
+                    latest.loc[m_mask, uc] = anchored_enriched[uc].to_numpy()
     del dist_daily
 
     latest["price_spread"] = (latest["max_price_per_quintal"] - latest["min_price_per_quintal"]).astype("float32")
@@ -188,6 +321,8 @@ def main():
     forecasts = {}
     signal_counts = {"SELL_NOW": 0, "HOLD": 0, "CRASH_WARNING": 0}
     active_count = 0
+    fresh_daily_count = 0
+    monthly_anchored_count = 0
     stale_count = 0
     max_as_of = ref_date_str
 
@@ -200,6 +335,8 @@ def main():
         age_d = int(age_days_arr[idx])
         mkt = mkt_strs[idx]
         crop = crop_strs[idx]
+        fresh_tag = str(getattr(row, "freshness_tier", "FRESH"))
+        price_src = str(getattr(row, "price_source_tag", "daily_spot"))
 
         if age_d > MAX_OBSERVATION_AGE_DAYS:
             stale_count += 1
@@ -216,6 +353,10 @@ def main():
             continue
 
         active_count += 1
+        if fresh_tag == "MONTHLY_ANCHORED":
+            monthly_anchored_count += 1
+        else:
+            fresh_daily_count += 1
         p7 = float(pred_t7_arr[idx])
         p30 = float(pred_t30_arr[idx])
         shock_raw = row.arrival_shock_ratio
@@ -233,7 +374,8 @@ def main():
 
         forecasts[f"{mkt}::{crop}"] = {
             "available": True,
-            "freshness": "FRESH",
+            "freshness": fresh_tag,
+            "price_source": price_src,
             "age_days": age_d,
             "canonical_market": mkt,
             "commodity": crop,
@@ -260,6 +402,8 @@ def main():
             "latest_as_of_date": max_as_of,
             "max_observation_age_days": MAX_OBSERVATION_AGE_DAYS,
             "total_forecasts": active_count,
+            "fresh_daily_forecasts": fresh_daily_count,
+            "monthly_anchored_forecasts": monthly_anchored_count,
             "stale_pairs_flagged": stale_count,
             "total_entries": len(forecasts),
             "markets_covered": int(latest.loc[age_days_arr <= MAX_OBSERVATION_AGE_DAYS, "canonical_market"].nunique()),
@@ -277,6 +421,8 @@ def main():
         "generated_at_utc": out_payload["metadata"]["generated_at_utc"],
         "model": out_payload["metadata"]["model"],
         "total_forecasts": active_count,
+        "fresh_daily_forecasts": fresh_daily_count,
+        "monthly_anchored_forecasts": monthly_anchored_count,
         "stale_pairs_flagged": stale_count,
         "total_entries": len(forecasts),
         "markets_covered": out_payload["metadata"]["markets_covered"],
@@ -290,8 +436,8 @@ def main():
     MANIFEST_PATH.parent.mkdir(parents=True, exist_ok=True)
     MANIFEST_PATH.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     print(
-        f"[LiveForecasts] Wrote {active_count:,} fresh + {stale_count:,} stale Exp D entries to "
-        f"{OUT_JSON_PATH} ({size_kb} KB) in {manifest['elapsed_seconds']}s."
+        f"[LiveForecasts] Wrote {active_count:,} active ({fresh_daily_count:,} daily + {monthly_anchored_count:,} monthly-anchored) "
+        f"+ {stale_count:,} stale Exp D entries to {OUT_JSON_PATH} ({size_kb} KB) in {manifest['elapsed_seconds']}s."
     )
     print(f"[LiveForecasts] Signals: {signal_counts}")
 

@@ -24,6 +24,7 @@ ARRIVALS_PATH = ROOT_DIR / "artifacts" / "up_mandi_arrivals_primary.parquet"
 MODEL_T7_PATH = ROOT_DIR / "artifacts" / "models" / "kisan_os_t7.joblib"
 MODEL_T30_PATH = ROOT_DIR / "artifacts" / "models" / "kisan_os_t30.joblib"
 BEST_MODEL_PATH = ROOT_DIR / "artifacts" / "kisan_os_best_model.joblib"
+MONTHLY_PRICES_PATH = ROOT_DIR / "artifacts" / "up_monthly_prices_2026.parquet"
 
 UPAG_FEATURE_COLS = [
     "official_msp",
@@ -337,10 +338,11 @@ LOG_RETURN_CLIP_BOUNDS = {
 def select_dominant_latest_rows(
     df: pd.DataFrame,
     min_history_rows: int = MIN_PAIR_HISTORY_ROWS,
+    exclude_high_gap_only: bool = False,
 ) -> pd.DataFrame:
     """
     Pick one representative latest row per (canonical_market, commodity), preferring:
-      1. Pairs with sufficient history (>= min_history_rows) and ml_train_eligible rows when present.
+      1. Pairs with sufficient history (>= min_history_rows), excluding Tier-1 high-gap hubs.
       2. Each pair's exact latest observation_date.
       3. The historically most frequent (modal) variety on that latest date rather than alphabetical tail(1).
     """
@@ -348,7 +350,11 @@ def select_dominant_latest_rows(
         return df.copy()
 
     work = df.copy()
-    if "ml_train_eligible" in work.columns:
+    if exclude_high_gap_only and "is_high_gap_hub" in work.columns:
+        non_hub = work[work["is_high_gap_hub"] != True]
+        if not non_hub.empty:
+            work = non_hub
+    elif "ml_train_eligible" in work.columns:
         eligible = work[work["ml_train_eligible"] == True]
         if not eligible.empty:
             work = eligible
@@ -439,13 +445,50 @@ def predict_mandi_forecast(
     if sub.empty:
         raise ValueError("NO_HISTORY")
 
-    sub = select_dominant_latest_rows(sub, min_history_rows=1)
+    sub = select_dominant_latest_rows(sub, min_history_rows=1, exclude_high_gap_only=True)
     if sub.empty:
         raise ValueError("NO_HISTORY")
     district = str(sub["district"].iloc[0])
     obs_date = str(sub["observation_date"].iloc[0])
     ref_today = pd.Timestamp.now(tz="Asia/Kolkata").tz_localize(None).normalize()
     age_days = max(0, int((ref_today - pd.to_datetime(obs_date)).days))
+    freshness = "FRESH"
+
+    # Tier-2 anchor: if daily quote > 7 days old, check official Agmarknet recent monthly clearing price
+    if age_days > MAX_OBSERVATION_AGE_DAYS and MONTHLY_PRICES_PATH.exists():
+        mp_df = pd.read_parquet(MONTHLY_PRICES_PATH)
+        mp_df = _expand_arrival_commodity_aliases(
+            mp_df.assign(observation_date=mp_df["report_month"])
+        )
+        m_hit = mp_df[
+            (mp_df["canonical_market"] == canonical_market) & (mp_df["commodity"] == commodity)
+        ].sort_values("report_month")
+        if not m_hit.empty:
+            mr = m_hit.iloc[-1]
+            anchor_dt = (pd.to_datetime(f"{mr['report_month']}-01") + pd.offsets.MonthEnd(0)).strftime("%Y-%m-%d")
+            anchor_age = max(0, int((ref_today - pd.to_datetime(anchor_dt)).days))
+            if anchor_age <= MAX_OBSERVATION_AGE_DAYS and anchor_dt > obs_date:
+                cur_m = float(mr["monthly_modal_price"])
+                prev_m = float(mr["prev_month_modal_price"]) if pd.notna(mr.get("prev_month_modal_price")) else np.nan
+                sub["observation_date"] = anchor_dt
+                sub["days_since_last_obs"] = float(max(1, (pd.to_datetime(anchor_dt) - pd.to_datetime(obs_date)).days))
+                sub["is_post_hiatus"] = bool(sub["days_since_last_obs"].iloc[0] >= 8.0)
+                sub["modal_price_per_quintal"] = cur_m
+                sub["min_price_per_quintal"] = cur_m
+                sub["max_price_per_quintal"] = cur_m
+                sub["lag_7"] = np.nan
+                sub["lag_14"] = np.nan
+                sub["lag_30"] = prev_m
+                sub["rolling_mean_7"] = cur_m
+                sub["rolling_mean_14"] = cur_m
+                sub["rolling_mean_30"] = float(np.nanmean([prev_m, cur_m])) if np.isfinite(prev_m) else cur_m
+                if "price_to_msp_ratio" in sub.columns and "official_msp" in sub.columns:
+                    msp_v = sub["official_msp"].iloc[0]
+                    sub["price_to_msp_ratio"] = float(cur_m / msp_v) if pd.notna(msp_v) and float(msp_v) > 0 else np.nan
+                obs_date = anchor_dt
+                age_days = anchor_age
+                freshness = "MONTHLY_ANCHORED"
+
     if age_days > MAX_OBSERVATION_AGE_DAYS:
         cur_price = float(sub["modal_price_per_quintal"].iloc[0])
         return {
@@ -520,7 +563,8 @@ def predict_mandi_forecast(
 
     return {
         "available": True,
-        "freshness": "FRESH",
+        "freshness": freshness,
+        "price_source": "agmarknet_monthly" if freshness == "MONTHLY_ANCHORED" else "daily_spot",
         "age_days": age_days,
         "model_version": model_version,
         "canonical_market": canonical_market,

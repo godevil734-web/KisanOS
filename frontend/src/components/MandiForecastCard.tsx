@@ -376,6 +376,23 @@ export const MandiForecastCard: React.FC<MandiForecastCardProps> = ({
                 : `Switch to active ${staleInfo.district || 'district'} mandi (${staleInfo.district_fresh_alternative.as_of_date || 'fresh'})`}
             </button>
           )}
+          {staleInfo.active_commodities_in_market && staleInfo.active_commodities_in_market.length > 0 && (
+            <div className="pt-1 flex flex-wrap items-center gap-1.5">
+              <span className="text-[11px] font-bold text-[#4B5850]">
+                {isHi ? 'इस मंडी की सक्रिय फसलें:' : 'Active crops in this mandi:'}
+              </span>
+              {staleInfo.active_commodities_in_market.slice(0, 6).map((cropName) => (
+                <button
+                  key={cropName}
+                  type="button"
+                  onClick={() => setSelectedCommodity(cropName)}
+                  className="px-2.5 py-1 rounded-full bg-white border border-amber-400 hover:bg-amber-100 text-[#17251D] text-[11px] font-bold cursor-pointer transition-colors"
+                >
+                  {cropName}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       )}
 
@@ -403,9 +420,20 @@ export const MandiForecastCard: React.FC<MandiForecastCardProps> = ({
               <p className="text-sm font-semibold text-[#17251D]">{signalConfig.reason}</p>
             </div>
             {forecast.as_of_date && (
-              <span className="text-xs font-bold text-[#637067] shrink-0">
-                {isHi ? `दर्ज भाव दिनांक: ${forecast.as_of_date}` : `Latest Observed: ${forecast.as_of_date}`}
-              </span>
+              <div className="flex flex-col items-start sm:items-end gap-1 shrink-0">
+                <span className="text-xs font-bold text-[#637067]">
+                  {forecast.freshness === 'MONTHLY_ANCHORED'
+                    ? (isHi
+                        ? `Agmarknet मासिक आधार (${forecast.as_of_date})`
+                        : `Agmarknet Monthly Anchor (${forecast.as_of_date})`)
+                    : (isHi ? `दर्ज भाव दिनांक: ${forecast.as_of_date}` : `Latest Observed: ${forecast.as_of_date}`)}
+                </span>
+                {forecast.freshness === 'MONTHLY_ANCHORED' && (
+                  <span className="px-2 py-0.5 rounded-full bg-white/80 border border-[#D8D2C4] text-[10px] font-bold text-[#315C45]">
+                    {isHi ? 'नवंबर औसत + ताज़ा आवक व मौसम' : 'Nov 2026 Avg + Live Arrivals & Weather'}
+                  </span>
+                )}
+              </div>
             )}
           </div>
 
@@ -414,9 +442,13 @@ export const MandiForecastCard: React.FC<MandiForecastCardProps> = ({
             {/* Current Price */}
             <div className="p-4 rounded-xl bg-[#FAF9F5] border border-[#E5E0D5]">
               <div className="text-xs font-bold text-[#637067]">
-                {isHi
-                  ? `दर्ज मंडी भाव (${forecast.as_of_date || 'ताज़ा'})`
-                  : `Latest Observed (${forecast.as_of_date || 'Latest'})`}
+                {forecast.freshness === 'MONTHLY_ANCHORED'
+                  ? (isHi
+                      ? `मासिक मंडी भाव (${forecast.as_of_date || 'नवंबर'})`
+                      : `Monthly Avg Price (${forecast.as_of_date || 'Nov 2026'})`)
+                  : (isHi
+                      ? `दर्ज मंडी भाव (${forecast.as_of_date || 'ताज़ा'})`
+                      : `Latest Observed (${forecast.as_of_date || 'Latest'})`)}
               </div>
               <div className="text-2xl font-black text-[#17251D] mt-1">
                 ₹{Math.round(cur).toLocaleString('en-IN')}

@@ -1,6 +1,8 @@
 {
-  "updated_at_utc": "2026-12-02T16:48:53.815876+00:00",
-  "total_rows": 5187420,
+  "updated_at_utc": "2026-12-03T17:04:53.081441+00:00",
+  "status": "bootstrap_lookup_only",
+  "base_parquet_present": false,
+  "total_rows": 0,
   "columns_added": [
     "official_msp",
     "price_to_msp_ratio",
@@ -10,15 +12,6 @@
     "is_sowing_month",
     "normalized_arrival_per_market"
   ],
-  "non_null_coverage_pct": {
-    "official_msp": 15.07,
-    "price_to_msp_ratio": 15.07,
-    "district_prev_year_production": 18.9,
-    "district_prev_year_yield": 18.9,
-    "is_harvest_month": 40.11,
-    "is_sowing_month": 40.11,
-    "normalized_arrival_per_market": 97.42
-  },
   "upag_up_districts": 75,
   "priority_crosswalk": [
     {

@@ -1,10 +1,10 @@
 {
-  "latest_arrival_date": "26/12/2026",
-  "total_records": 308,
-  "mapped_records": 283,
-  "unmatched_records": 25,
-  "history_total_records": 30093,
-  "synced_at_utc": "2026-12-26T19:02:00.038331+00:00",
-  "cache_bust_ts": 1798311720,
+  "latest_arrival_date": "27/12/2026",
+  "total_records": 172,
+  "mapped_records": 148,
+  "unmatched_records": 24,
+  "history_total_records": 30239,
+  "synced_at_utc": "2026-12-27T07:31:28.732269+00:00",
+  "cache_bust_ts": 1798356688,
   "source": "data.gov.in:9ef84268"
 }

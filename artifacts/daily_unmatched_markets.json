@@ -1,86 +1,168 @@
 {
-  "updated_at_utc": "2026-12-31T08:14:50.605588+00:00",
-  "total_unmatched_rows": 24,
+  "updated_at_utc": "2026-12-31T21:00:09.515624+00:00",
+  "total_unmatched_rows": 72,
   "distinct_unmatched_markets": [
     "Baberu APMC",
+    "Chirgaon APMC",
     "Dataganj APMC",
+    "Deoband APMC",
+    "Dhampur APMC",
     "Dhanaura APMC",
     "Dudhi APMC",
     "Jafarganj APMC",
+    "Jewar APMC",
     "Kishunpur APMC",
+    "Kurara APMC",
     "Kushinagar APMC",
+    "Maholi APMC",
+    "Mau(Chitrakut) APMC",
+    "Maudaha APMC",
     "Mehrauni APMC",
+    "Mihipurwa APMC",
+    "Mishrit APMC",
+    "Nagina APMC",
+    "Nakur APMC",
+    "Nanuta APMC",
+    "Paliakala APMC",
     "Powayan APMC",
-    "Sardhana APMC",
+    "Raath APMC",
+    "Rupaidiha APMC",
+    "Shohratgarh APMC",
     "Sidhauli APMC",
+    "Sirsaganj APMC",
     "Sultanpurchilkana APMC",
     "Tanda Akbarpur APMC",
     "Tanda(Rampur) APMC",
-    "Varanasi APMC"
+    "Utraula APMC",
+    "Varanasi APMC",
+    "Wazirganj APMC"
   ],
   "sample_records": [
     {
-      "raw_market": "Sultanpurchilkana APMC",
-      "district": "Saharanpur",
-      "commodity": "Potato",
+      "raw_market": "Rupaidiha APMC",
+      "district": "Bahraich",
+      "commodity": "Paddy(Common)",
       "observation_date": "2026-12-31",
-      "modal_price": 854.18
+      "modal_price": 2300.0
     },
     {
-      "raw_market": "Sardhana APMC",
-      "district": "Meerut",
+      "raw_market": "Deoband APMC",
+      "district": "Saharanpur",
       "commodity": "Gur(Jaggery)",
       "observation_date": "2026-12-31",
       "modal_price": 4000.0
     },
     {
-      "raw_market": "Kushinagar APMC",
-      "district": "Kushinagar",
-      "commodity": "Firewood",
+      "raw_market": "Tanda(Rampur) APMC",
+      "district": "Rampur",
+      "commodity": "Wood",
       "observation_date": "2026-12-31",
-      "modal_price": 500.0
-    },
-    {
-      "raw_market": "Dhanaura APMC",
-      "district": "Amroha",
-      "commodity": "Wheat",
-      "observation_date": "2026-12-31",
-      "modal_price": 2650.0
-    },
-    {
-      "raw_market": "Dhanaura APMC",
-      "district": "Amroha",
-      "commodity": "Gur(Jaggery)",
-      "observation_date": "2026-12-31",
-      "modal_price": 4620.0
-    },
-    {
-      "raw_market": "Dataganj APMC",
-      "district": "Badaun",
-      "commodity": "Paddy(Common)",
-      "observation_date": "2026-12-31",
-      "modal_price": 3500.0
-    },
-    {
-      "raw_market": "Varanasi APMC",
-      "district": "Varanasi",
-      "commodity": "Onion",
-      "observation_date": "2026-12-31",
-      "modal_price": 1700.0
+      "modal_price": 700.0
     },
     {
       "raw_market": "Tanda(Rampur) APMC",
       "district": "Rampur",
-      "commodity": "Onion",
+      "commodity": "Capsicum",
       "observation_date": "2026-12-31",
-      "modal_price": 2117.08
+      "modal_price": 1000.0
     },
     {
-      "raw_market": "Sultanpurchilkana APMC",
-      "district": "Saharanpur",
-      "commodity": "Onion",
+      "raw_market": "Dhanaura APMC",
+      "district": "Amroha",
+      "commodity": "Raddish",
       "observation_date": "2026-12-31",
-      "modal_price": 1621.43
+      "modal_price": 1290.0
+    },
+    {
+      "raw_market": "Dhanaura APMC",
+      "district": "Amroha",
+      "commodity": "Papaya(Raw)",
+      "observation_date": "2026-12-31",
+      "modal_price": 1900.0
+    },
+    {
+      "raw_market": "Varanasi APMC",
+      "district": "Varanasi",
+      "commodity": "Coriander(Leaves)",
+      "observation_date": "2026-12-31",
+      "modal_price": 10370.8
+    },
+    {
+      "raw_market": "Varanasi APMC",
+      "district": "Varanasi",
+      "commodity": "Paddy(Common)",
+      "observation_date": "2026-12-31",
+      "modal_price": 2518.63
+    },
+    {
+      "raw_market": "Varanasi APMC",
+      "district": "Varanasi",
+      "commodity": "Paddy(Common)",
+      "observation_date": "2026-12-31",
+      "modal_price": 2538.28
+    },
+    {
+      "raw_market": "Varanasi APMC",
+      "district": "Varanasi",
+      "commodity": "Rice",
+      "observation_date": "2026-12-31",
+      "modal_price": 5094.16
+    },
+    {
+      "raw_market": "Varanasi APMC",
+      "district": "Varanasi",
+      "commodity": "Sesamum(Sesame,Gingelly,Til)",
+      "observation_date": "2026-12-31",
+      "modal_price": 8500.0
+    },
+    {
+      "raw_market": "Varanasi APMC",
+      "district": "Varanasi",
+      "commodity": "Chili Red",
+      "observation_date": "2026-12-31",
+      "modal_price": 12100.0
+    },
+    {
+      "raw_market": "Varanasi APMC",
+      "district": "Varanasi",
+      "commodity": "Green Gram(Moong)(Whole)",
+      "observation_date": "2026-12-31",
+      "modal_price": 9800.0
+    },
+    {
+      "raw_market": "Raath APMC",
+      "district": "Hamirpur",
+      "commodity": "Wheat",
+      "observation_date": "2026-12-31",
+      "modal_price": 2500.0
+    },
+    {
+      "raw_market": "Nakur APMC",
+      "district": "Saharanpur",
+      "commodity": "Wheat",
+      "observation_date": "2026-12-31",
+      "modal_price": 2700.0
+    },
+    {
+      "raw_market": "Maudaha APMC",
+      "district": "Hamirpur",
+      "commodity": "Mustard",
+      "observation_date": "2026-12-31",
+      "modal_price": 7800.0
+    },
+    {
+      "raw_market": "Jafarganj APMC",
+      "district": "Amethi",
+      "commodity": "Wheat",
+      "observation_date": "2026-12-31",
+      "modal_price": 2525.78
+    },
+    {
+      "raw_market": "Varanasi APMC",
+      "district": "Varanasi",
+      "commodity": "Wood",
+      "observation_date": "2026-12-31",
+      "modal_price": 551.34
     },
     {
       "raw_market": "Varanasi APMC",
@@ -90,102 +172,46 @@
       "modal_price": 7800.0
     },
     {
-      "raw_market": "Dudhi APMC",
-      "district": "Sonbhadra",
-      "commodity": "Fish",
+      "raw_market": "Varanasi APMC",
+      "district": "Varanasi",
+      "commodity": "Masur Dal",
       "observation_date": "2026-12-31",
-      "modal_price": 8000.0
+      "modal_price": 7177.78
     },
     {
       "raw_market": "Varanasi APMC",
       "district": "Varanasi",
-      "commodity": "Tomato",
-      "observation_date": "2026-12-31",
-      "modal_price": 1000.0
-    },
-    {
-      "raw_market": "Varanasi APMC",
-      "district": "Varanasi",
-      "commodity": "Jowar(Sorghum)",
-      "observation_date": "2026-12-31",
-      "modal_price": 5000.0
-    },
-    {
-      "raw_market": "Sidhauli APMC",
-      "district": "Sitapur",
-      "commodity": "Onion",
-      "observation_date": "2026-12-31",
-      "modal_price": 1900.0
-    },
-    {
-      "raw_market": "Jafarganj APMC",
-      "district": "Amethi",
-      "commodity": "Paddy(Common)",
-      "observation_date": "2026-12-31",
-      "modal_price": 2475.0
-    },
-    {
-      "raw_market": "Mehrauni APMC",
-      "district": "Lalitpur",
       "commodity": "Black Gram Dal(Urd Dal)",
       "observation_date": "2026-12-31",
-      "modal_price": 6800.0
+      "modal_price": 11415.38
     },
     {
-      "raw_market": "Tanda(Rampur) APMC",
-      "district": "Rampur",
+      "raw_market": "Varanasi APMC",
+      "district": "Varanasi",
       "commodity": "Potato",
       "observation_date": "2026-12-31",
-      "modal_price": 1000.0
+      "modal_price": 800.0
     },
     {
-      "raw_market": "Jafarganj APMC",
-      "district": "Amethi",
-      "commodity": "Wheat",
-      "observation_date": "2026-12-31",
-      "modal_price": 2480.0
-    },
-    {
-      "raw_market": "Tanda Akbarpur APMC",
-      "district": "Ambedkarnagar",
+      "raw_market": "Varanasi APMC",
+      "district": "Varanasi",
       "commodity": "Paddy(Common)",
       "observation_date": "2026-12-31",
-      "modal_price": 2100.0
+      "modal_price": 2450.0
     },
     {
-      "raw_market": "Tanda Akbarpur APMC",
-      "district": "Ambedkarnagar",
-      "commodity": "Broken Rice",
-      "observation_date": "2026-12-31",
-      "modal_price": 1800.0
-    },
-    {
-      "raw_market": "Kishunpur APMC",
-      "district": "Fatehpur",
-      "commodity": "Paddy(Common)",
-      "observation_date": "2026-12-31",
-      "modal_price": 2000.0
-    },
-    {
-      "raw_market": "Sultanpurchilkana APMC",
-      "district": "Saharanpur",
-      "commodity": "Wood",
-      "observation_date": "2026-12-31",
-      "modal_price": 550.0
-    },
-    {
-      "raw_market": "Powayan APMC",
-      "district": "Shahjahanpur",
-      "commodity": "Potato",
-      "observation_date": "2026-12-31",
-      "modal_price": 600.0
-    },
-    {
-      "raw_market": "Baberu APMC",
-      "district": "Banda",
+      "raw_market": "Varanasi APMC",
+      "district": "Varanasi",
       "commodity": "Wheat",
       "observation_date": "2026-12-31",
-      "modal_price": 2600.0
+      "modal_price": 3500.0
+    },
+    {
+      "raw_market": "Varanasi APMC",
+      "district": "Varanasi",
+      "commodity": "Methi Seeds",
+      "observation_date": "2026-12-31",
+      "modal_price": 7229.74
     }
   ]
 }
